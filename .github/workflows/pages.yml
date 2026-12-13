@@ -1,0 +1,59 @@
+name: Publish AuraGo website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Assemble site and verify the anthem release
+        env:
+          MEDIA: https://github.com/antibyte/aurago-web/releases/download/media-anthem-v1
+        run: |
+          set -euo pipefail
+          mkdir -p _site/media
+          cp -R index.html fonts _site/
+          cd _site/media
+          for file in anthem.webp anthem-preview.webp anthem.de.vtt anthem.en.vtt AuraGo_Brain_in_the_Machine_DJ_Gopher_720p.mp4; do
+            curl --fail --silent --show-error --location --proto '=https' --retry 3 --max-time 180 "$MEDIA/$file" --output "$file"
+          done
+          sha256sum --check --strict <<'SHA256'
+          4e8cf618482dc0303baf1a00ea7f70d709cd9d074bee79a8cd07cd4c88496213  anthem.webp
+          bfe5393396b099c43cafe261316e9d0b8112b9d4554967616fb3de54b7ebabc9  anthem-preview.webp
+          b15ce3f148f34fcd5bcd9a7f9b5715b269c362cca0d06722af7eb1752f80e325  anthem.de.vtt
+          b038fc137ca8f67290e49fdd213c251a559a3c8dc5fa27c9e6006ff72009de05  anthem.en.vtt
+          673a733de9e5723606e644110a485af9f4e27bbe704c8337b4718fd06f4a27a7  AuraGo_Brain_in_the_Machine_DJ_Gopher_720p.mp4
+          SHA256
+          mv AuraGo_Brain_in_the_Machine_DJ_Gopher_720p.mp4 anthem.mp4
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
