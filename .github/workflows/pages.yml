@@ -26,7 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site/media
-          cp -R index.html fonts _site/
+          cp -R index.html fonts screens _site/
           cd _site/media
           for file in anthem.webp anthem-preview.webp anthem.de.vtt anthem.en.vtt AuraGo_Brain_in_the_Machine_DJ_Gopher_720p.mp4; do
             curl --fail --silent --show-error --location --proto '=https' --retry 3 --max-time 180 "$MEDIA/$file" --output "$file"

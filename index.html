@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="meta.title">AuraGo – Dein Home Lab AI Agent</title>
-    <meta name="description" data-i18n-attr="content" data-i18n="meta.desc" content="AuraGo ist ein selbst gehosteter AI Agent für Home Labs. Single Binary, zero dependencies, läuft auf jedem Linux-Server oder Raspberry Pi.">
-    <meta property="og:title" content="AuraGo – Home Lab AI Agent">
-    <meta property="og:description" content="Self-hosted AI agent with 100+ tools, memory system, web UI and PWA. Runs on your hardware.">
+    <title data-i18n="meta.title">AuraGo – Dein virtueller Desktop mit KI-Agent</title>
+    <meta name="description" data-i18n-attr="content" data-i18n="meta.desc" content="Steuere Dein Homelab, plane Missionen und arbeite mit Deinem KI-Agenten. AuraGo ist ein selbst gehosteter Desktop für den Browser mit Apps für Alltag, Entwicklung und Medien.">
+    <meta property="og:title" content="AuraGo – Your virtual desktop with an AI agent">
+    <meta property="og:description" content="Manage your home lab, schedule missions and work with your AI agent. AuraGo is a self-hosted desktop in your browser with apps for daily tasks, development and media.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://antibyte.github.io/aurago-web/">
-    <meta property="og:image" content="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/dashboard.png">
+    <meta property="og:image" content="https://antibyte.github.io/aurago-web/screens/share.jpg">
+    <meta property="og:image:alt" content="AuraGo desktop with Agent Chat and Mission Control">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#050508">
+    <meta name="theme-color" content="#071119">
     <link rel="canonical" href="https://antibyte.github.io/aurago-web/">
     <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="icon" href="https://raw.githubusercontent.com/antibyte/AuraGo/main/ui/favicon-96x96.png" type="image/png">
+    <link rel="icon" href="screens/gopher.webp" type="image/webp">
     <style>
         /* Self-hosted fonts (SIL OFL 1.1, see fonts/OFL-*.txt) */
         @font-face {
@@ -52,18 +53,18 @@
         }
 
         :root {
-            --bg: #050508;
-            --bg-elevated: #0a0a10;
-            --bg-card: #0e0e14;
-            --bg-card-hover: #13131c;
+            --bg: #071119;
+            --bg-elevated: #0b1922;
+            --bg-card: #10232e;
+            --bg-card-hover: #132c38;
             --surface: rgba(255,255,255,0.03);
-            --accent: #c49b5a;
-            --accent-glow: rgba(196, 155, 90, 0.25);
-            --text: #e8e6e1;
-            --text-secondary: #9a958d;
-            --text-muted: #5c574f;
-            --border: rgba(255,255,255,0.06);
-            --border-hover: rgba(255,255,255,0.12);
+            --accent: #65e8ce;
+            --accent-glow: rgba(101, 232, 206, 0.25);
+            --text: #f0f7fa;
+            --text-secondary: #bed0d9;
+            --text-muted: #94adb9;
+            --border: rgba(178,218,238,0.105);
+            --border-hover: rgba(178,218,238,0.21);
             --radius-sm: 8px;
             --radius-md: 14px;
             --radius-lg: 22px;
@@ -100,18 +101,6 @@
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
-        .ambient-glow {
-            position: fixed;
-            width: 700px; height: 700px;
-            border-radius: 50%;
-            filter: blur(140px);
-            pointer-events: none; z-index: 0;
-            opacity: 0.12;
-        }
-        .ambient-glow.a { top: -250px; left: 20%; background: radial-gradient(circle, var(--accent), transparent 70%); }
-        .ambient-glow.b { top: 40%; right: -200px; background: radial-gradient(circle, rgba(196,155,90,0.2), transparent 70%); }
-        .ambient-glow.c { bottom: -100px; left: -100px; background: radial-gradient(circle, var(--accent), transparent 70%); opacity: 0.08; }
-
         a { color: inherit; text-decoration: none; }
         ul { list-style: none; }
         img { max-width: 100%; height: auto; display: block; }
@@ -127,144 +116,195 @@
         }
         .skip-link:focus { top: 1rem; }
 
-
         main:focus { outline: none; }
-        .container { max-width: 1200px; margin: 0 auto; padding-inline: 1.5rem; position: relative; z-index: 1; }
-
-        .eyebrow {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.35rem 0.9rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            font-size: 0.7rem; font-weight: 500;
-            text-transform: uppercase; letter-spacing: 0.12em;
-            color: var(--accent); margin-bottom: 1.25rem;
-        }
-        .eyebrow-dot {
-            width: 6px; height: 6px; border-radius: 50%;
-            background: var(--accent);
-            box-shadow: 0 0 8px var(--accent-glow);
-            animation: pulse 2.5s ease-in-out infinite;
-        }
-        @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-        /* ===== Navbar ===== */
+        /* Desktop tour */
+        .container { max-width: 1240px; margin: 0 auto; padding-inline: clamp(1.25rem, 5vw, 5rem); }
+        .navbar, .hero-grid { max-width: 1540px; width: 100%; margin-inline: auto; }
         .navbar {
-            position: fixed;
-            top: 1rem; left: 50%;
-            transform: translateX(-50%);
-            z-index: 100;
-            background: rgba(10,10,16,0.65);
-            backdrop-filter: blur(20px) saturate(160%);
-            -webkit-backdrop-filter: blur(20px) saturate(160%);
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            padding: 0.5rem 1.5rem;
-            display: flex; align-items: center; gap: 2rem;
-            transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+            display: flex; align-items: center; gap: clamp(1rem, 2.8vw, 3.2rem);
+            position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 100;
+            padding: .85rem clamp(1.25rem, 5vw, 5rem);
+            border-bottom: 1px solid var(--border);
+            background: rgb(7 17 25 / .82);
+            backdrop-filter: blur(24px);
         }
-        .navbar.scrolled {
-            background: rgba(10,10,16,0.88);
-            border-color: var(--border-hover);
-            box-shadow: 0 8px 32px rgba(5,5,8,0.4);
+        .navbar.scrolled { background: rgb(7 17 25 / .95); box-shadow: 0 8px 36px #01101c38; }
+        .logo { display: flex; gap: .55rem; align-items: center; font-size: 1.48rem; font-weight: 700; letter-spacing: -.05em; }
+        .logo img { width: 3rem; height: 3rem; object-fit: contain; }
+        .logo span span, .nav-links a:hover, .nav-links a.nav-active { color: var(--accent); }
+        .nav-links { display: flex; margin: 0 auto; align-items: center; gap: clamp(1rem, 2.25vw, 2.6rem); }
+        .nav-links a { display: block; font-size: .94rem; font-weight: 500; color: var(--text-secondary); padding-block: .55rem; }
+        .nav-links a, button, .btn { transition: color .2s, background-color .2s, border-color .2s, transform .2s; }
+        .lang-switch { display: flex; gap: .2rem; align-items: center; font: 600 .78rem var(--font-mono); }
+        .lang-switch button { padding: .45rem .48rem; color: var(--text-muted); border-radius: .4rem; }
+        .lang-switch button:hover { color: var(--text); }
+        .lang-switch .active { background: #64e8cf18; color: var(--accent); }
+        .mobile-menu-btn { display: none; font-size: 1.4rem; width: 44px; height: 44px; }
+        .repo-link { display: flex; gap: .55rem; align-items: center; font-size: .94rem; font-weight: 600; }
+        .repo-link:hover { color: var(--accent); }
+        .repo-link svg { width: 1.35rem; height: 1.35rem; }
+        .eyebrow {
+            display: flex; align-items: center; gap: .75rem; margin-bottom: 1.25rem;
+            color: var(--accent); font: 500 .76rem/1.6 var(--font-mono);
+            letter-spacing: .095em; text-transform: uppercase;
         }
-        .logo {
-            display: flex; align-items: center; gap: 0.5rem;
-            font-weight: 700; font-size: 0.95rem;
-            font-family: var(--font-mono);
-            letter-spacing: -0.02em;
-            white-space: nowrap;
-        }
-        .logo img { width: 28px; height: 28px; object-fit: contain; border-radius: 8px; }
-        .logo span { color: var(--text); }
-        .logo span span { color: var(--accent); }
-
-        .nav-links { display: flex; gap: 1.6rem; align-items: center; }
-        .nav-links a {
-            font-size: 0.78rem; font-weight: 500;
-            color: var(--text-secondary);
-            transition: color var(--transition-fast);
-            position: relative;
-            white-space: nowrap;
-        }
-        .nav-links a:hover { color: var(--text); }
-        .nav-links a.nav-active { color: var(--accent); }
-        .nav-links a.nav-active::after { width: 100%; }
-        .nav-links a::after {
-            content: ''; position: absolute; bottom: -4px; left: 0;
-            width: 0; height: 1.5px;
-            background: var(--accent); border-radius: 2px;
-            transition: width var(--transition-fast);
-        }
-        .nav-links a:hover::after { width: 100%; }
-
-        .lang-switch {
-            display: flex; align-items: center; gap: 0.3rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 50px;
-            padding: 0.25rem;
-            font-size: 0.7rem; font-weight: 600;
-            font-family: var(--font-mono);
-        }
-        .lang-switch button {
-            padding: 0.25rem 0.55rem;
-            border-radius: 50px;
-            color: var(--text-muted);
-            transition: all var(--transition-fast);
-        }
-        .lang-switch button:hover { color: var(--text-secondary); }
-        .lang-switch button.active {
-            background: var(--accent);
-            color: var(--bg);
-        }
-        .mobile-menu-btn { display: none; font-size: 1.3rem; color: var(--text); min-width: 44px; min-height: 44px; }
-
-        /* ===== Hero ===== */
+        .center .eyebrow { justify-content: center; }
+        .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px #5fe4c718, 0 0 18px #42fbc480; }
         .hero {
-            min-height: 100dvh;
-            display: flex; align-items: center;
-            padding: 6rem 0 4rem;
-            position: relative;
+            position: relative; isolation: isolate; overflow: clip;
+            padding-block: clamp(8.5rem, 11vw, 11rem) clamp(4rem, 6vw, 6.5rem);
+            background: radial-gradient(ellipse at 82% 32%, #16465c77, transparent 53%),
+                        radial-gradient(ellipse at 33% 83%, #10544744, transparent 42%), var(--bg);
         }
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
+        .signal { position: absolute; width: 100%; height: 100%; inset: 0; z-index: -1; mask-image: linear-gradient(90deg, #0003, black 62%); }
+        .signal g { animation: tide 18s ease-in-out infinite alternate; }
+        @keyframes tide { to { transform: translateY(26px); } }
+        .hero::after {
+            content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+            background-image: radial-gradient(#8fcddb24 .8px, transparent .9px); background-size: 19px 19px;
+            mask-image: radial-gradient(ellipse at 78% 47%, #000 4%, transparent 68%);
         }
+        .hero-grid { display: grid; grid-template-columns: minmax(0, .76fr) minmax(0, 1.24fr); gap: clamp(2rem,4vw,4.6rem); align-items: center; }
+        .hero-content { padding-bottom: 2rem; }
         .hero h1 {
-            font-size: clamp(2.6rem, 5.5vw, 4.2rem);
-            line-height: 1.05; font-weight: 700;
-            letter-spacing: -0.04em;
-            margin-bottom: 1.25rem;
-            max-width: 520px;
+            font-size: clamp(3.05rem,5.09vw,5rem); font-weight: 600; letter-spacing: -.055em;
+            line-height: 1.045; margin-bottom: 1.45rem;
         }
-        .hero h1 em { font-style: normal; color: var(--accent); }
-        .hero-tagline { display: block; font-size: 0.5em; font-weight: 500; letter-spacing: -0.02em; color: var(--text-secondary); margin-top: 0.6rem; line-height: 1.2; }
-        .hero p {
-            font-size: 1.05rem; color: var(--text-secondary);
-            max-width: 480px; margin-bottom: 2rem;
-            line-height: 1.7;
+        .hero h1 em { color: var(--accent); font-style: normal; }
+        .hero-content p { max-width: 39ch; font-size: clamp(1.04rem,1.3vw,1.28rem); line-height: 1.55; color: var(--text-secondary); }
+        .hero .cta-row { margin-top: 2rem; }
+        .hero .btn { padding: .93rem 1.25rem; border-radius: .8rem; font-size: .96rem; }
+        .hero .btn-ghost { background: #0c202a8a; }
+        .hero .btn-ghost:hover { background: #153744; }
+        .hero .anthem-link { margin-top: 1.1rem; font-size: .94rem; }
+        .hero .anthem-link:hover { color: var(--accent); }
+        .showcase { position: relative; min-width: 0; scroll-margin-top: 7rem; }
+        .screen {
+            position: relative; display: block; border-radius: 1.35rem; padding: 6px;
+            background: linear-gradient(145deg,#8cbfc76b, #25435365 44%, #72bfce55);
+            box-shadow: 0 30px 60px -26px #010811c9, 0 0 90px -24px #38979457, inset 0 0 0 1px #bbeaf238;
         }
-        .hero-badges {
-            display: flex; gap: 0.6rem; flex-wrap: wrap;
-            margin-bottom: 2rem;
+        .screen img, .theme-shot img { width: 100%; height: auto; display: block; border-radius: 1rem; aspect-ratio: 8/5; }
+        .screen, .detail-target, .theme-shot { cursor: zoom-in; }
+        .expand {
+            position: absolute; top: 1.1rem; right: 1.1rem;
+            width: 2.5rem; height: 2.5rem; border-radius: .7rem;
+            display: grid; place-items: center; background: #08141de6; color: var(--text);
+            border: 1px solid #e1fbff42; opacity: 0; transform: translateY(3px);
+            transition: opacity .2s, transform .2s;
         }
-        .hero-badge {
-            display: inline-flex; align-items: center; gap: 0.35rem;
-            padding: 0.3rem 0.75rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 0.72rem; font-weight: 500;
-            color: var(--text-secondary);
-            font-family: var(--font-mono);
+        [data-view]:is(:focus-visible,:hover) .expand { opacity: 1; transform: none; }
+        .view-picker { position: relative; display: flex; align-items: stretch; justify-content: center; gap: .35rem; margin: 1.45rem auto .7rem; }
+        .view-picker button {
+            display: flex; align-items: center; gap: .45rem; justify-content: center; min-height: 44px;
+            padding: .6rem clamp(.54rem,.9vw,1rem); border-radius: .75rem; font-size: .92rem;
+            font-weight: 500; color: var(--text-secondary); border: 1px solid transparent;
         }
-        .hero-badge .dot { width: 5px; height: 5px; border-radius: 50%; }
-        .hero-badge.ok .dot { background: #4ade80; }
-        .hero-badge.warn .dot { background: #f59e0b; }
+        .view-picker button:hover { color: var(--text); background: var(--surface); }
+        .view-picker button[aria-pressed=true] { background: #133737; border-color: #347165; color: #85f1d8; }
+        .view-picker button:active, .viewer-footer button:active { transform: scale(.96); }
+        .view-note { min-height: 1.55em; text-align: center; color: var(--text-muted); font-size: .88rem; line-height: 1.5; text-wrap: balance; }
+        .features-section, .themes-section { border-top: 1px solid var(--border); }
+        .features-section { background: var(--bg-elevated); }
+        .walkthrough { display: grid; grid-template-columns: 1fr 1.12fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+        .steps button {
+            width: 100%; position: relative; display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.3rem;
+            text-align: left; padding-block: 1.45rem; border-top: 1px solid var(--border-hover);
+        }
+        .steps button::after {
+            content: ''; position: absolute; top: -1px; left: 0; background: var(--accent);
+            width: 100%; height: 2px; transform-origin: left; transform: scaleX(0); transition: transform var(--transition);
+        }
+        .steps button[aria-pressed=true]::after { transform: scaleX(1); }
+        .steps button:is(:hover,[aria-pressed=true]) strong, .steps button[aria-pressed=true] small { color: var(--accent); }
+        .steps small { font: 500 .85rem/1.6 var(--font-mono); color: var(--text-muted); margin-top: .13rem; }
+        .steps strong { font-size: clamp(1.12rem,1.53vw,1.4rem); line-height: 1.3; font-weight: 600; letter-spacing: -.02em; }
+        .steps span { grid-column: 2; font-size: 1rem; line-height: 1.6; color: var(--text-secondary); text-wrap: pretty; }
+        .detail { min-width: 0; text-align: center; }
+        .detail p { font-size: .83rem; color: var(--text-muted); margin-top: .85rem; }
+        .detail-target { display: block; position: relative; overflow: hidden; aspect-ratio: 1.22; border-radius: 1.3rem; background: var(--bg); }
+        .detail-target img { max-width: none; position: absolute; width: 272%; height:auto; left: -169.6%; top: -37.5%; }
+        .detail-target[data-step="1"] img { width: 168%; left: -9.5%; top: -8.5%; }
+        .detail-target[data-step="2"] img { width: 152%; left: -10%; top: -6%; }
+        .themes-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.3rem; }
+        .theme-shot { display: block; }
+        .theme-shot img { box-shadow: 0 0 0 1px var(--border-hover); transition: transform var(--transition), box-shadow var(--transition); }
+        .theme-shot:hover img { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--accent); }
+        .theme-shot span { margin-top: .85rem; display: flex; align-items: center; justify-content: space-between; font-size: 1.08rem; font-weight: 500; }
+        .theme-shot svg { color: var(--text-muted); }
+        .theme-shot:hover svg { color: var(--accent); }
+
+        /* Full-size screenshots */
+        html:has(#viewer[open]) { overflow: hidden; }
+        #viewer {
+            width: min(96vw, 1640px, (100dvh - 9rem)*1.6); max-width: 100vw; max-height: 99dvh;
+            margin: auto; padding: 0; border: 1px solid var(--border-hover); border-radius: 1.2rem;
+            background: #0b1821; color: var(--text); box-shadow: 0 20px 70px #0008;
+        }
+        #viewer::backdrop { background: #030a11e8; backdrop-filter: blur(10px); }
+        .viewer-header, .viewer-footer { display: flex; align-items: center; padding: .45rem .65rem; gap: .8rem; }
+        .viewer-footer p, .viewer-header h2 { flex: 1; font-weight: 500; line-height: 1.3; font-size: 1rem; }
+        .viewer-footer p { font-weight: 400; font-size: .93rem; color: var(--text-secondary); }
+        .view-count { font: .81rem var(--font-mono); color: var(--accent); padding-inline: .5rem; }
+        #viewer :is(button,a) { border-radius: .6rem; width: 44px; height: 44px; display: grid; place-items: center; flex-shrink: 0; }
+        #viewer :is(button,a):hover { background: var(--surface); color: var(--accent); }
+        .viewer-stage { width: 100%; aspect-ratio: 8/5; display: grid; place-items: center; background: #040e15; }
+        .viewer-stage img { width: 100%; height: auto; }
+        .viewer-status:empty { display: none; }
+        /* Start menu catalog */
+        .apps-section { border-top: 1px solid var(--border); }
+        .launchpad {
+            background: var(--bg-card); border-radius: 1.4rem; border: 1px solid var(--border-hover);
+            padding: clamp(1rem, 3vw, 2rem);
+            box-shadow: 0 25px 80px -55px #39c4ae80;
+        }
+        .app-toolbar, .app-search, .categories, .app-entry { display: flex; align-items: center; }
+        .app-toolbar { justify-content: space-between; gap: .75rem; }
+        .app-search {
+            width: min(100%, 27rem); gap: .7rem; background: var(--bg);
+            padding: .6rem .9rem; border-radius: .75rem; border: 1px solid var(--border-hover); color: var(--text-muted);
+        }
+        .app-search:focus-within { outline: 2px solid var(--accent); }
+        .app-search input {
+            font: inherit; outline: none; color: var(--text); background: transparent;
+            border: none; color-scheme: dark; min-width: 0; width: 100%;
+        }
+        .app-search input::placeholder { color: var(--text-muted); }
+        .app-count { font: .82rem var(--font-mono); color: var(--text-muted); white-space: nowrap; }
+        .categories { gap: .25rem; flex-wrap: wrap; margin-block: 1.5rem; }
+        .categories button {
+            padding: .6rem .85rem; border-radius: .57rem; font-size: .95rem; font-weight: 500; color: var(--text-secondary);
+        }
+        .categories button:hover { color: var(--text); background: var(--surface); }
+        .categories button[aria-pressed=true] { color: #061819; background: var(--accent); }
+        #app-catalog {
+            display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem 1rem;
+            border-top: 1px solid var(--border-hover); padding-top: 1rem;
+            max-height: 31rem; overflow: auto; scrollbar-color: #467083 transparent;
+        }
+        .app-entry { gap: .84rem; padding: .85rem 0; }
+        .app-entry strong, .app-entry small { display: block; line-height: 1.35; overflow-wrap: anywhere; }
+        .app-entry strong { font-weight: 500; }
+        .app-entry small { color: var(--text-secondary); font-size: .865rem; }
+        .app-entry i {
+            width: 46px; height: 46px; flex: none;
+            background: url('screens/apps.webp') var(--x) var(--y) / 1000% 900%;
+        }
+        .app-note, .no-results { color: var(--text-muted); font-size: .9rem; text-wrap: pretty; margin-top: 1.25rem; }
+        @media (max-width: 1050px) {
+            #app-catalog { grid-template-columns: repeat(2, minmax(0,1fr)); }
+            .categories button { font-size: .87rem; padding: .5rem .7rem; }
+        }
+        @media (max-width: 700px) {
+            #app-catalog { max-height: none; grid-template-columns: 1fr; gap: 0; }
+            .categories { margin-block: 1rem; }
+            .categories button { padding: .55rem; }
+            .app-entry { padding-block: .6rem; }
+            .app-entry i { width: 39px; height: 39px; }
+            .app-count { font-size: .7rem; }
+            .app-search { gap: .4rem; padding: .6rem; }
+            .app-search svg { display: none; }
+        }
 
         .cta-row { display: flex; gap: 0.8rem; flex-wrap: wrap; }
         .btn {
@@ -278,33 +318,9 @@
         .btn:hover { transform: translateY(-1px); }
         .btn:active { transform: scale(0.98); }
         .btn-primary { background: var(--accent); color: var(--bg); }
-        .btn-primary:hover { background: #d4aa6a; box-shadow: 0 0 28px var(--accent-glow); }
+        .btn-primary:hover { background: #91f4df; box-shadow: 0 0 28px var(--accent-glow); }
         .btn-ghost { border: 1px solid var(--border-hover); color: var(--text); }
-        .btn-ghost:hover { border-color: var(--accent); background: rgba(196,155,90,0.06); }
-        .btn-arrow {
-            width: 20px; height: 20px;
-            display: inline-flex; align-items: center; justify-content: center;
-            border-radius: 50%;
-            background: rgba(5,5,8,0.15);
-            font-size: 0.7rem;
-            transition: transform var(--transition-fast);
-        }
-        .btn:hover .btn-arrow { transform: translate(2px, -1px); }
-
-        .hero-visual { position: relative; }
-        .hero-screenshot {
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--border);
-            overflow: hidden;
-            box-shadow: 0 24px 80px rgba(5,5,8,0.5), 0 0 60px rgba(196,155,90,0.08);
-            transition: box-shadow var(--transition), transform var(--transition);
-        }
-        .hero-screenshot:hover {
-            box-shadow: 0 28px 90px rgba(5,5,8,0.6), 0 0 80px rgba(196,155,90,0.12);
-            transform: translateY(-4px);
-        }
-        .hero-screenshot img { width: 100%; height: auto; display: block; }
-
+        .btn-ghost:hover { border-color: var(--accent); background: rgba(101,232,206,0.06); }
         /* ===== Section Base ===== */
         section { padding: 6rem 0 7rem; position: relative; scroll-margin-top: 5rem; }
         .section-header { max-width: 580px; margin-bottom: 3rem; }
@@ -316,131 +332,6 @@
         }
         .section-header h2 em { font-style: normal; color: var(--accent); }
         .section-header p { color: var(--text-secondary); font-size: 1rem; line-height: 1.7; }
-
-        /* ===== Bento Grid ===== */
-        .features-section { background: var(--bg-elevated); border-top: 1px solid var(--border); }
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-        }
-        .bento-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 1.6rem;
-            transition: all var(--transition);
-            position: relative; overflow: hidden;
-        }
-        .bento-card::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
-            opacity: 0; transition: opacity var(--transition);
-        }
-        .bento-card:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-4px);
-            box-shadow: 0 16px 40px rgba(5,5,8,0.35);
-        }
-        .bento-card:hover::before { opacity: 0.5; }
-        .bento-card.col-2 { grid-column: span 2; }
-        .bento-icon {
-            width: 40px; height: 40px;
-            border-radius: 10px;
-            background: rgba(196,155,90,0.08);
-            border: 1px solid rgba(196,155,90,0.15);
-            display: flex; align-items: center; justify-content: center;
-            font-size: 1.1rem; margin-bottom: 1rem;
-            transition: all var(--transition);
-        }
-        .bento-card:hover .bento-icon {
-            box-shadow: 0 0 20px rgba(196,155,90,0.15);
-            background: rgba(196,155,90,0.12);
-        }
-        .bento-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; letter-spacing: -0.01em; }
-        .bento-card p { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.65; }
-        .bento-card .tag-list {
-            display: flex; flex-wrap: wrap; gap: 0.35rem;
-            margin-top: 0.75rem;
-        }
-        .bento-card .tag {
-            padding: 0.15rem 0.5rem;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            font-size: 0.65rem;
-            font-family: var(--font-mono);
-            color: var(--text-muted);
-        }
-
-        /* ===== Gallery ===== */
-        .gallery-section { padding: 5rem 0; }
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.2rem;
-        }
-        .gallery-item {
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            border: 1px solid var(--border);
-            position: relative;
-            transition: all var(--transition);
-        }
-        .gallery-item:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-3px);
-            box-shadow: 0 20px 50px rgba(5,5,8,0.4);
-        }
-        .gallery-item img {
-            width: 100%; height: auto; display: block;
-            aspect-ratio: 16/9; object-fit: cover; object-position: top;
-            transition: transform 0.6s cubic-bezier(0.32,0.72,0,1);
-        }
-        .gallery-item:hover img { transform: scale(1.03); }
-        .gallery-item .gallery-label {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            padding: 1rem;
-            background: linear-gradient(transparent, rgba(5,5,8,0.85));
-            font-size: 0.8rem; font-weight: 600;
-            opacity: 0; transition: opacity var(--transition);
-        }
-        .gallery-item:hover .gallery-label { opacity: 1; }
-        .gallery-item.wide { grid-column: span 2; }
-        .gallery-item.wide img { aspect-ratio: 16/8; }
-        .gallery-item:focus-within .gallery-label { opacity: 1; }
-        @media (hover: none) { .gallery-item .gallery-label { opacity: 1; } }
-
-        /* ===== Themes ===== */
-        .themes-section { padding: 5rem 0; }
-        .themes-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-        }
-        .theme-card {
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            border: 1px solid var(--border);
-            transition: all var(--transition);
-        }
-        .theme-card:hover {
-            transform: translateY(-4px);
-            border-color: var(--border-hover);
-            box-shadow: 0 16px 40px rgba(5,5,8,0.35);
-        }
-        .theme-card img {
-            width: 100%; aspect-ratio: 16/10;
-            object-fit: cover; display: block;
-        }
-        .theme-card .tc-name {
-            padding: 0.8rem 1rem;
-            font-size: 0.8rem; font-weight: 600;
-            text-align: center;
-            background: var(--bg-card);
-            border-top: 1px solid var(--border);
-        }
 
         /* ===== Tools ===== */
         .tools-section { background: var(--bg-elevated); border-top: 1px solid var(--border); }
@@ -502,8 +393,8 @@
         .memory-item .mi-icon {
             width: 32px; height: 32px; flex-shrink: 0;
             border-radius: 8px;
-            background: rgba(196,155,90,0.08);
-            border: 1px solid rgba(196,155,90,0.15);
+            background: rgba(101,232,206,0.08);
+            border: 1px solid rgba(101,232,206,0.15);
             display: flex; align-items: center; justify-content: center;
             font-size: 0.9rem;
         }
@@ -535,8 +426,8 @@
             box-shadow: 0 16px 40px rgba(5,5,8,0.35);
         }
         .req-card.recommended {
-            border-color: rgba(196,155,90,0.25);
-            background: rgba(196,155,90,0.03);
+            border-color: rgba(101,232,206,0.25);
+            background: rgba(101,232,206,0.03);
         }
         .req-card.recommended::before {
             content: '';
@@ -560,8 +451,8 @@
             margin-bottom: 1rem;
         }
         .req-card.recommended .req-badge {
-            background: rgba(196,155,90,0.1);
-            border-color: rgba(196,155,90,0.25);
+            background: rgba(101,232,206,0.1);
+            border-color: rgba(101,232,206,0.25);
             color: var(--accent);
         }
         .req-card h3 {
@@ -693,14 +584,6 @@
         }
 
         .companion-badges { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1.25rem; flex-wrap: wrap; }
-        .companion-visual {
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            border: 1px solid var(--border);
-            max-width: 720px;
-            margin: 2.5rem auto 0;
-        }
-
         /* ===== FAQ ===== */
         .faq-section { background: var(--bg-elevated); border-top: 1px solid var(--border); }
         .faq-list { max-width: 720px; margin: 0 auto; }
@@ -796,7 +679,7 @@
         @keyframes vinyl-spin { to { transform: rotate(1turn); } }
         .anthem-frame video {
             display: block; width: 100%; aspect-ratio: 16 / 9; height: auto;
-            background: #050508; border-radius: calc(var(--radius-lg) - 2px);
+            background: #071119; border-radius: calc(var(--radius-lg) - 2px);
         }
         .anthem-frame video:focus-visible { outline-offset: -5px; }
         .anthem-frame video:not([controls]) { cursor: pointer; }
@@ -828,46 +711,129 @@
         }
         .reveal.revealed { opacity: 1; transform: translateY(0); filter: blur(0); }
 
-        /* ===== Responsive ===== */
-        @media (max-width: 1024px) {
-            .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
-            .hero { padding-top: 6rem; text-align: center; }
-            .hero h1, .hero p { margin-left: auto; margin-right: auto; }
-            .hero-badges, .cta-row { justify-content: center; }
-            .memory-list { grid-template-columns: 1fr; }
-            .themes-grid { grid-template-columns: repeat(2, 1fr); }
-            .tools-grid { grid-template-columns: repeat(2, 1fr); }
-            .footer-grid { grid-template-columns: 1fr 1fr; }
+        /* Section rhythm and narrow screens */
+        .section-header { max-width: 46rem; margin-bottom: 2.5rem; }
+        .section-header h2, .anthem h2 { font-size: clamp(2.1rem, 3.65vw, 3.6rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; }
+        .section-header p { font-size: 1.09rem; max-width: 61ch; line-height: 1.55; }
+        .section-header.center p { margin-inline: auto; }
+        .tools-grid { gap: 1rem 2rem; }
+        .tool-category, .memory-item {
+            background: transparent; padding: 1.45rem 0; border: 0; border-top: 1px solid var(--border-hover);
+            border-radius: 0;
         }
-        @media (max-width: 900px) {
-            .navbar { width: calc(100% - 2rem); padding: 0.5rem 1rem; gap: 0.8rem; }
+        .tool-category:hover, .memory-item:hover { transform: none; border-color: var(--accent); background: transparent; }
+        .tool-category h4 { font-size: 1.08rem; text-transform: none; letter-spacing: -.01em; gap: .7rem; }
+        .tool-category li, .memory-item p { font-size: .96rem; color: var(--text-secondary); }
+        .memory-list { gap: 0 2rem; }
+        .memory-item h4 { font-size: 1.08rem; }
+        .memory-item .mi-icon { color: var(--accent); }
+        .memory-visual { max-width: 680px; }
+        .footer-col a, .footer-brand p { font-size: .96rem; }
+        .footer-bottom { font-size: .85rem; }
+        .req-badge, .companion-badge { color: var(--text-secondary); }
+        .install-tab { flex-shrink: 0; }
+        .btn:focus-visible, .view-picker button:focus-visible { outline-offset: 4px; }
+        .req-card.recommended { border-color: #3a776e; }
+        .install-note, .req-note { color: var(--text-secondary); }
+        .anthem-download { margin-block: .4rem; }
+        .faq-q { font-size: 1.06rem; }
+        .faq-a p { font-size: 1rem; }
+        .memory-item h4, .tool-category h4 { line-height: 1.3; }
+        .faq-item:not(.open) .faq-a { visibility: hidden; }
+        .faq-item.open .faq-a { max-height: 50rem; }
+        @media (hover: none) {
+            .expand { opacity: 1; transform: none; width: 2rem; height: 2rem; top: .7rem; right: .7rem; }
+        }
+        @media (max-width: 1150px) {
+            .hero .btn { padding: .8rem 1rem; font-size: .9rem; }
+            .hero .cta-row { gap: .6rem; }
+            .view-picker { gap: .1rem; }
+            .view-picker button { padding: .5rem .38rem; gap: .32rem; font-size: .84rem; }
+            .nav-links { gap: 1.2rem; }
+            .hero-grid { gap: 2rem; }
+            .themes-grid { gap: 1.2rem; }
+        }
+        @media (max-width: 990px) {
+            .navbar { gap: .8rem; padding-block: .6rem; }
             .nav-links {
-                display: none; position: absolute;
-                top: calc(100% + 0.5rem); left: 0; right: 0;
-                flex-direction: column; align-items: stretch;
-                background: #0c0c12;
-                box-shadow: 0 16px 40px rgba(5,5,8,0.6);
-                border: 1px solid var(--border);
-                border-radius: var(--radius-md);
-                padding: 0.5rem 1rem; gap: 0;
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                flex-direction: column; align-items: stretch; background: #0c202c;
+                border-bottom: 1px solid var(--border-hover); padding: 1rem 5%; gap: .1rem;
+                max-height: calc(100dvh - 5rem); overflow: auto;
             }
             .nav-links.nav-open { display: flex; }
-            .nav-links a { display: flex; align-items: center; min-height: 44px; font-size: 0.85rem; }
-            .nav-links a::after { display: none; }
+            .nav-links a { min-height: 44px; font-size: 1rem; }
             .mobile-menu-btn { display: block; }
             .lang-switch { margin-left: auto; }
+            .signal { opacity: .44; }
+            .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; max-width: 830px; }
+            .hero { padding-block: 7.7rem 3.5rem; text-align: center; }
+            .hero-content { padding: 0; }
+            .hero .eyebrow, .cta-row { justify-content: center; }
+            .hero h1 { font-size: clamp(3rem,7.8vw,4.35rem); margin-bottom: 1rem; }
+            .hero-content p { max-width: 48ch; margin-inline: auto; }
+            .hero .cta-row { margin-top: 1.4rem; }
+            .hero .anthem-link { margin: .55rem 0 -.5rem; }
+            .walkthrough { gap: 1.5rem; }
+            .themes-grid, .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .memory-list, .footer-grid { grid-template-columns: 1fr 1fr; }
         }
-        @media (max-width: 768px) {
-            .bento-grid { grid-template-columns: 1fr; }
-            .bento-card.col-2 { grid-column: span 1; }
-            .gallery-grid { grid-template-columns: 1fr; }
-            .gallery-item.wide { grid-column: span 1; }
-            .themes-grid { grid-template-columns: 1fr 1fr; }
-            .tools-grid { grid-template-columns: 1fr; }
-            .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-            .footer-bottom { flex-direction: column; text-align: center; }
+        @media (max-width: 760px) {
+            .walkthrough { grid-template-columns: minmax(0,1fr); }
+            .steps button { padding-block: 1.1rem; }
+            .steps button[aria-pressed=false] span { display: none; }
+            .steps span { grid-column: 1 / -1; }
+            .detail { max-width: 31rem; width: 100%; margin-inline: auto; }
+            .hero { padding-top: 6.7rem; }
+            .hero-grid { gap: 1.65rem; }
+            .hero .btn { min-height: 46px; }
+            .logo { font-size: 1.25rem; gap: .4rem; }
+            .logo img { width: 2.5rem; height: 2.5rem; }
+            .repo-link span { display: none; }
+            .view-picker { margin: 1rem 0 .75rem; justify-content: space-between; }
+            .view-picker button { flex-flow: column; gap: .28rem; font-size: .76rem; flex: 1; }
+            .view-note { font-size: .82rem; min-height: 3em; }
+            .themes-grid { gap: 1.4rem .8rem; }
+            .theme-shot span { margin-top: .5rem; font-size: .95rem; }
+            .memory-list, .req-grid { grid-template-columns: minmax(0,1fr); }
             .install-tabs { width: 100%; overflow-x: auto; border-radius: var(--radius-md); }
-            section { padding: 4rem 0 5rem; }
+            .install-tab { font-size: .8rem; padding-inline: .82rem; }
+            .install-panel, .code-block { max-width: 100%; }
+            .section-header { margin-bottom: 1.85rem; }
+            .section-header p { font-size: 1rem; }
+            .screen { padding: 3px; border-radius: .98rem; }
+            .screen img, .theme-shot img { border-radius: .8rem; }
+            section { padding: 3.85rem 0; }
+            .footer-grid { gap: 1.5rem; }
+            .footer-bottom { flex-direction: column; text-align: center; gap: 1rem; }
+            .viewer-footer { gap: .3rem; padding: .35rem; }
+            .viewer-footer p { font-size: .82rem; }
+        }
+        @media (max-width: 530px) {
+            .tools-grid { gap: 0 .85rem; }
+            .tool-category h4 { font-size: .96rem; }
+            .tool-category li { font-size: .87rem; overflow-wrap: anywhere; }
+            .tool-category h4 svg { display: none; }
+            .hero .eyebrow { font-size: .67rem; letter-spacing: .08em; }
+            .hero-content p { font-size: 1rem; }
+            .view-picker button { font-size: .7rem; padding-inline: .3rem; }
+            .lang-switch button { padding: .48rem .4rem; }
+        }
+        @media (max-width: 395px) {
+            .navbar { gap: .5rem; padding-inline: .9rem; }
+            .hero .btn { font-size: .84rem; padding: .75rem .8rem; }
+            .hero h1 { font-size: clamp(2.4rem,11.8vw,3rem); }
+            .hero .cta-row .btn svg { width: .98rem; }
+            .hero .cta-row .btn { gap: .32rem; }
+            .container { padding-inline: 1rem; }
+            .view-picker button { padding-inline: .16rem; font-size: .66rem; }
+            .footer-grid { grid-template-columns: minmax(0,1fr); }
+        }
+        @media (max-height: 520px) and (orientation: landscape) {
+            #viewer { width: min(96vw, (100dvh - 4rem)*1.6); }
+            .viewer-footer { position: absolute; left: 0; right: 0; bottom: 0; pointer-events: none; }
+            .viewer-footer :is(a,button) { pointer-events: auto; background-color: var(--bg); }
+            .viewer-footer p { visibility: hidden; }
         }
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
@@ -875,154 +841,382 @@
             .reveal { opacity: 1; transform: none; filter: none; }
         }
     </style>
+    <noscript><style>.reveal { opacity: 1; transform: none; filter: none; } .view-picker, .lang-switch, .launchpad, .app-note, .steps small { display: none; } .steps button[aria-pressed=false] span { display: block; }</style></noscript>
 </head>
 <body>
     <div id="nav-sentinel" style="position:absolute;top:0;left:0;width:100%;height:1px;pointer-events:none" aria-hidden="true"></div>
     <a href="#main" class="skip-link" data-i18n="skipLink">Zum Inhalt springen</a>
 
-    <div class="ambient-glow a"></div>
-    <div class="ambient-glow b"></div>
-    <div class="ambient-glow c"></div>
-
     <nav class="navbar" id="navbar">
-        <a href="#" class="logo">
-            <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/ui/favicon-96x96.png" alt="AuraGo" width="96" height="96">
+        <a href="#home" class="logo">
+            <img src="screens/gopher.webp" alt="" width="96" height="96">
             <span>Aura<span>Go</span></span>
         </a>
         <ul class="nav-links" id="navLinks">
-            <li><a href="#features" data-i18n="nav.features">Features</a></li>
-            <li><a href="#gallery" data-i18n="nav.screenshots">Screenshots</a></li>
-            <li><a href="#tools" data-i18n="nav.tools">Tools</a></li>
-            <li><a href="#memory" data-i18n="nav.memory">Memory</a></li>
-            <li><a href="#install" data-i18n="nav.install">Install</a></li>
-            <li><a href="#companion" data-i18n="nav.companion">agodesk</a></li>
-            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
-            <li><a href="https://github.com/antibyte/AuraGo" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a></li>
+            <li><a href="#home" data-i18n="nav.screenshots">Desktop</a></li>
+            <li><a href="#features" data-i18n="nav.features">Agent</a></li>
+            <li><a href="#apps" data-i18n="nav.apps">Apps</a></li>
+            <li><a href="#themes" data-i18n="nav.themes">Designs</a></li>
+            <li><a href="#tools" data-i18n="nav.tools">Integrationen</a></li>
+            <li><a href="#install" data-i18n="nav.install">Installation</a></li>
+            <li><a href="#faq" data-i18n="nav.faq"></a></li>
         </ul>
         <div class="lang-switch" id="langSwitch" role="group" aria-label="Sprache">
             <button type="button" data-lang="de" class="active" aria-pressed="true">DE</button>
             <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
+        <a class="repo-link" aria-label="GitHub" href="https://github.com/antibyte/AuraGo" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58l-.02-2.24c-3.34.72-4.04-1.42-4.04-1.42-.54-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.93 0-1.3.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22l-.02 3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0Z"/></svg>
+            <span>GitHub</span>
+        </a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menü" aria-controls="navLinks" aria-expanded="false">&#9776;</button>
     </nav>
 
     <main id="main" tabindex="-1">
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow">Open Source &middot; Self-Hosted</span></div>
-                    <h1 data-i18n="hero.title">Dein <em>Home Lab AI Agent</em><span class="hero-tagline">Single Binary, zero Dependencies.</span></h1>
-                    <p data-i18n="hero.desc">AuraGo läuft auf deiner Hardware mit direktem Zugriff auf deine Infrastruktur. Alle Daten bleiben lokal, 24/7.</p>
-                    <div class="hero-badges">
-                        <span class="hero-badge ok"><span class="dot"></span>Go 1.27+</span>
-                        <span class="hero-badge ok"><span class="dot"></span>MIT License</span>
-                        <span class="hero-badge ok"><span class="dot"></span>Docker Ready</span>
-                        <span class="hero-badge ok"><span class="dot"></span><span data-i18n="hero.badgeLang">16 UI-Sprachen</span></span>
-                    </div>
-                    <div class="cta-row">
-                        <a href="#install" class="btn btn-primary"><span data-i18n="hero.cta1">Jetzt installieren</span> <span class="btn-arrow">&#8594;</span></a>
-                        <a href="https://github.com/antibyte/AuraGo" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="hero.cta2">Auf GitHub ansehen</a>
-                    </div>
-                    <a class="anthem-link" href="#anthem">
-                        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 9v2m4-6v10m4-13v16m4-12v8m4-6v4"/></svg>
-                        <span data-i18n="anthem.link">Musikvideo ansehen</span> · 3:38
+    <section id="home" class="hero" aria-labelledby="desktop-title">
+        <svg class="signal" viewBox="0 0 1600 850" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+                <linearGradient id="tide" x1="0" x2="1" y1=".9" y2=".2">
+                    <stop stop-color="#56e5d2" stop-opacity=".02"/>
+                    <stop offset=".35" stop-color="#54dcbb" stop-opacity=".31"/>
+                    <stop offset=".7" stop-color="#3ea5da" stop-opacity=".11"/>
+                    <stop offset="1" stop-color="#4dd8ea" stop-opacity=".48"/>
+                </linearGradient>
+                <path id="current" d="M-50 600 C310 520 254 853 652 671 S863 130 1271 240 Q1502 360 1710 50"/>
+            </defs>
+            <g stroke="url(#tide)" fill="none" stroke-width=".92">
+                <use href="#current" transform="translate(0 0) rotate(0 800 425)"/>
+                <use href="#current" transform="translate(-4 8) rotate(-0.38 800 425)"/>
+                <use href="#current" transform="translate(-8 16) rotate(-0.76 800 425)"/>
+                <use href="#current" transform="translate(-12 24) rotate(-1.1400000000000001 800 425)"/>
+                <use href="#current" transform="translate(-16 32) rotate(-1.52 800 425)"/>
+                <use href="#current" transform="translate(-20 40) rotate(-1.9 800 425)"/>
+                <use href="#current" transform="translate(-24 48) rotate(-2.2800000000000002 800 425)"/>
+                <use href="#current" transform="translate(-28 56) rotate(-2.66 800 425)"/>
+                <use href="#current" transform="translate(-32 64) rotate(-3.04 800 425)"/>
+                <use href="#current" transform="translate(-36 72) rotate(-3.42 800 425)"/>
+                <use href="#current" transform="translate(-40 80) rotate(-3.8 800 425)"/>
+                <use href="#current" transform="translate(-44 88) rotate(-4.18 800 425)"/>
+                <use href="#current" transform="translate(-48 96) rotate(-4.5600000000000005 800 425)"/>
+                <use href="#current" transform="translate(-52 104) rotate(-4.94 800 425)"/>
+                <use href="#current" transform="translate(-56 112) rotate(-5.32 800 425)"/>
+                <use href="#current" transform="translate(-60 120) rotate(-5.7 800 425)"/>
+                <use href="#current" transform="translate(-64 128) rotate(-6.08 800 425)"/>
+                <use href="#current" transform="translate(-68 136) rotate(-6.46 800 425)"/>
+                <use href="#current" transform="translate(-72 144) rotate(-6.84 800 425)"/>
+                <use href="#current" transform="translate(-76 152) rotate(-7.22 800 425)"/>
+                <use href="#current" transform="translate(-80 160) rotate(-7.6 800 425)"/>
+                <use href="#current" transform="translate(-84 168) rotate(-7.98 800 425)"/>
+                <use href="#current" transform="translate(-88 176) rotate(-8.36 800 425)"/>
+                <use href="#current" transform="translate(-92 184) rotate(-8.74 800 425)"/>
+            </g>
+        </svg>
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="hero.eyebrow">Open Source · Selbst gehostet</span></div>
+                <h1 id="desktop-title" data-i18n="hero.title">Dein Desktop.<br><em>Dein KI-Agent.</em></h1>
+                <p data-i18n="hero.desc">Steuere Dein Homelab, lass den Agenten Aufgaben übernehmen und mach Musik in der Kaffeepause. AuraGo läuft auf Deinem Server und öffnet sich im Browser.</p>
+                <div class="cta-row">
+                    <a href="#install" class="btn btn-primary">
+                        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                        <span data-i18n="hero.cta1">AuraGo installieren</span>
+                    </a>
+                    <a href="#features" class="btn btn-ghost">
+                        <span data-i18n="hero.cta2">So geht’s</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
                     </a>
                 </div>
-                <div class="hero-visual reveal">
-                    <div class="hero-screenshot">
-                        <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/dashboard.png" alt="AuraGo Dashboard" width="1440" height="1233" loading="eager" fetchpriority="high">
-                    </div>
+                <a class="anthem-link" href="#anthem">
+                    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 9v2m4-6v10m4-13v16m4-12v8m4-6v4"/></svg>
+                    <span data-i18n="anthem.link">Musikvideo ansehen</span> · 3:38
+                </a>
+            </div>
+            <div class="showcase" id="gallery">
+                <a class="screen" href="screens/control-de.webp" data-view="control" aria-haspopup="dialog">
+                    <img alt="Agentenchat und Mission Control auf dem virtuellen Desktop" src="screens/control-de.webp" width="1600" height="1000" fetchpriority="high">
+                    <span class="expand"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+                </a>
+                <div class="view-picker" role="group" aria-label="Desktop-Ansicht wählen" data-i18n="gallery.label" data-i18n-attr="aria-label">
+                    <button type="button" data-pick="control" aria-pressed="true"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 10h8m-8 4h5"/></svg><span data-i18n="view.control">Agent</span></button>
+                    <button type="button" data-pick="automation" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v6H4zM14 15h6v6h-6zM7 9v4a4 4 0 0 0 4 4h3m-4-10h4a3 3 0 0 1 3 3v5"/></svg><span data-i18n="view.automation">EasyDrag</span></button>
+                    <button type="button" data-pick="docker" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h14l2-3 1 2 3 1-4 2c-2 6-13 9-16-2ZM5 9h1m3 0h1m3 0h1M9 6h1m3 0h1m-1-3h1"/></svg><span data-i18n="view.docker">Docker</span></button>
+                    <button type="button" data-pick="music" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6m4-9v12m5-15v18m5-14v10m4-8v6"/></svg><span data-i18n="view.music">Studio</span></button>
+                    <button type="button" data-pick="drift" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10q3 0 4 5l1 6q.3 4-3 2l-4-4H9l-4 4q-3.3 2-3-2l1-6q1-5 4-5Zm-2 5h4M7 9v4m9-1h.1M18 10h.1"/></svg><span data-i18n="view.drift">Arcade</span></button>
                 </div>
+                <div id="view-note" class="view-note" aria-live="polite">Agentenchat und Mission Control auf dem virtuellen Desktop</div>
             </div>
         </div>
     </section>
 
     <section id="features" class="features-section">
         <div class="container">
-            <div class="section-header center reveal">
-                <div class="eyebrow"><span data-i18n="features.eyebrow">Was AuraGo kann</span></div>
-                <h2 data-i18n="features.title">Alles, was ein <em>AI Agent</em> braucht</h2>
-                <p data-i18n="features.subtitle">100+ integrierte Tools, ein leistungsfähiges Memory-System, Security-First-Architektur und eine vollständige Web-Oberfläche.</p>
+            <div class="section-header">
+                <div class="eyebrow" data-i18n="features.eyebrow">Der Agent im Alltag</div>
+                <h2 data-i18n="features.title">Vom Chat zur <em>Mission.</em></h2>
             </div>
-            <div class="bento-grid">
-                <div class="bento-card reveal">
-                    <div class="bento-icon">&#129504;</div>
-                    <h3>Personality Engine V2</h3>
-                    <p data-i18n="features.personality">Lernt deine Präferenzen, deinen Tech-Stack und Kommunikationsstil kennen. Passt sich über Zeit an dich an und entwickelt eine eigene Persönlichkeit.</p>
+            <div class="walkthrough">
+                <div class="steps">
+                    <button type="button" data-show="control" aria-pressed="true">
+                        <small>01</small><strong data-i18n="step.0">„Wie sieht’s im Homelab aus?“</strong>
+                        <span data-i18n="body.0">Über das Chat-Symbol im Fenster fragst Du den Agenten direkt zur App. Mit den passenden Freigaben prüft er zum Beispiel Container und freien Speicher.</span>
+                    </button>
+                    <button type="button" data-show="control" aria-pressed="false">
+                        <small>02</small><strong data-i18n="step.1">Jeden Morgen um sieben</strong>
+                        <span data-i18n="body.1">Bitte den Agenten, täglich nachzusehen. In Mission Control kannst Du den Auftrag prüfen, die Uhrzeit ändern oder die Mission pausieren.</span>
+                    </button>
+                    <button type="button" data-show="docker" aria-pressed="false">
+                        <small>03</small><strong data-i18n="step.2">Selbst nachsehen</strong>
+                        <span data-i18n="body.2">Öffne den Docker Manager direkt neben dem Chat. Hier siehst Du laufende Dienste, ihre Ports und die verwendeten Images.</span>
+                    </button>
                 </div>
-                <div class="bento-card reveal">
-                    <div class="bento-icon">&#128737;</div>
-                    <h3>LLM Guardian</h3>
-                    <p data-i18n="features.guardian">AI-gestützter Security-Scanner überwacht jeden Tool-Call und externen Content auf Bedrohungen. Bevor etwas passiert.</p>
-                </div>
-                <div class="bento-card reveal">
-                    <div class="bento-icon">&#9889;</div>
-                    <h3>Adaptive Tools</h3>
-                    <p data-i18n="features.adaptive">Intelligente Filterung von 100+ Tools basierend auf dem Gesprächskontext. Spart Tokens, verbessert Genauigkeit.</p>
-                </div>
-                <div class="bento-card col-2 reveal">
-                    <div class="bento-icon">&#128274;</div>
-                    <h3>AES-256 Vault</h3>
-                    <p data-i18n="features.vault">Alle Secrets mit AES-256-GCM verschlüsselt. Kein Zugriff durch den Agenten. Web UI mit bcrypt-Passwörtern und TOTP 2FA. Granulare Danger-Zone-Toggles für Shell, Python, Filesystem, Network und Self-Update.</p>
-                </div>
-                <div class="bento-card reveal">
-                    <div class="bento-icon">&#128242;</div>
-                    <h3>PWA &amp; Mobile</h3>
-                    <p data-i18n="features.pwa">Als Progressive Web App installierbar. Sprachsteuerung und TTS für ein natives Mobile-Erlebnis. Verschiedene Chat-Themes: Cyberwar, Retro CRT, Dark Sun, Lollipop.</p>
-                </div>
-                <div class="bento-card reveal">
-                    <div class="bento-icon">&#127912;</div>
-                    <h3>Generative Media</h3>
-                    <p data-i18n="features.media">Erstelle Bilder, Musik und kurze Videos. PDF-Generierung für Rechnungen und Berichte. Dokumenten-Extraktion mit LLM-Zusammenfassung.</p>
-                </div>
-                <div class="bento-card col-2 reveal">
-                    <div class="bento-icon">&#129302;</div>
-                    <h3>Native Function Calling</h3>
-                    <p data-i18n="features.fncall">OpenAI-kompatible Tool-Calls mit Auto-Detection für viele Modelle. Unterstützung für OpenAI, Anthropic, Ollama und alle OpenAI-kompatiblen APIs.</p>
-                    <div class="tag-list">
-                        <span class="tag">OpenAI</span>
-                        <span class="tag">Anthropic</span>
-                        <span class="tag">Ollama</span>
-                        <span class="tag">OpenRouter</span>
-                    </div>
+                <div class="detail">
+                    <a class="detail-target" href="screens/control-de.webp" data-view="control" data-step="0" aria-haspopup="dialog">
+                        <img src="screens/control-de.webp" alt="Agentenchat und Mission Control auf dem virtuellen Desktop" width="1600" height="1000" loading="lazy">
+                        <span class="expand"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+                    </a>
+                    <p data-i18n="features.fixture">Aufnahmen aus AuraGo mit Beispieldaten</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="gallery" class="gallery-section">
+    <section id="apps" class="apps-section" aria-labelledby="apps-title">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow" data-i18n="apps.label">Im Startmenü</div>
+                <h2 id="apps-title" data-i18n="apps.title"><em>83 Apps.</em> Ein Desktop.</h2>
+                <p data-i18n="apps.intro">Plane eine Mission, zeichne ein 3D-Modell oder spiel eine Runde Schach. Such nach einer App oder einer Aufgabe.</p>
+            </div>
+            <div class="launchpad">
+                <div class="app-toolbar">
+                    <label class="app-search">
+                        <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0Zm-2 5 5 6"/></svg>
+                        <input type="search" aria-label="Apps durchsuchen" placeholder="Apps durchsuchen" autocomplete="off" maxlength="80" spellcheck="false" aria-controls="app-catalog" data-i18n="apps.find" data-i18n-attr="placeholder">
+                    </label>
+                    <span class="app-count" aria-live="polite"></span>
+                </div>
+                <div class="categories" role="group" aria-label="App-Kategorien" data-i18n="apps.groups" data-i18n-attr="aria-label">
+                    <button type="button" data-group="ai" aria-controls="app-catalog" data-i18n="apps.ai">KI & Agenten</button>
+                    <button type="button" data-group="office" aria-controls="app-catalog" data-i18n="apps.office">Büro</button>
+                    <button type="button" data-group="creative" aria-controls="app-catalog" data-i18n="apps.creative">Kreativ</button>
+                    <button type="button" data-group="system" aria-controls="app-catalog" data-i18n="apps.system">System</button>
+                    <button type="button" data-group="comms" aria-controls="app-catalog" data-i18n="apps.comms">Kommunikation</button>
+                    <button type="button" data-group="dev" aria-controls="app-catalog" data-i18n="apps.dev">Entwicklung</button>
+                    <button type="button" data-group="media" aria-controls="app-catalog" data-i18n="apps.media">Medien</button>
+                    <button type="button" data-group="games" aria-controls="app-catalog" data-i18n="apps.games">Spiele</button>
+                </div>
+                <ul id="app-catalog"></ul>
+                <p class="no-results" data-i18n="apps.empty" hidden></p>
+            </div>
+            <p class="app-note" data-i18n="apps.note">Die Vorschau zeigt die Einträge des Startmenüs. Manche Apps benötigen eine aktivierte Integration, zusätzliche Dienste oder passende Hardware.</p>
+        </div>
+        <noscript><p class="container"><a href="https://github.com/antibyte/AuraGo#yes-there-is-an-actual-desktop">Apps auf GitHub ansehen →</a></p></noscript>
+    </section>
+
+    <section id="themes" class="themes-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="eyebrow" data-i18n="themes.eyebrow">Desktop-Designs</div>
+                <h2 data-i18n="themes.title">Welcher Desktop <em>ist Deiner?</em></h2>
+                <p data-i18n="themes.subtitle">Vier von 16 Designs. Öffne eine Ansicht, um die Fenster, Symbole und Menüs aus der Nähe zu sehen.</p>
+            </div>
+            <div class="themes-grid">
+                <a class="theme-shot" href="screens/launcher-de.webp" data-view="launcher" aria-haspopup="dialog">
+                    <img width="1440" height="900" src="screens/launcher-de.webp" alt="Das helle Fruity-Design mit schwebendem Dock und App-Auswahl" loading="lazy" decoding="async">
+                    <span>Fruity<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+                </a>
+                <a class="theme-shot" href="screens/neon-de.webp" data-view="neon" aria-haspopup="dialog">
+                    <img width="1440" height="900" src="screens/neon-de.webp" alt="Das Startmenü im Neonlicht einer verregneten Stadt" loading="lazy" decoding="async">
+                    <span>Cyberpunk<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+                </a>
+                <a class="theme-shot" href="screens/voxel-de.webp" data-view="voxel" aria-haspopup="dialog">
+                    <img width="1440" height="900" src="screens/voxel-de.webp" alt="Voxel World mit schwebender Insel und offenem Startmenü" loading="lazy" decoding="async">
+                    <span>Voxel World<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+                </a>
+                <a class="theme-shot" href="screens/retro-de.webp" data-view="retro" aria-haspopup="dialog">
+                    <img width="1440" height="900" src="screens/retro-de.webp" alt="Das Amiga-Design mit Retro-Fenstern und Mondlandschaft in Pixelgrafik" loading="lazy" decoding="async">
+                    <span>Amiga<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <dialog id="viewer" aria-labelledby="viewer-title">
+        <div class="viewer-header">
+            <span class="view-count"></span>
+            <h2 id="viewer-title"></h2>
+            <button type="button" class="viewer-close" data-i18n="gallery.close" data-i18n-attr="aria-label" autofocus><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        </div>
+        <div class="viewer-stage">
+            <img class="viewer-image" alt="">
+            <span class="viewer-status" role="status"></span>
+        </div>
+        <div class="viewer-footer">
+            <button type="button" class="viewer-prev" data-i18n="gallery.prev" data-i18n-attr="aria-label"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+            <p class="viewer-caption" aria-live="polite"></p>
+            <a class="viewer-original" data-i18n="gallery.original" data-i18n-attr="aria-label" target="_blank" rel="noopener"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></a>
+            <button type="button" class="viewer-next" data-i18n="gallery.next" data-i18n-attr="aria-label"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        </div>
+    </dialog>
+
+    <section id="tools" class="tools-section">
         <div class="container">
             <div class="section-header center reveal">
-                <div class="eyebrow"><span data-i18n="gallery.eyebrow">Im Einsatz</span></div>
-                <h2 data-i18n="gallery.title">So sieht <em>AuraGo</em> aus</h2>
-                <p data-i18n="gallery.subtitle">Dashboard, Chat, Container-Management, Konfiguration und Themes – alles aus dem Browser.</p>
+                <div class="eyebrow"><span data-i18n="tools.eyebrow">Integrationen</span></div>
+                <h2 data-i18n="tools.title">Was darf Dein Agent <em>steuern?</em></h2>
+                <p data-i18n="tools.subtitle">Du entscheidest, welche Dienste Du verbindest und welche Werkzeuge der Agent nutzen darf. Einige brauchen eigene Konten, Hardware oder Docker.</p>
             </div>
-            <div class="gallery-grid">
-                <div class="gallery-item reveal">
-                    <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/dashboard.png" alt="Dashboard" width="1440" height="1233" loading="lazy" decoding="async">
-                    <div class="gallery-label" data-i18n="gallery.dashboard">Dashboard</div>
+            <div class="tools-grid">
+                <div class="tool-category">
+                    <h4><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10h-6v-7H9v7H3z"/></svg> <span data-i18n="tools.home">Homelab</span></h4>
+                    <ul>
+                        <li data-i18n="tools.hl1">Docker &amp; Compose</li>
+                        <li data-i18n="tools.hl2">Proxmox VMs / LXC</li>
+                        <li data-i18n="tools.hl3">Home Assistant</li>
+                        <li data-i18n="tools.hl4">TrueNAS / ZFS</li>
+                        <li data-i18n="tools.hl5">Wake-on-LAN</li>
+                        <li data-i18n="tools.hl6">AdGuard Home</li>
+                        <li data-i18n="tools.hl7">Fritz!Box TR-064</li>
+                    </ul>
                 </div>
-                <div class="gallery-item reveal">
-                    <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/chat.png" alt="Chat" width="1915" height="867" loading="lazy" decoding="async">
-                    <div class="gallery-label" data-i18n="gallery.chat">Chat</div>
+                <div class="tool-category">
+                    <h4><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20v14H2zM6 9l3 3-3 3m6 0h5"/></svg> <span data-i18n="tools.system">System</span></h4>
+                    <ul>
+                        <li data-i18n="tools.sy1">Shell und Python-Sandbox</li>
+                        <li data-i18n="tools.sy2">SSH-Inventar</li>
+                        <li data-i18n="tools.sy3">Ansible Playbooks</li>
+                        <li data-i18n="tools.sy4">Cron und Missionen</li>
+                        <li data-i18n="tools.sy5">Tailscale VPN</li>
+                        <li data-i18n="tools.sy6">Firewall-Monitor</li>
+                    </ul>
                 </div>
-                <div class="gallery-item reveal">
-                    <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/containers.png" alt="Containers" width="1909" height="858" loading="lazy" decoding="async">
-                    <div class="gallery-label" data-i18n="gallery.containers">Container Management</div>
+                <div class="tool-category">
+                    <h4><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19a5 5 0 1 1 1-10 6 6 0 0 1 12 2 4 4 0 0 1 0 8Z"/></svg> <span data-i18n="tools.cloud">Cloud</span></h4>
+                    <ul>
+                        <li data-i18n="tools.cl1">Google Workspace</li>
+                        <li data-i18n="tools.cl2">GitHub Repos / Issues</li>
+                        <li data-i18n="tools.cl3">S3 / MinIO / Wasabi</li>
+                        <li data-i18n="tools.cl4">OneDrive (Graph API)</li>
+                        <li data-i18n="tools.cl5">Netlify Deploy</li>
+                        <li data-i18n="tools.cl6">Cloudflare Tunnel</li>
+                        <li data-i18n="tools.cl7">WebDAV / Koofr</li>
+                    </ul>
                 </div>
-                <div class="gallery-item reveal">
-                    <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/config.png" alt="Config" width="1909" height="863" loading="lazy" decoding="async">
-                    <div class="gallery-label" data-i18n="gallery.config">Konfiguration</div>
+                <div class="tool-category">
+                    <h4><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 10h8m-8 4h5"/></svg> <span data-i18n="tools.comm">Kommunikation</span></h4>
+                    <ul>
+                        <li data-i18n="tools.co1">Telegram und WhatsApp</li>
+                        <li data-i18n="tools.co2">Discord</li>
+                        <li data-i18n="tools.co3">Rocket.Chat</li>
+                        <li data-i18n="tools.co4">E-Mail mit IMAP und SMTP</li>
+                        <li data-i18n="tools.co5">Telnyx für SMS und Telefonie</li>
+                        <li data-i18n="tools.co6">Pushover / ntfy</li>
+                    </ul>
                 </div>
-                <div class="gallery-item wide reveal">
-                    <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/desktop.png" alt="Virtual Desktop" width="1440" height="900" loading="lazy" decoding="async">
-                    <div class="gallery-label" data-i18n="gallery.desktop">Virtual Desktop im Browser</div>
+                <div class="tool-category">
+                    <h4><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> <span data-i18n="tools.dev">Entwicklung</span></h4>
+                    <ul>
+                        <li data-i18n="tools.dv1">Git und GitHub</li>
+                        <li data-i18n="tools.dv2">DuckDuckGo und Brave</li>
+                        <li data-i18n="tools.dv3">VirusTotal</li>
+                        <li data-i18n="tools.dv4">Code Studio</li>
+                        <li data-i18n="tools.dv5">Virtuelle Computer</li>
+                        <li data-i18n="tools.dv6">Kaggle-Notebooks</li>
+                    </ul>
+                </div>
+                <div class="tool-category">
+                    <h4><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 16l5-5 4 4 3-3 6 6M16 8h.1"/></svg> <span data-i18n="tools.gen">Medien & KI</span></h4>
+                    <ul>
+                        <li data-i18n="tools.gn1">Bilderzeugung</li>
+                        <li data-i18n="tools.gn2">Musik und Videos</li>
+                        <li data-i18n="tools.gn3">Spracherkennung und Sprachausgabe</li>
+                        <li data-i18n="tools.gn4">PDF-Berichte</li>
+                        <li data-i18n="tools.gn5">Chromecast</li>
+                        <li data-i18n="tools.gn6">Bildanalyse</li>
+                    </ul>
+                </div>
+                <div class="tool-category">
+                    <h4><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM6 16v-4h12v4M12 8v4"/></svg> <span data-i18n="tools.net">Netzwerk</span></h4>
+                    <ul>
+                        <li data-i18n="tools.nt1">Ping und Portscan</li>
+                        <li data-i18n="tools.nt2">Gerätesuche mit mDNS und UPnP</li>
+                        <li data-i18n="tools.nt3">Webseiten erfassen</li>
+                        <li data-i18n="tools.nt4">PostgreSQL, MySQL und SQLite</li>
+                        <li data-i18n="tools.nt5">Ausgehende Webhooks</li>
+                        <li data-i18n="tools.nt6">Eingehende Webhooks</li>
+                    </ul>
+                </div>
+                <div class="tool-category">
+                    <h4><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg> <span data-i18n="tools.incoming">Eingänge</span></h4>
+                    <ul>
+                        <li data-i18n="tools.ic1">GitHub Webhooks</li>
+                        <li data-i18n="tools.ic2">Alertmanager</li>
+                        <li data-i18n="tools.ic3">Home-Assistant-Ereignisse</li>
+                        <li data-i18n="tools.ic4">MeshCentral RMM</li>
+                        <li data-i18n="tools.ic5">MQTT-Nachrichten</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
+    <section id="memory" class="memory-section">
+        <div class="container">
+            <div class="section-header center reveal">
+                <div class="eyebrow"><span data-i18n="memory.eyebrow">Gedächtnis</span></div>
+                <h2 data-i18n="memory.title">Wo waren wir <em>gestern?</em></h2>
+                <p data-i18n="memory.subtitle">AuraGo kann sich merken, welche Dienste auf welchem Rechner laufen. Beim nächsten Gespräch kann der Agent passende Notizen und frühere Entscheidungen wiederfinden.</p>
+            </div>
+            <div class="memory-visual reveal">
+                <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/assets/readme/gopher-memory-map.webp" alt="Illustration: Verlauf, Core Memory, semantisches Memory und Knowledge Graph fließen in den Kontext für das Modell" data-i18n="memory.alt" data-i18n-attr="alt" width="1448" height="1086" loading="lazy" decoding="async">
+            </div>
+            <div class="memory-list">
+                    <div class="memory-item">
+                        <div class="mi-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 3v-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 10h8m-8 4h5"/></svg></div>
+                        <div>
+                            <h4 data-i18n="memory.st.title">Short-Term Memory</h4>
+                            <p data-i18n="memory.st.desc">Der jüngste Gesprächsverlauf liefert den Kontext für Rückfragen.</p>
+                        </div>
+                    </div>
+                    <div class="memory-item">
+                        <div class="mi-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0Zm-2 5 5 6"/></svg></div>
+                        <div>
+                            <h4 data-i18n="memory.lt.title">Long-Term RAG</h4>
+                            <p data-i18n="memory.lt.desc">Die semantische Suche findet passende Dokumente und frühere Notizen.</p>
+                        </div>
+                    </div>
+                    <div class="memory-item">
+                        <div class="mi-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM6 16v-4h12v4M12 8v4"/></svg></div>
+                        <div>
+                            <h4 data-i18n="memory.kg.title">Knowledge Graph</h4>
+                            <p data-i18n="memory.kg.desc">Der Wissensgraph verbindet Geräte, Dienste und ihre Beziehungen.</p>
+                        </div>
+                    </div>
+                    <div class="memory-item">
+                        <div class="mi-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM3 5l9 8 9-8"/></svg></div>
+                        <div>
+                            <h4 data-i18n="memory.core.title">Core Memory &amp; Journal</h4>
+                            <p data-i18n="memory.core.desc">Wichtige Fakten bleiben griffbereit. Das Journal hält Ereignisse fest.</p>
+                        </div>
+                    </div>
+                    <div class="memory-item">
+                        <div class="mi-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h6v6H4zM14 15h6v6h-6zM7 9v4a4 4 0 0 0 4 4h3m-4-10h4a3 3 0 0 1 3 3v5"/></svg></div>
+                        <div>
+                            <h4 data-i18n="memory.smart.title">Co-Agenten</h4>
+                            <p data-i18n="memory.smart.desc">Bei größeren Aufträgen kann AuraGo Teilaufgaben an weitere Agenten abgeben.</p>
+                        </div>
+                    </div>
+                    <div class="memory-item">
+                        <div class="mi-icon"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+                        <div>
+                            <h4 data-i18n="memory.ins.title">Insights &amp; Korrekturen</h4>
+                            <p data-i18n="memory.ins.desc">Prüfe, worauf eine Erkenntnis beruht, und korrigiere falsche Erinnerungen.</p>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Requirements ===== -->
     <section id="anthem" class="anthem" aria-labelledby="anthem-heading">
         <div class="container">
             <div class="anthem-heading">
@@ -1055,193 +1249,6 @@
         </div>
     </section>
 
-    <section id="themes" class="themes-section">
-        <div class="container">
-            <div class="section-header center reveal">
-                <div class="eyebrow"><span data-i18n="themes.eyebrow">Look &amp; Feel</span></div>
-                <h2 data-i18n="themes.title">Wähle dein <em>Theme</em></h2>
-                <p data-i18n="themes.subtitle">Von Cyberwar über Retro CRT bis Lollipop – finde deinen Stil.</p>
-            </div>
-            <div class="themes-grid">
-                <div class="theme-card reveal">
-                    <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/theme1.png" alt="Cyberwar" width="1911" height="862" loading="lazy" decoding="async">
-                    <div class="tc-name">Cyberwar</div>
-                </div>
-                <div class="theme-card reveal">
-                    <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/theme2.png" alt="Retro CRT" width="1900" height="858" loading="lazy" decoding="async">
-                    <div class="tc-name">Retro CRT</div>
-                </div>
-                <div class="theme-card reveal">
-                    <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/theme3.png" alt="Dark Sun" width="1914" height="861" loading="lazy" decoding="async">
-                    <div class="tc-name">Dark Sun</div>
-                </div>
-                <div class="theme-card reveal">
-                    <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/documentation/screenshots/theme4.png" alt="Lollipop" width="1915" height="862" loading="lazy" decoding="async">
-                    <div class="tc-name">Lollipop</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="tools" class="tools-section">
-        <div class="container">
-            <div class="section-header center reveal">
-                <div class="eyebrow"><span data-i18n="tools.eyebrow">100+ Built-in Tools</span></div>
-                <h2 data-i18n="tools.title">Verbinde <em>alles</em> – aus der Box</h2>
-                <p data-i18n="tools.subtitle">Von Home Assistant über Docker bis zu Google Workspace. Keine shady Skills aus dem Internet nötig.</p>
-            </div>
-            <div class="tools-grid">
-                <div class="tool-category reveal">
-                    <h4>&#127968; <span data-i18n="tools.home">Home Lab</span></h4>
-                    <ul>
-                        <li data-i18n="tools.hl1">Docker &amp; Compose</li>
-                        <li data-i18n="tools.hl2">Proxmox VMs / LXC</li>
-                        <li data-i18n="tools.hl3">Home Assistant</li>
-                        <li data-i18n="tools.hl4">TrueNAS / ZFS</li>
-                        <li data-i18n="tools.hl5">Wake-on-LAN</li>
-                        <li data-i18n="tools.hl6">AdGuard Home</li>
-                        <li data-i18n="tools.hl7">Fritz!Box TR-064</li>
-                    </ul>
-                </div>
-                <div class="tool-category reveal">
-                    <h4>&#128187; <span data-i18n="tools.system">System</span></h4>
-                    <ul>
-                        <li data-i18n="tools.sy1">Shell &amp; Python Sandbox</li>
-                        <li data-i18n="tools.sy2">SSH Inventory</li>
-                        <li data-i18n="tools.sy3">Ansible Playbooks</li>
-                        <li data-i18n="tools.sy4">Cron / Missions</li>
-                        <li data-i18n="tools.sy5">Tailscale VPN</li>
-                        <li data-i18n="tools.sy6">Firewall Monitor</li>
-                    </ul>
-                </div>
-                <div class="tool-category reveal">
-                    <h4>&#9729;&#65039; <span data-i18n="tools.cloud">Cloud</span></h4>
-                    <ul>
-                        <li data-i18n="tools.cl1">Google Workspace</li>
-                        <li data-i18n="tools.cl2">GitHub Repos / Issues</li>
-                        <li data-i18n="tools.cl3">S3 / MinIO / Wasabi</li>
-                        <li data-i18n="tools.cl4">OneDrive (Graph API)</li>
-                        <li data-i18n="tools.cl5">Netlify Deploy</li>
-                        <li data-i18n="tools.cl6">Cloudflare Tunnel</li>
-                        <li data-i18n="tools.cl7">WebDAV / Koofr</li>
-                    </ul>
-                </div>
-                <div class="tool-category reveal">
-                    <h4>&#128172; <span data-i18n="tools.comm">Communication</span></h4>
-                    <ul>
-                        <li data-i18n="tools.co1">Telegram Bot</li>
-                        <li data-i18n="tools.co2">Discord Integration</li>
-                        <li data-i18n="tools.co3">Rocket.Chat</li>
-                        <li data-i18n="tools.co4">Email IMAP + SMTP</li>
-                        <li data-i18n="tools.co5">Telnyx SMS/Voice</li>
-                        <li data-i18n="tools.co6">Pushover / ntfy</li>
-                    </ul>
-                </div>
-                <div class="tool-category reveal">
-                    <h4>&#128295; <span data-i18n="tools.dev">Dev &amp; Media</span></h4>
-                    <ul>
-                        <li data-i18n="tools.dv1">Git Operations</li>
-                        <li data-i18n="tools.dv2">DuckDuckGo / Brave Search</li>
-                        <li data-i18n="tools.dv3">VirusTotal Scan</li>
-                        <li data-i18n="tools.dv4">Vision (Bildanalyse)</li>
-                        <li data-i18n="tools.dv5">TTS (Google, ElevenLabs, Piper)</li>
-                        <li data-i18n="tools.dv6">Whisper Transcription</li>
-                    </ul>
-                </div>
-                <div class="tool-category reveal">
-                    <h4>&#128444;&#65039; <span data-i18n="tools.gen">Generative</span></h4>
-                    <ul>
-                        <li data-i18n="tools.gn1">Image Generation</li>
-                        <li data-i18n="tools.gn2">Music &amp; Video Gen</li>
-                        <li data-i18n="tools.gn3">Media Registry</li>
-                        <li data-i18n="tools.gn4">PDF Creator (maroto)</li>
-                        <li data-i18n="tools.gn5">Chromecast</li>
-                        <li data-i18n="tools.gn6">Web Screenshots</li>
-                    </ul>
-                </div>
-                <div class="tool-category reveal">
-                    <h4>&#127760; <span data-i18n="tools.net">Network</span></h4>
-                    <ul>
-                        <li data-i18n="tools.nt1">Ping &amp; Port Scan</li>
-                        <li data-i18n="tools.nt2">mDNS / UPnP Discovery</li>
-                        <li data-i18n="tools.nt3">Web Capture</li>
-                        <li data-i18n="tools.nt4">SQL (PostgreSQL, MySQL, SQLite)</li>
-                        <li data-i18n="tools.nt5">Outgoing Webhooks</li>
-                        <li data-i18n="tools.nt6">Incoming Webhooks</li>
-                    </ul>
-                </div>
-                <div class="tool-category reveal">
-                    <h4>&#128228; <span data-i18n="tools.incoming">Incoming</span></h4>
-                    <ul>
-                        <li data-i18n="tools.ic1">GitHub Webhooks</li>
-                        <li data-i18n="tools.ic2">Alertmanager</li>
-                        <li data-i18n="tools.ic3">Home Assistant Events</li>
-                        <li data-i18n="tools.ic4">MeshCentral RMM</li>
-                        <li data-i18n="tools.ic5">Homepage Dashboard</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="memory" class="memory-section">
-        <div class="container">
-            <div class="section-header center reveal">
-                <div class="eyebrow"><span data-i18n="memory.eyebrow">Memory System</span></div>
-                <h2 data-i18n="memory.title">Er erinnert sich. <em>Wirklich.</em></h2>
-                <p data-i18n="memory.subtitle">AuraGo plaudert nicht nur – er merkt sich auch, worum es ging. Mit einem mehrschichtigen Memory-System, das über Zeit lernt.</p>
-            </div>
-            <div class="memory-visual reveal">
-                <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/assets/readme/gopher-memory-map.webp" alt="Illustration: Verlauf, Core Memory, semantisches Memory und Knowledge Graph fließen in den Kontext für das Modell" data-i18n="memory.alt" data-i18n-attr="alt" width="1448" height="1086" loading="lazy" decoding="async">
-            </div>
-            <div class="memory-list">
-                    <div class="memory-item reveal">
-                        <div class="mi-icon">&#128172;</div>
-                        <div>
-                            <h4 data-i18n="memory.st.title">Short-Term Memory</h4>
-                            <p data-i18n="memory.st.desc">Konversationshistorie mit SQLite Sliding Window. Kontext bleibt erhalten.</p>
-                        </div>
-                    </div>
-                    <div class="memory-item reveal">
-                        <div class="mi-icon">&#128269;</div>
-                        <div>
-                            <h4 data-i18n="memory.lt.title">Long-Term RAG</h4>
-                            <p data-i18n="memory.lt.desc">Semantische Suche über alle vergangenen Konversationen via eingebetteter Vector DB (chromem-go).</p>
-                        </div>
-                    </div>
-                    <div class="memory-item reveal">
-                        <div class="mi-icon">&#127760;</div>
-                        <div>
-                            <h4 data-i18n="memory.kg.title">Knowledge Graph</h4>
-                            <p data-i18n="memory.kg.desc">Strukturierte Fakten mit Entitätsbeziehungen. Verknüpft Informationen intelligent.</p>
-                        </div>
-                    </div>
-                    <div class="memory-item reveal">
-                        <div class="mi-icon">&#128193;</div>
-                        <div>
-                            <h4 data-i18n="memory.core.title">Core Memory &amp; Journal</h4>
-                            <p data-i18n="memory.core.desc">Permanente Fakten, die immer im Kontext bleiben. Chronologisches Event-Log mit Importance Scoring.</p>
-                        </div>
-                    </div>
-                    <div class="memory-item reveal">
-                        <div class="mi-icon">&#128161;</div>
-                        <div>
-                            <h4 data-i18n="memory.smart.title">Smart Features</h4>
-                            <p data-i18n="memory.smart.desc">Memory Analysis extrahiert in Echtzeit Fakten. Nightly Consolidation archiviert alte Chats. Weekly Reflection erkennt Muster.</p>
-                        </div>
-                    </div>
-                    <div class="memory-item reveal">
-                        <div class="mi-icon">&#129517;</div>
-                        <div>
-                            <h4 data-i18n="memory.ins.title">Insights &amp; Korrekturen</h4>
-                            <p data-i18n="memory.ins.desc">Insights behalten ihre Belege und Revisionen. Mit Memory-Korrekturen berichtigst du, was der Agent falsch abgelegt hat.</p>
-                        </div>
-                    </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== Requirements ===== -->
     <section id="requirements" class="req-section">
         <div class="container">
             <div class="section-header center reveal">
@@ -1256,7 +1263,7 @@
                     <div class="req-specs">
                         <div class="req-spec"><span class="req-spec-icon">CPU</span><span data-i18n="req.min.cpu">Dual-Core CPU</span></div>
                         <div class="req-spec"><span class="req-spec-icon">RAM</span><span data-i18n="req.min.ram"><strong>2 GB</strong> RAM</span></div>
-                        <div class="req-spec"><span class="req-spec-icon">DISK</span><span data-i18n="req.min.storage"><strong>1 GB</strong> freier Speicher</span></div>
+                        <div class="req-spec"><span class="req-spec-icon">DISK</span><span data-i18n="req.min.storage"><strong>2 GB</strong> freier Speicher</span></div>
                     </div>
                 </div>
                 <div class="req-card recommended reveal">
@@ -1286,8 +1293,8 @@
         <div class="container">
             <div class="section-header center reveal">
                 <div class="eyebrow"><span data-i18n="install.eyebrow">Schnellstart</span></div>
-                <h2 data-i18n="install.title">In <em>Sekunden</em> startklar</h2>
-                <p data-i18n="install.subtitle">Wähle deinen Weg: signierter Installer, Docker Compose oder aus dem Quellcode.</p>
+                <h2 data-i18n="install.title">AuraGo <em>installieren</em></h2>
+                <p data-i18n="install.subtitle">Wähle den signierten Linux-Installer, Docker Compose oder den Build aus dem Quellcode.</p>
             </div>
             <div class="reveal">
                 <div class="install-tabs" role="tablist">
@@ -1335,14 +1342,16 @@ docker compose up -d
                             <span class="cb-filename">terminal</span>
                             <button type="button" class="copy-btn" aria-label="Code in die Zwischenablage kopieren" data-code="git clone https://github.com/antibyte/AuraGo.git
 cd AuraGo
+npm ci
 node scripts/build-ui-bundles.js
 go run ./cmd/assetpack -out deploy -stage assets/web
 go build -trimpath -ldflags=&quot;-s -w $(cat deploy/web-assets.ldflags)&quot; -o aurago ./cmd/aurago
 ./aurago --check-assets">Kopieren</button>
                         </div>
-                        <pre><span class="c" data-i18n="install.c.req"># Benötigt Go 1.27.3+ und Node.js</span>
+                        <pre><span class="c" data-i18n="install.c.req"># Benötigt Go 1.27.4+, Node.js und npm</span>
 git clone https://github.com/antibyte/AuraGo.git
 cd AuraGo
+npm ci
 node scripts/build-ui-bundles.js
 go run ./cmd/assetpack -out deploy -stage assets/web
 go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago ./cmd/aurago
@@ -1358,11 +1367,11 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
         <div class="container">
             <div class="section-header center reveal">
                 <div class="eyebrow"><span data-i18n="companion.eyebrow">Desktop-Client</span></div>
-                <h2 data-i18n="companion.title"><em>agodesk</em> Companion App</h2>
-                <p data-i18n="companion.subtitle">Der plattformunabhängige Desktop-Client für AuraGo. Windows, Linux – verbindet sich per WebSocket, kein Browser nötig.</p>
+                <h2 data-i18n="companion.title">Direkt zum Chat mit <em>agodesk</em></h2>
+                <p data-i18n="companion.subtitle">Für eine kurze Frage gibt es auch einen eigenen Client für Windows und Linux. Verbinde agodesk mit Deiner AuraGo-Installation und nutze Chat und Sprache ohne Browser.</p>
             </div>
             <div class="companion-cta reveal">
-                <a href="https://github.com/antibyte/agodesk/releases" target="_blank" rel="noopener" class="btn btn-primary"><span data-i18n="companion.cta">Downloads &amp; Releases</span> <span class="btn-arrow">&#8594;</span></a>
+                <a href="https://github.com/antibyte/agodesk/releases" target="_blank" rel="noopener" class="btn btn-primary"><span data-i18n="companion.cta">Downloads &amp; Releases</span> <span aria-hidden="true">&#8594;</span></a>
                 <a href="https://github.com/antibyte/agodesk" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="companion.source">Quellcode auf GitHub</a>
             </div>
             <div class="companion-badges">
@@ -1372,9 +1381,6 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
                 <span class="companion-badge">Linux .AppImage</span>
                 <span class="companion-badge">Linux .rpm</span>
                 <span class="companion-badge">Tauri + Svelte + Rust</span>
-            </div>
-            <div class="companion-visual reveal">
-                <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/assets/readme/agodesk.png" alt="agodesk Desktop-Client mit Chat und Sprachsteuerung" data-i18n="companion.alt" data-i18n-attr="alt" width="1350" height="1039" loading="lazy" decoding="async">
             </div>
         </div>
     </section>
@@ -1388,7 +1394,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             <div class="faq-list">
                 <div class="faq-item reveal">
                     <button type="button" class="faq-q" id="faq-q1" aria-expanded="false" aria-controls="faq-a1"><span data-i18n="faq.q1">Was ist AuraGo?</span> <span class="faq-arrow" aria-hidden="true">&#9662;</span></button>
-                    <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-a-inner"><p data-i18n="faq.a1">AuraGo ist ein selbst gehosteter AI Agent für Home Labs. Er läuft als Single Binary mit zero Dependencies auf jedem Linux-Server oder Raspberry Pi. Er hat direkten Zugriff auf deine Infrastruktur, hält alle Daten lokal und arbeitet 24/7 für dich, on demand oder automatisiert.</p></div></div>
+                    <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div class="faq-a-inner"><p data-i18n="faq.a1">AuraGo ist ein selbst gehosteter virtueller Desktop mit KI-Agent. Du öffnest ihn im Browser und arbeitest mit Apps, Dateien und Automatisierungen. Der Agent kann Aufgaben mit den Werkzeugen erledigen, die Du freigibst.</p></div></div>
                 </div>
                 <div class="faq-item reveal">
                     <button type="button" class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span data-i18n="faq.q2">Kann ich lokale Modelle nutzen?</span> <span class="faq-arrow" aria-hidden="true">&#9662;</span></button>
@@ -1400,7 +1406,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
                 </div>
                 <div class="faq-item reveal">
                     <button type="button" class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span data-i18n="faq.q4">Wie sicher ist AuraGo?</span> <span class="faq-arrow" aria-hidden="true">&#9662;</span></button>
-                    <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq-a-inner"><p data-i18n="faq.a4">AuraGo wurde Security-First entwickelt: AES-256-GCM Vault für API-Keys, bcrypt + TOTP 2FA, Sandbox für Python-Execution, HTTPS mit Auto-TLS, LLM Guardian für Tool-Call-Scanning und granularer Danger Zone mit individuellen Toggles.</p></div></div>
+                    <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div class="faq-a-inner"><p data-i18n="faq.a4">Du bestimmst, auf welche Dienste der Agent zugreifen darf. Für viele Integrationen kannst Du den Zugriff auf Lesen beschränken. Lege Zugangsdaten im verschlüsselten Tresor ab und erteile nur die benötigten Rechte.</p></div></div>
                 </div>
                 <div class="faq-item reveal">
                     <button type="button" class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span data-i18n="faq.q5">Wie kann ich mitmachen?</span> <span class="faq-arrow" aria-hidden="true">&#9662;</span></button>
@@ -1408,7 +1414,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
                 </div>
                 <div class="faq-item reveal">
                     <button type="button" class="faq-q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span data-i18n="faq.q6">Bleiben meine Daten wirklich lokal?</span> <span class="faq-arrow" aria-hidden="true">&#9662;</span></button>
-                    <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq-a-inner"><p data-i18n="faq.a6">Deine Daten liegen bei deiner Installation. Gehostete Modelle und externe Dienste erhalten aber die Eingaben ihrer Anfragen – self-hosted heißt nicht automatisch offline. Mit lokalen Modellen über Ollama bleibt alles im Haus.</p></div></div>
+                    <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div class="faq-a-inner"><p data-i18n="faq.a6">AuraGo speichert Deine Daten auf Deinem Server. Gehostete Modelle und externe Dienste erhalten die Daten, die für ihre Anfragen nötig sind. Mit einem lokalen Modell wie Ollama kannst Du die Modellanfragen im eigenen Netz verarbeiten.</p></div></div>
                 </div>
             </div>
         </div>
@@ -1420,18 +1426,21 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             <div class="footer-grid">
                 <div class="footer-brand">
                     <div class="logo">
-                        <img src="https://raw.githubusercontent.com/antibyte/AuraGo/main/ui/favicon-96x96.png" alt="AuraGo" width="96" height="96" loading="lazy" decoding="async">
+                        <img src="screens/gopher.webp" alt="" width="96" height="96" loading="lazy" decoding="async">
                         <span>Aura<span>Go</span></span>
                     </div>
-                    <p data-i18n="footer.brand">Dein Home Lab AI Agent. Single binary, zero dependencies, läuft auf deiner Hardware. Open Source unter MIT License.</p>
+                    <p data-i18n="footer.brand">Dein virtueller Desktop mit KI-Agent. Auf Deinem Server, in Deinem Browser.</p>
                 </div>
                 <div class="footer-col">
                     <h4 data-i18n="footer.col1">Produkt</h4>
                     <ul>
-                        <li><a href="#features" data-i18n="nav.features">Features</a></li>
-                        <li><a href="#gallery" data-i18n="nav.screenshots">Screenshots</a></li>
-                        <li><a href="#tools" data-i18n="nav.tools">Tools</a></li>
-                        <li><a href="#memory" data-i18n="nav.memory">Memory</a></li>
+                        <li><a href="#features" data-i18n="nav.features">Agent</a></li>
+                        <li><a href="#gallery" data-i18n="nav.screenshots">Desktop</a></li>
+                        <li><a href="#tools" data-i18n="nav.tools">Integrationen</a></li>
+                        <li><a href="#themes" data-i18n="nav.themes">Designs</a></li>
+                        <li><a href="#anthem" data-i18n="footer.video">Musikvideo</a></li>
+                        <li><a href="#companion" data-i18n="nav.companion"></a></li>
+                        <li><a href="#memory" data-i18n="nav.memory">Gedächtnis</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -1440,6 +1449,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
                         <li><a href="https://github.com/antibyte/AuraGo/blob/main/documentation/manuals/de/README.md" target="_blank" rel="noopener" data-i18n="footer.res1">Deutsches Handbuch</a></li>
                         <li><a href="https://github.com/antibyte/AuraGo/blob/main/documentation/manuals/en/README.md" target="_blank" rel="noopener" data-i18n="footer.res2">English Manual</a></li>
                         <li><a href="https://github.com/antibyte/AuraGo/blob/main/documentation/configuration.md" target="_blank" rel="noopener" data-i18n="footer.res3">Konfiguration</a></li>
+                        <li><a href="https://github.com/antibyte/aurago-web#credits" data-i18n="footer.credits">Symbole und Bildnachweise</a></li>
                         <li><a href="https://github.com/antibyte/AuraGo/blob/main/documentation/architecture.md" target="_blank" rel="noopener" data-i18n="footer.res4">Architektur</a></li>
                     </ul>
                 </div>
@@ -1453,7 +1463,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 AuraGo Project. MIT License.</p>
+                <p>&copy; 2026 AuraGo · <a href="https://github.com/antibyte/AuraGo/blob/main/LICENSE" data-i18n="footer.license">Quellcode (MIT)</a> · <a href="https://github.com/antibyte/AuraGo/blob/main/licences/THIRD_PARTY_NOTICES.md" data-i18n="footer.release">Binärdateien (GPL-3.0)</a></p>
                 <p><span data-i18n="footer.by">Ein Projekt von</span> <a href="https://github.com/antibyte" target="_blank" rel="noopener" style="color:var(--accent)">antibyte</a></p>
             </div>
         </div>
@@ -1462,60 +1472,44 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
     <script>
     const i18n = {
         de: {
-            'meta.title': 'AuraGo – Dein Home Lab AI Agent',
-            'meta.desc': 'AuraGo ist ein selbst gehosteter AI Agent für Home Labs. Single Binary, zero dependencies, läuft auf jedem Linux-Server oder Raspberry Pi.',
-            'nav.features': 'Features',
-            'nav.screenshots': 'Screenshots',
-            'nav.tools': 'Tools',
-            'nav.memory': 'Memory',
-            'nav.install': 'Install',
+            'meta.title': "AuraGo – Dein virtueller Desktop mit KI-Agent",
+            'meta.desc': "Steuere Dein Homelab, plane Missionen und arbeite mit Deinem KI-Agenten. AuraGo ist ein selbst gehosteter Desktop für den Browser mit Apps für Alltag, Entwicklung und Medien.",
+            'nav.features': "Agent",
+            'nav.screenshots': "Desktop",
+            'nav.tools': "Integrationen",
+            'nav.memory': "Gedächtnis",
+            'nav.install': "Installation",
             'nav.companion': 'agodesk',
             'nav.faq': 'FAQ',
             'nav.github': 'GitHub',
-            'hero.eyebrow': 'Open Source · Self-Hosted',
-            'hero.title': 'Dein <em>Home Lab AI Agent</em><span class="hero-tagline">Single Binary, zero Dependencies.</span>',
-            'hero.badgeLang': '16 UI-Sprachen',
-            'hero.desc': 'AuraGo läuft auf deiner Hardware mit direktem Zugriff auf deine Infrastruktur. Alle Daten bleiben lokal, 24/7.',
-            'hero.wip': 'Work in Progress',
-            'hero.cta1': 'Jetzt installieren',
-            'hero.cta2': 'Auf GitHub ansehen',
-            'features.eyebrow': 'Was AuraGo kann',
-            'features.title': 'Alles, was ein <em>AI Agent</em> braucht',
-            'features.subtitle': '100+ integrierte Tools, ein leistungsfähiges Memory-System, Security-First-Architektur und eine vollständige Web-Oberfläche.',
-            'features.personality': 'Lernt deine Präferenzen, deinen Tech-Stack und Kommunikationsstil kennen. Passt sich über Zeit an dich an und entwickelt eine eigene Persönlichkeit.',
-            'features.guardian': 'AI-gestützter Security-Scanner überwacht jeden Tool-Call und externen Content auf Bedrohungen. Bevor etwas passiert.',
-            'features.adaptive': 'Intelligente Filterung von 100+ Tools basierend auf dem Gesprächskontext. Spart Tokens, verbessert Genauigkeit.',
-            'features.vault': 'Alle Secrets mit AES-256-GCM verschlüsselt. Kein Zugriff durch den Agenten. Web UI mit bcrypt-Passwörtern und TOTP 2FA. Granulare Danger-Zone-Toggles für Shell, Python, Filesystem, Network und Self-Update.',
-            'features.pwa': 'Als Progressive Web App installierbar. Sprachsteuerung und TTS für ein natives Mobile-Erlebnis. Verschiedene Chat-Themes: Cyberwar, Retro CRT, Dark Sun, Lollipop.',
-            'features.media': 'Erstelle Bilder, Musik und kurze Videos. PDF-Generierung für Rechnungen und Berichte. Dokumenten-Extraktion mit LLM-Zusammenfassung.',
-            'features.fncall': 'OpenAI-kompatible Tool-Calls mit Auto-Detection für viele Modelle. Unterstützung für OpenAI, Anthropic, Ollama und alle OpenAI-kompatiblen APIs.',
-            'gallery.eyebrow': 'Im Einsatz',
-            'gallery.title': 'So sieht <em>AuraGo</em> aus',
-            'gallery.subtitle': 'Dashboard, Chat, Container-Management, Konfiguration und Themes – alles aus dem Browser.',
-            'gallery.dashboard': 'Dashboard',
-            'gallery.chat': 'Chat',
-            'gallery.containers': 'Container Management',
-            'gallery.config': 'Konfiguration',
-            'gallery.desktop': 'Virtual Desktop im Browser',
+            'hero.eyebrow': "Open Source · Selbst gehostet",
+            'hero.title': "Dein Desktop.<br><em>Dein KI-Agent.</em>",
+
+            'hero.desc': "Steuere Dein Homelab, lass den Agenten Aufgaben übernehmen und mach Musik in der Kaffeepause. AuraGo läuft auf Deinem Server und öffnet sich im Browser.",
+
+            'hero.cta1': "AuraGo installieren",
+            'hero.cta2': "So geht’s",
+            'features.eyebrow': "Der Agent im Alltag",
+            'features.title': "Vom Chat zur <em>Mission.</em>",
             'anthem.link': 'Musikvideo ansehen',
             'anthem.title': 'Die <em>AuraGo</em>-Hymne',
             'anthem.download': 'Full HD herunterladen',
             'anthem.play': 'Musikvideo abspielen',
             'anthem.error': 'Die Wiedergabe ist fehlgeschlagen. Du kannst das Video oben in Full HD herunterladen.',
-            'themes.eyebrow': 'Look & Feel',
-            'themes.title': 'Wähle dein <em>Theme</em>',
-            'themes.subtitle': 'Von Cyberwar über Retro CRT bis Lollipop – finde deinen Stil.',
-            'tools.eyebrow': '100+ Built-in Tools',
-            'tools.title': 'Verbinde <em>alles</em> – aus der Box',
-            'tools.subtitle': 'Von Home Assistant über Docker bis zu Google Workspace. Keine shady Skills aus dem Internet nötig.',
-            'tools.home': 'Home Lab',
+            'themes.eyebrow': "Desktop-Designs",
+            'themes.title': "Welcher Desktop <em>ist Deiner?</em>",
+            'themes.subtitle': "Vier von 16 Designs. Öffne eine Ansicht, um die Fenster, Symbole und Menüs aus der Nähe zu sehen.",
+            'tools.eyebrow': "Integrationen",
+            'tools.title': "Was darf Dein Agent <em>steuern?</em>",
+            'tools.subtitle': "Du entscheidest, welche Dienste Du verbindest und welche Werkzeuge der Agent nutzen darf. Einige brauchen eigene Konten, Hardware oder Docker.",
+            'tools.home': "Homelab",
             'tools.system': 'System',
             'tools.cloud': 'Cloud',
-            'tools.comm': 'Communication',
-            'tools.dev': 'Dev & Media',
-            'tools.gen': 'Generative',
-            'tools.net': 'Network',
-            'tools.incoming': 'Incoming',
+            'tools.comm': "Kommunikation",
+            'tools.dev': "Entwicklung",
+            'tools.gen': "Medien & KI",
+            'tools.net': "Netzwerk",
+            'tools.incoming': "Eingänge",
             'tools.hl1': 'Docker & Compose',
             'tools.hl2': 'Proxmox VMs / LXC',
             'tools.hl3': 'Home Assistant',
@@ -1523,12 +1517,12 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'tools.hl5': 'Wake-on-LAN',
             'tools.hl6': 'AdGuard Home',
             'tools.hl7': 'Fritz!Box TR-064',
-            'tools.sy1': 'Shell & Python Sandbox',
-            'tools.sy2': 'SSH Inventory',
+            'tools.sy1': "Shell und Python-Sandbox",
+            'tools.sy2': "SSH-Inventar",
             'tools.sy3': 'Ansible Playbooks',
-            'tools.sy4': 'Cron / Missions',
+            'tools.sy4': "Cron und Missionen",
             'tools.sy5': 'Tailscale VPN',
-            'tools.sy6': 'Firewall Monitor',
+            'tools.sy6': "Firewall-Monitor",
             'tools.cl1': 'Google Workspace',
             'tools.cl2': 'GitHub Repos / Issues',
             'tools.cl3': 'S3 / MinIO / Wasabi',
@@ -1536,54 +1530,54 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'tools.cl5': 'Netlify Deploy',
             'tools.cl6': 'Cloudflare Tunnel',
             'tools.cl7': 'WebDAV / Koofr',
-            'tools.co1': 'Telegram Bot',
-            'tools.co2': 'Discord Integration',
+            'tools.co1': "Telegram und WhatsApp",
+            'tools.co2': "Discord",
             'tools.co3': 'Rocket.Chat',
-            'tools.co4': 'Email IMAP + SMTP',
-            'tools.co5': 'Telnyx SMS/Voice',
+            'tools.co4': "E-Mail mit IMAP und SMTP",
+            'tools.co5': "Telnyx für SMS und Telefonie",
             'tools.co6': 'Pushover / ntfy',
-            'tools.dv1': 'Git Operations',
-            'tools.dv2': 'DuckDuckGo / Brave Search',
-            'tools.dv3': 'VirusTotal Scan',
-            'tools.dv4': 'Vision (Bildanalyse)',
-            'tools.dv5': 'TTS (Google, ElevenLabs, Piper)',
-            'tools.dv6': 'Whisper Transcription',
-            'tools.gn1': 'Image Generation',
-            'tools.gn2': 'Music & Video Gen',
-            'tools.gn3': 'Media Registry',
-            'tools.gn4': 'PDF Creator (maroto)',
+            'tools.dv1': "Git und GitHub",
+            'tools.dv2': "DuckDuckGo und Brave",
+            'tools.dv3': "VirusTotal",
+            'tools.dv4': "Code Studio",
+            'tools.dv5': "Virtuelle Computer",
+            'tools.dv6': "Kaggle-Notebooks",
+            'tools.gn1': "Bilderzeugung",
+            'tools.gn2': "Musik und Videos",
+            'tools.gn3': "Spracherkennung und Sprachausgabe",
+            'tools.gn4': "PDF-Berichte",
             'tools.gn5': 'Chromecast',
-            'tools.gn6': 'Web Screenshots',
-            'tools.nt1': 'Ping & Port Scan',
-            'tools.nt2': 'mDNS / UPnP Discovery',
-            'tools.nt3': 'Web Capture',
-            'tools.nt4': 'SQL (PostgreSQL, MySQL, SQLite)',
-            'tools.nt5': 'Outgoing Webhooks',
-            'tools.nt6': 'Incoming Webhooks',
+            'tools.gn6': "Bildanalyse",
+            'tools.nt1': "Ping und Portscan",
+            'tools.nt2': "Gerätesuche mit mDNS und UPnP",
+            'tools.nt3': "Webseiten erfassen",
+            'tools.nt4': "PostgreSQL, MySQL und SQLite",
+            'tools.nt5': "Ausgehende Webhooks",
+            'tools.nt6': "Eingehende Webhooks",
             'tools.ic1': 'GitHub Webhooks',
             'tools.ic2': 'Alertmanager',
-            'tools.ic3': 'Home Assistant Events',
+            'tools.ic3': "Home-Assistant-Ereignisse",
             'tools.ic4': 'MeshCentral RMM',
-            'tools.ic5': 'Homepage Dashboard',
-            'memory.eyebrow': 'Memory System',
-            'memory.title': 'Er erinnert sich. <em>Wirklich.</em>',
-            'memory.subtitle': 'AuraGo plaudert nicht nur – er merkt sich auch, worum es ging. Mit einem mehrschichtigen Memory-System, das über Zeit lernt.',
+            'tools.ic5': "MQTT-Nachrichten",
+            'memory.eyebrow': "Gedächtnis",
+            'memory.title': "Wo waren wir <em>gestern?</em>",
+            'memory.subtitle': "AuraGo kann sich merken, welche Dienste auf welchem Rechner laufen. Beim nächsten Gespräch kann der Agent passende Notizen und frühere Entscheidungen wiederfinden.",
             'memory.st.title': 'Short-Term Memory',
-            'memory.st.desc': 'Konversationshistorie mit SQLite Sliding Window. Kontext bleibt erhalten.',
+            'memory.st.desc': "Der jüngste Gesprächsverlauf liefert den Kontext für Rückfragen.",
             'memory.lt.title': 'Long-Term RAG',
-            'memory.lt.desc': 'Semantische Suche über alle vergangenen Konversationen via eingebetteter Vector DB (chromem-go).',
+            'memory.lt.desc': "Die semantische Suche findet passende Dokumente und frühere Notizen.",
             'memory.kg.title': 'Knowledge Graph',
-            'memory.kg.desc': 'Strukturierte Fakten mit Entitätsbeziehungen. Verknüpft Informationen intelligent.',
+            'memory.kg.desc': "Der Wissensgraph verbindet Geräte, Dienste und ihre Beziehungen.",
             'memory.core.title': 'Core Memory & Journal',
-            'memory.core.desc': 'Permanente Fakten, die immer im Kontext bleiben. Chronologisches Event-Log mit Importance Scoring.',
-            'memory.smart.title': 'Smart Features',
-            'memory.smart.desc': 'Memory Analysis extrahiert in Echtzeit Fakten. Nightly Consolidation archiviert alte Chats. Weekly Reflection erkennt Muster.',
+            'memory.core.desc': "Wichtige Fakten bleiben griffbereit. Das Journal hält Ereignisse fest.",
+            'memory.smart.title': "Co-Agenten",
+            'memory.smart.desc': "Bei größeren Aufträgen kann AuraGo Teilaufgaben an weitere Agenten abgeben.",
             'memory.ins.title': 'Insights & Korrekturen',
-            'memory.ins.desc': 'Insights behalten ihre Belege und Revisionen. Mit Memory-Korrekturen berichtigst du, was der Agent falsch abgelegt hat.',
+            'memory.ins.desc': "Prüfe, worauf eine Erkenntnis beruht, und korrigiere falsche Erinnerungen.",
             'memory.alt': 'Illustration: Verlauf, Core Memory, semantisches Memory und Knowledge Graph fließen in den Kontext für das Modell',
             'install.eyebrow': 'Schnellstart',
-            'install.title': 'In <em>Sekunden</em> startklar',
-            'install.subtitle': 'Wähle deinen Weg: signierter Installer, Docker Compose oder aus dem Quellcode.',
+            'install.title': "AuraGo <em>installieren</em>",
+            'install.subtitle': "Wähle den signierten Linux-Installer, Docker Compose oder den Build aus dem Quellcode.",
             'install.tab1': 'Installer',
             'install.tab2': 'Docker Compose',
             'install.tab3': 'Aus dem Quellcode',
@@ -1593,7 +1587,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'install.c.usually': '# Meist: http://localhost:8088',
             'install.c.persist': '# Persistente Volumes + eingeschränkter Docker-Socket-Proxy',
             'install.c.open': '# Öffne http://localhost:8088',
-            'install.c.req': '# Benötigt Go 1.27.3+ und Node.js',
+            'install.c.req': "# Benötigt Go 1.27.4+, Node.js und npm",
             'install.note': 'Mehr dazu im <a href="https://github.com/antibyte/AuraGo/blob/main/documentation/docker_installation.md" target="_blank" rel="noopener">Docker-Leitfaden</a> und im <a href="https://github.com/antibyte/AuraGo/blob/main/documentation/manuals/de/README.md" target="_blank" rel="noopener">Handbuch</a>.',
             'copy.idle': 'Kopieren',
             'copy.done': 'Kopiert',
@@ -1608,7 +1602,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'req.min.title': 'Raspberry Pi / kleine VM',
             'req.min.cpu': 'Dual-Core CPU',
             'req.min.ram': '<strong>2 GB</strong> RAM',
-            'req.min.storage': '<strong>1 GB</strong> freier Speicher',
+            'req.min.storage': "<strong>2 GB</strong> freier Speicher",
             'req.rec.badge': 'Empfohlen',
             'req.rec.title': 'Mini-PC / Proxmox LXC',
             'req.rec.cpu': 'Quad-Core CPU',
@@ -1620,26 +1614,26 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'req.opt.ram': 'Extra RAM / VRAM fürs Modell',
             'req.opt.storage': 'Extra Speicher für Modelle',
             'req.note': 'Die Angaben gelten für AuraGo selbst – lokale Modelle und optionale Dienste brauchen zusätzlich RAM, Speicher und ggf. GPU-Speicher.',
-            'companion.title': '<em>agodesk</em> Companion App',
+            'companion.title': "Direkt zum Chat mit <em>agodesk</em>",
             'companion.eyebrow': 'Desktop-Client',
-            'companion.alt': 'agodesk Desktop-Client mit Chat und Sprachsteuerung',
-            'companion.subtitle': 'Der plattformunabhängige Desktop-Client für AuraGo. Windows, Linux – verbindet sich per WebSocket, kein Browser nötig.',
+
+            'companion.subtitle': "Für eine kurze Frage gibt es auch einen eigenen Client für Windows und Linux. Verbinde agodesk mit Deiner AuraGo-Installation und nutze Chat und Sprache ohne Browser.",
             'companion.cta': 'Downloads &amp; Releases',
             'companion.source': 'Quellcode auf GitHub',
             'faq.title': 'Häufige <em>Fragen</em>',
             'faq.q1': 'Was ist AuraGo?',
-            'faq.a1': 'AuraGo ist ein selbst gehosteter AI Agent für Home Labs. Er läuft als Single Binary mit zero Dependencies auf jedem Linux-Server oder Raspberry Pi. Er hat direkten Zugriff auf deine Infrastruktur, hält alle Daten lokal und arbeitet 24/7 für dich, on demand oder automatisiert.',
+            'faq.a1': "AuraGo ist ein selbst gehosteter virtueller Desktop mit KI-Agent. Du öffnest ihn im Browser und arbeitest mit Apps, Dateien und Automatisierungen. Der Agent kann Aufgaben mit den Werkzeugen erledigen, die Du freigibst.",
             'faq.q2': 'Kann ich lokale Modelle nutzen?',
             'faq.a2': 'Ja. AuraGo unterstützt Ollama out of the box für lokale Modelle wie Qwen, Llama, Mistral oder Gemma. Du kannst auch jede OpenAI-kompatible API oder OpenRouter nutzen.',
             'faq.q3': 'Ist AuraGo produktionsreif?',
             'faq.a3': 'AuraGo ist unter aktiver Entwicklung – ein Maintainer, gelegentlich raue Kanten und Breaking Changes. Linux steht an erster Stelle; Windows- und macOS-Builds sind weniger getestet.',
             'faq.q4': 'Wie sicher ist AuraGo?',
-            'faq.a4': 'AuraGo wurde Security-First entwickelt: AES-256-GCM Vault für API-Keys, bcrypt + TOTP 2FA, Sandbox für Python-Execution, HTTPS mit Auto-TLS, LLM Guardian für Tool-Call-Scanning und granularer Danger Zone mit individuellen Toggles.',
+            'faq.a4': "Du bestimmst, auf welche Dienste der Agent zugreifen darf. Für viele Integrationen kannst Du den Zugriff auf Lesen beschränken. Lege Zugangsdaten im verschlüsselten Tresor ab und erteile nur die benötigten Rechte.",
             'faq.q5': 'Wie kann ich mitmachen?',
             'faq.a5': 'Schau auf <a href="https://github.com/antibyte/AuraGo" target="_blank" rel="noopener">GitHub</a> vorbei. Issues, PRs und Diskussionen sind willkommen. Das Projekt ist ein One-Man-Projekt. Jede Hilfe zählt.',
             'faq.q6': 'Bleiben meine Daten wirklich lokal?',
-            'faq.a6': 'Deine Daten liegen bei deiner Installation. Gehostete Modelle und externe Dienste erhalten aber die Eingaben ihrer Anfragen – self-hosted heißt nicht automatisch offline. Mit lokalen Modellen über Ollama bleibt alles im Haus.',
-            'footer.brand': 'Dein Home Lab AI Agent. Single binary, zero dependencies, läuft auf deiner Hardware. Open Source unter MIT License.',
+            'faq.a6': "AuraGo speichert Deine Daten auf Deinem Server. Gehostete Modelle und externe Dienste erhalten die Daten, die für ihre Anfragen nötig sind. Mit einem lokalen Modell wie Ollama kannst Du die Modellanfragen im eigenen Netz verarbeiten.",
+            'footer.brand': "Dein virtueller Desktop mit KI-Agent. Auf Deinem Server, in Deinem Browser.",
             'footer.col1': 'Produkt',
             'footer.col2': 'Ressourcen',
             'footer.col3': 'Community',
@@ -1650,63 +1644,101 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'footer.comm2': 'Issues',
             'footer.comm3': 'Releases',
             'footer.by': 'Ein Projekt von',
+            'nav.themes': "Designs",
+            'gallery.label': "Desktop-Ansicht wählen",
+            'gallery.close': "Schließen",
+            'gallery.prev': "Vorheriges Bild",
+            'gallery.next': "Nächstes Bild",
+            'gallery.original': "Originalbild in neuem Tab öffnen",
+            'gallery.expand': "Bild öffnen",
+            'gallery.failed': "Bild konnte nicht geladen werden. Öffne das Originalbild.",
+            'gallery.loading': "Bild lädt …",
+            'view.control': "Agent",
+            'view.automation': "EasyDrag",
+            'view.docker': "Docker",
+            'view.music': "Studio",
+            'view.drift': "Arcade",
+            'view.launcher': "Fruity",
+            'view.neon': "Cyberpunk",
+            'view.voxel': "Voxel World",
+            'view.retro': "Amiga",
+            'desc.control': "Agentenchat und Mission Control auf dem virtuellen Desktop",
+            'desc.automation': "EasyDrag macht aus einer Websuche einen PDF-Bericht für Telegram.",
+            'desc.docker': "Im Docker Manager siehst Du laufende Dienste, Images und Ports.",
+            'desc.music': "In Synth Studio arrangierst Du Spuren und bearbeitest einzelne Noten.",
+            'desc.drift': "Nach Feierabend geht’s mit Aura Drift auf die Rennstrecke.",
+            'desc.launcher': "Das helle Fruity-Design mit schwebendem Dock und App-Auswahl",
+            'desc.neon': "Das Startmenü im Neonlicht einer verregneten Stadt",
+            'desc.voxel': "Voxel World mit schwebender Insel und offenem Startmenü",
+            'desc.retro': "Das Amiga-Design mit Retro-Fenstern und Mondlandschaft in Pixelgrafik",
+            'features.fixture': "Aufnahmen aus AuraGo mit Beispieldaten",
+            'step.0': "„Wie sieht’s im Homelab aus?“",
+            'body.0': "Über das Chat-Symbol im Fenster fragst Du den Agenten direkt zur App. Mit den passenden Freigaben prüft er zum Beispiel Container und freien Speicher.",
+            'step.1': "Jeden Morgen um sieben",
+            'body.1': "Bitte den Agenten, täglich nachzusehen. In Mission Control kannst Du den Auftrag prüfen, die Uhrzeit ändern oder die Mission pausieren.",
+            'step.2': "Selbst nachsehen",
+            'body.2': "Öffne den Docker Manager direkt neben dem Chat. Hier siehst Du laufende Dienste, ihre Ports und die verwendeten Images.",
+            'footer.video': "Musikvideo",
+            'apps.label': "Im Startmenü",
+            'apps.title': "<em>83 Apps.</em> Ein Desktop.",
+            'apps.intro': "Plane eine Mission, zeichne ein 3D-Modell oder spiel eine Runde Schach. Such nach einer App oder einer Aufgabe.",
+            'apps.find': "Apps durchsuchen",
+            'apps.empty': "Keine passende App. Versuch es mit „Musik“ oder „Docker“.",
+            'apps.note': "Die Vorschau zeigt die Einträge des Startmenüs. Manche Apps benötigen eine aktivierte Integration, zusätzliche Dienste oder passende Hardware.",
+            'apps.groups': "App-Kategorien",
+            'apps.ai': "KI & Agenten",
+            'apps.office': "Büro",
+            'apps.creative': "Kreativ",
+            'apps.system': "System",
+            'apps.dev': "Entwicklung",
+            'apps.comms': "Kommunikation",
+            'apps.media': "Medien",
+            'apps.games': "Spiele",
+            'nav.apps': "Apps",
+            'footer.credits': "Symbole und Bildnachweise",
+            'footer.license': "Quellcode (MIT)",
+            'footer.release': "Binärdateien (GPL-3.0)",
             'skipLink': 'Zum Inhalt springen',
         },
         en: {
-            'meta.title': 'AuraGo – Your Home Lab AI Agent',
-            'meta.desc': 'AuraGo is a self-hosted AI agent for home labs. Single binary, zero dependencies, runs on any Linux server or Raspberry Pi.',
-            'nav.features': 'Features',
-            'nav.screenshots': 'Screenshots',
-            'nav.tools': 'Tools',
-            'nav.memory': 'Memory',
-            'nav.install': 'Install',
+            'meta.title': "AuraGo – Your virtual desktop with an AI agent",
+            'meta.desc': "Manage your home lab, schedule missions and work with your AI agent. AuraGo is a self-hosted desktop in your browser with apps for daily tasks, development and media.",
+            'nav.features': "Agent",
+            'nav.screenshots': "Desktop",
+            'nav.tools': "Integrations",
+            'nav.memory': "Memory",
+            'nav.install': "Install",
             'nav.companion': 'agodesk',
             'nav.faq': 'FAQ',
             'nav.github': 'GitHub',
-            'hero.eyebrow': 'Open Source · Self-Hosted',
-            'hero.title': 'Your <em>Home Lab AI Agent</em><span class="hero-tagline">Single binary, zero dependencies.</span>',
-            'hero.badgeLang': '16 UI languages',
-            'hero.desc': 'AuraGo runs on your hardware with direct access to your infrastructure. All data stays local, 24/7.',
-            'hero.wip': 'Work in Progress',
-            'hero.cta1': 'Install now',
-            'hero.cta2': 'View on GitHub',
-            'features.eyebrow': 'What AuraGo can do',
-            'features.title': 'Everything an <em>AI Agent</em> needs',
-            'features.subtitle': '100+ built-in tools, a powerful memory system, security-first architecture and a complete web interface.',
-            'features.personality': 'Learns your preferences, tech stack and communication style. Adapts to you over time and develops its own personality.',
-            'features.guardian': 'AI-powered security scanner monitors every tool call and external content for threats. Before anything happens.',
-            'features.adaptive': 'Intelligent filtering of 100+ tools based on conversation context. Saves tokens, improves accuracy.',
-            'features.vault': 'All secrets encrypted with AES-256-GCM. No access by the agent. Web UI with bcrypt passwords and TOTP 2FA. Granular Danger Zone toggles for Shell, Python, Filesystem, Network and Self-Update.',
-            'features.pwa': 'Installable as Progressive Web App. Voice control and TTS for a native mobile experience. Chat themes: Cyberwar, Retro CRT, Dark Sun, Lollipop.',
-            'features.media': 'Generate images, music and short videos. PDF generation for invoices and reports. Document extraction with LLM summarization.',
-            'features.fncall': 'OpenAI-compatible tool calls with auto-detection for many models. Support for OpenAI, Anthropic, Ollama and all OpenAI-compatible APIs.',
-            'gallery.eyebrow': 'In Action',
-            'gallery.title': 'This is <em>AuraGo</em>',
-            'gallery.subtitle': 'Dashboard, Chat, Container Management, Configuration and Themes – all from the browser.',
-            'gallery.dashboard': 'Dashboard',
-            'gallery.chat': 'Chat',
-            'gallery.containers': 'Container Management',
-            'gallery.config': 'Configuration',
-            'gallery.desktop': 'Virtual Desktop in Browser',
+            'hero.eyebrow': "Open source · Self-hosted",
+            'hero.title': "Your desktop.<br><em>Your AI agent.</em>",
+
+            'hero.desc': "Manage your home lab, give your agent a task and make music on your coffee break. AuraGo runs on your server and opens in your browser.",
+
+            'hero.cta1': "Install AuraGo",
+            'hero.cta2': "How it works",
+            'features.eyebrow': "The agent at work",
+            'features.title': "From chat to <em>mission.</em>",
             'anthem.link': 'Watch the music video',
             'anthem.title': 'The <em>AuraGo</em> Anthem',
             'anthem.download': 'Download Full HD',
             'anthem.play': 'Play music video',
             'anthem.error': 'Playback failed. You can download the Full HD video above.',
-            'themes.eyebrow': 'Look & Feel',
-            'themes.title': 'Pick your <em>Theme</em>',
-            'themes.subtitle': 'From Cyberwar to Retro CRT to Lollipop – find your style.',
-            'tools.eyebrow': '100+ Built-in Tools',
-            'tools.title': 'Connect <em>everything</em> – out of the box',
-            'tools.subtitle': 'From Home Assistant to Docker to Google Workspace. No shady internet skills needed.',
-            'tools.home': 'Home Lab',
+            'themes.eyebrow': "Desktop themes",
+            'themes.title': "Which desktop <em>is yours?</em>",
+            'themes.subtitle': "Four of the 16 themes. Open a screenshot for a closer look at the icons, menus and window styles.",
+            'tools.eyebrow': "Integrations",
+            'tools.title': "What can your agent <em>control?</em>",
+            'tools.subtitle': "You choose which services to connect and which tools the agent can use. Some require accounts, hardware or Docker.",
+            'tools.home': "Home lab",
             'tools.system': 'System',
             'tools.cloud': 'Cloud',
-            'tools.comm': 'Communication',
-            'tools.dev': 'Dev & Media',
-            'tools.gen': 'Generative',
-            'tools.net': 'Network',
-            'tools.incoming': 'Incoming',
+            'tools.comm': "Communication",
+            'tools.dev': "Development",
+            'tools.gen': "Media & AI",
+            'tools.net': "Networking",
+            'tools.incoming': "Incoming",
             'tools.hl1': 'Docker & Compose',
             'tools.hl2': 'Proxmox VMs / LXC',
             'tools.hl3': 'Home Assistant',
@@ -1714,12 +1746,12 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'tools.hl5': 'Wake-on-LAN',
             'tools.hl6': 'AdGuard Home',
             'tools.hl7': 'Fritz!Box TR-064',
-            'tools.sy1': 'Shell & Python Sandbox',
-            'tools.sy2': 'SSH Inventory',
+            'tools.sy1': "Shell and Python sandbox",
+            'tools.sy2': "SSH inventory",
             'tools.sy3': 'Ansible Playbooks',
-            'tools.sy4': 'Cron / Missions',
+            'tools.sy4': "Cron and missions",
             'tools.sy5': 'Tailscale VPN',
-            'tools.sy6': 'Firewall Monitor',
+            'tools.sy6': "Firewall monitor",
             'tools.cl1': 'Google Workspace',
             'tools.cl2': 'GitHub Repos / Issues',
             'tools.cl3': 'S3 / MinIO / Wasabi',
@@ -1727,54 +1759,54 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'tools.cl5': 'Netlify Deploy',
             'tools.cl6': 'Cloudflare Tunnel',
             'tools.cl7': 'WebDAV / Koofr',
-            'tools.co1': 'Telegram Bot',
-            'tools.co2': 'Discord Integration',
+            'tools.co1': "Telegram and WhatsApp",
+            'tools.co2': "Discord",
             'tools.co3': 'Rocket.Chat',
-            'tools.co4': 'Email IMAP + SMTP',
-            'tools.co5': 'Telnyx SMS/Voice',
+            'tools.co4': "Email with IMAP and SMTP",
+            'tools.co5': "Telnyx SMS and calls",
             'tools.co6': 'Pushover / ntfy',
-            'tools.dv1': 'Git Operations',
-            'tools.dv2': 'DuckDuckGo / Brave Search',
-            'tools.dv3': 'VirusTotal Scan',
-            'tools.dv4': 'Vision (Image Analysis)',
-            'tools.dv5': 'TTS (Google, ElevenLabs, Piper)',
-            'tools.dv6': 'Whisper Transcription',
-            'tools.gn1': 'Image Generation',
-            'tools.gn2': 'Music & Video Gen',
-            'tools.gn3': 'Media Registry',
-            'tools.gn4': 'PDF Creator (maroto)',
+            'tools.dv1': "Git and GitHub",
+            'tools.dv2': "DuckDuckGo and Brave",
+            'tools.dv3': "VirusTotal",
+            'tools.dv4': "Code Studio",
+            'tools.dv5': "Virtual computers",
+            'tools.dv6': "Kaggle notebooks",
+            'tools.gn1': "Image generation",
+            'tools.gn2': "Music and video",
+            'tools.gn3': "Speech recognition and synthesis",
+            'tools.gn4': "PDF reports",
             'tools.gn5': 'Chromecast',
-            'tools.gn6': 'Web Screenshots',
-            'tools.nt1': 'Ping & Port Scan',
-            'tools.nt2': 'mDNS / UPnP Discovery',
-            'tools.nt3': 'Web Capture',
-            'tools.nt4': 'SQL (PostgreSQL, MySQL, SQLite)',
-            'tools.nt5': 'Outgoing Webhooks',
-            'tools.nt6': 'Incoming Webhooks',
+            'tools.gn6': "Image analysis",
+            'tools.nt1': "Ping and port scans",
+            'tools.nt2': "mDNS and UPnP discovery",
+            'tools.nt3': "Web capture",
+            'tools.nt4': "PostgreSQL, MySQL and SQLite",
+            'tools.nt5': "Outgoing webhooks",
+            'tools.nt6': "Incoming webhooks",
             'tools.ic1': 'GitHub Webhooks',
             'tools.ic2': 'Alertmanager',
-            'tools.ic3': 'Home Assistant Events',
+            'tools.ic3': "Home Assistant events",
             'tools.ic4': 'MeshCentral RMM',
-            'tools.ic5': 'Homepage Dashboard',
-            'memory.eyebrow': 'Memory System',
-            'memory.title': 'It remembers. <em>Really.</em>',
-            'memory.subtitle': 'AuraGo doesn\'t just chat, it retains. With a multi-layered memory system that learns over time.',
+            'tools.ic5': "MQTT messages",
+            'memory.eyebrow': "Memory",
+            'memory.title': "Where did we <em>leave off?</em>",
+            'memory.subtitle': "AuraGo can remember which services run on which machine. When you return, the agent can look up relevant notes and past decisions.",
             'memory.st.title': 'Short-Term Memory',
-            'memory.st.desc': 'Conversation history with SQLite sliding window. Context is preserved.',
+            'memory.st.desc': "Recent messages give your agent context for follow-up questions.",
             'memory.lt.title': 'Long-Term RAG',
-            'memory.lt.desc': 'Semantic search across all past conversations via embedded vector DB (chromem-go).',
+            'memory.lt.desc': "Semantic search finds related documents and notes.",
             'memory.kg.title': 'Knowledge Graph',
-            'memory.kg.desc': 'Structured facts with entity relationships. Intelligently connects information.',
+            'memory.kg.desc': "A knowledge graph links devices, services and the relationships between them.",
             'memory.core.title': 'Core Memory & Journal',
-            'memory.core.desc': 'Permanent facts that always stay in context. Chronological event log with importance scoring.',
-            'memory.smart.title': 'Smart Features',
-            'memory.smart.desc': 'Memory Analysis extracts facts in real time. Nightly Consolidation archives old chats. Weekly Reflection recognizes patterns.',
+            'memory.core.desc': "Keep key facts ready to use and follow events in the journal.",
+            'memory.smart.title': "Co-agents",
+            'memory.smart.desc': "For larger jobs, AuraGo can delegate subtasks to other agents.",
             'memory.ins.title': 'Insights & corrections',
-            'memory.ins.desc': 'Insights keep their evidence and revisions. Memory corrections let you fix what the agent got wrong.',
+            'memory.ins.desc': "Review the evidence behind an insight and fix incorrect memories.",
             'memory.alt': 'Illustration: recent history, core memory, semantic memory and the knowledge graph feed the context for the model',
             'install.eyebrow': 'Quick Start',
-            'install.title': 'Ready in <em>seconds</em>',
-            'install.subtitle': 'Pick your path: signed installer, Docker Compose or build from source.',
+            'install.title': "Install <em>AuraGo</em>",
+            'install.subtitle': "Choose the signed Linux installer, Docker Compose or a build from source.",
             'install.tab1': 'Installer',
             'install.tab2': 'Docker Compose',
             'install.tab3': 'Build from Source',
@@ -1784,7 +1816,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'install.c.usually': '# Usually: http://localhost:8088',
             'install.c.persist': '# Persistent volumes + restricted Docker socket proxy',
             'install.c.open': '# Open http://localhost:8088',
-            'install.c.req': '# Requires Go 1.27.3+ and Node.js',
+            'install.c.req': "# Requires Go 1.27.4+, Node.js and npm",
             'install.note': 'More in the <a href="https://github.com/antibyte/AuraGo/blob/main/documentation/docker_installation.md" target="_blank" rel="noopener">Docker guide</a> and the <a href="https://github.com/antibyte/AuraGo/blob/main/documentation/manuals/en/README.md" target="_blank" rel="noopener">manual</a>.',
             'copy.idle': 'Copy',
             'copy.done': 'Copied',
@@ -1799,7 +1831,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'req.min.title': 'Raspberry Pi / small VM',
             'req.min.cpu': 'Dual-core CPU',
             'req.min.ram': '<strong>2 GB</strong> RAM',
-            'req.min.storage': '<strong>1 GB</strong> free storage',
+            'req.min.storage': "<strong>2 GB</strong> free storage",
             'req.rec.badge': 'Recommended',
             'req.rec.title': 'Mini PC / Proxmox LXC',
             'req.rec.cpu': 'Quad-core CPU',
@@ -1811,26 +1843,26 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'req.opt.ram': 'Extra RAM / VRAM for the model',
             'req.opt.storage': 'Extra storage for models',
             'req.note': 'These specs cover AuraGo itself – local models and optional services need extra RAM, storage and, where applicable, GPU memory.',
-            'companion.title': '<em>agodesk</em> Companion App',
+            'companion.title': "Jump into chat with <em>agodesk</em>",
             'companion.eyebrow': 'Desktop client',
-            'companion.alt': 'agodesk desktop client with chat and voice',
-            'companion.subtitle': 'Cross-platform desktop client for AuraGo. Windows, Linux – connects via WebSocket, no browser needed.',
+
+            'companion.subtitle': "For a quick question, try the companion app for Windows and Linux. Connect agodesk to your AuraGo server for chat and voice without a browser.",
             'companion.cta': 'Downloads &amp; Releases',
             'companion.source': 'Source on GitHub',
             'faq.title': 'Frequently Asked <em>Questions</em>',
             'faq.q1': 'What is AuraGo?',
-            'faq.a1': 'AuraGo is a self-hosted AI agent for home labs. It runs as a single binary with zero dependencies on any Linux server or Raspberry Pi. It has direct access to your infrastructure, keeps all data local and works 24/7 for you, on demand or automated.',
+            'faq.a1': "AuraGo is a self-hosted virtual desktop with an AI agent. Open it in your browser to work with apps, files and automations. The agent can handle tasks with the tools you allow.",
             'faq.q2': 'Can I use local models?',
             'faq.a2': 'Yes. AuraGo supports Ollama out of the box for local models like Qwen, Llama, Mistral or Gemma. You can also use any OpenAI-compatible API or OpenRouter.',
             'faq.q3': 'Is AuraGo production-ready?',
             'faq.a3': 'AuraGo is under active development – one maintainer, occasional rough edges and breaking changes. Linux comes first; Windows and macOS builds are less tested.',
             'faq.q4': 'How secure is AuraGo?',
-            'faq.a4': 'AuraGo was designed security-first: AES-256-GCM Vault for API keys, bcrypt + TOTP 2FA, Sandbox for Python execution, HTTPS with Auto-TLS, LLM Guardian for tool-call scanning and granular Danger Zone with individual toggles.',
+            'faq.a4': "You decide which services the agent can access. Many integrations support read-only access. Store credentials in the encrypted vault and grant only the permissions you need.",
             'faq.q5': 'How can I contribute?',
             'faq.a5': 'Head over to <a href="https://github.com/antibyte/AuraGo" target="_blank" rel="noopener">GitHub</a>. Issues, PRs and discussions are welcome. This is a one-man project. Every bit helps.',
             'faq.q6': 'Does my data really stay local?',
-            'faq.a6': 'Your data lives with your installation. Hosted models and external services do receive the inputs of your requests – self-hosted does not automatically mean offline. With local models via Ollama everything stays in-house.',
-            'footer.brand': 'Your Home Lab AI Agent. Single binary, zero dependencies, runs on your hardware. Open Source under MIT License.',
+            'faq.a6': "AuraGo stores data on your server. Hosted models and external services receive the data sent with their requests. Running a model locally with Ollama lets you keep model requests on your network.",
+            'footer.brand': "Your virtual desktop with an AI agent. On your server, in your browser.",
             'footer.col1': 'Product',
             'footer.col2': 'Resources',
             'footer.col3': 'Community',
@@ -1841,6 +1873,60 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'footer.comm2': 'Issues',
             'footer.comm3': 'Releases',
             'footer.by': 'A project by',
+            'nav.themes': "Themes",
+            'gallery.label': "Choose a desktop view",
+            'gallery.close': "Close",
+            'gallery.prev': "Previous image",
+            'gallery.next': "Next image",
+            'gallery.original': "Open full image in a new tab",
+            'gallery.expand': "Open image",
+            'gallery.failed': "Image unavailable. Open the full image.",
+            'gallery.loading': "Loading image…",
+            'view.control': "Agent",
+            'view.automation': "EasyDrag",
+            'view.docker': "Docker",
+            'view.music': "Studio",
+            'view.drift': "Arcade",
+            'view.launcher': "Fruity",
+            'view.neon': "Cyberpunk",
+            'view.voxel': "Voxel World",
+            'view.retro': "Amiga",
+            'desc.control': "Agent Chat and Mission Control on the virtual desktop",
+            'desc.automation': "EasyDrag turns a web search into a PDF report for Telegram.",
+            'desc.docker': "Docker Manager shows running services, images and ports.",
+            'desc.music': "Arrange tracks and edit individual notes in Synth Studio.",
+            'desc.drift': "Take Aura Drift for a spin after work.",
+            'desc.launcher': "The light Fruity theme with a floating dock and app launcher",
+            'desc.neon': "The Start menu against a rainy city lit by neon",
+            'desc.voxel': "Voxel World with a floating island and the Start menu open",
+            'desc.retro': "Amiga with retro windows and a pixel-art moonlit landscape",
+            'features.fixture': "Captured in AuraGo with sample data",
+            'step.0': "“How’s the home lab doing?”",
+            'body.0': "Use the chat icon in a window to ask the agent about that app. With the right permissions it can check containers and free disk space.",
+            'step.1': "Every morning at seven",
+            'body.1': "Ask the agent to check daily. In Mission Control you can review the instructions, change the schedule or pause the mission.",
+            'step.2': "Take a closer look",
+            'body.2': "Open Docker Manager beside the chat. See which services are running, which ports they expose and which images they use.",
+            'footer.video': "Music video",
+            'apps.label': "In the Start menu",
+            'apps.title': "<em>83 apps.</em> One desktop.",
+            'apps.intro': "Schedule a mission, design a 3D model or play a game of chess. Search by app name or task.",
+            'apps.find': "Search apps",
+            'apps.empty': "No matches. Try “music” or “Docker”.",
+            'apps.note': "This preview lists Start menu entries. Some apps need an enabled integration, additional services or compatible hardware.",
+            'apps.groups': "App categories",
+            'apps.ai': "AI & agents",
+            'apps.office': "Office",
+            'apps.creative': "Creative",
+            'apps.system': "System",
+            'apps.dev': "Development",
+            'apps.comms': "Communication",
+            'apps.media': "Media",
+            'apps.games': "Games",
+            'nav.apps': "Apps",
+            'footer.credits': "Icons and credits",
+            'footer.license': "Source code (MIT)",
+            'footer.release': "Binaries (GPL-3.0)",
             'skipLink': 'Skip to content',
         }
     };
@@ -1885,6 +1971,8 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
                 }
             }
         });
+
+        localizeScreens();
 
         // Relabel idle copy buttons
         document.querySelectorAll('.copy-btn').forEach(btn => {
@@ -1998,10 +2086,11 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
     document.querySelectorAll('a[href^="#"]').forEach(a => {
         a.addEventListener('click', e => {
             const id = a.getAttribute('href');
-            if (id === '#') return;
+            if (id === '#' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
             const target = document.querySelector(id);
             if (target) {
                 e.preventDefault();
+                if (location.hash !== id) history.pushState(null, '', id);
                 target.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
                 if (id === '#main' || id === '#home') document.getElementById('main').focus({ preventScroll: true });
             }
@@ -2009,7 +2098,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
     });
 
     // ===== Scrollspy: active nav link =====
-    const sections = ['home', 'features', 'gallery', 'tools', 'memory', 'install', 'companion', 'faq'];
+    const sections = ['home', 'features', 'apps', 'themes', 'tools', 'memory', 'anthem', 'requirements', 'install', 'companion', 'faq'];
     const navLinksAll = document.querySelectorAll('.nav-links a[href^="#"]');
     const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -2018,7 +2107,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
                 navLinksAll.forEach(a => a.classList.toggle('nav-active', a.getAttribute('href') === '#' + id));
             }
         });
-    }, { threshold: 0.25, rootMargin: '-80px 0px -60% 0px' });
+    }, { threshold: 0, rootMargin: '-80px 0px -65% 0px' });
     sections.forEach(id => {
         const el = document.getElementById(id);
         if (el) sectionObserver.observe(el);
@@ -2055,6 +2144,251 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
         anthem.controls = true;
         playAnthem.hidden = true;
         anthemError.hidden = false;
+    });
+
+    // The full-size link remains usable when JavaScript or the dialog API is unavailable.
+    const screen = document.querySelector('.screen');
+    const detail = document.querySelector('.detail-target');
+    const picker = [...document.querySelectorAll('[data-pick]')];
+    const steps = [...document.querySelectorAll('[data-show]')];
+    const themes = [...document.querySelectorAll('.theme-shot')];
+    const viewer = document.getElementById('viewer');
+    const photo = viewer.querySelector('.viewer-image');
+    const status = viewer.querySelector('.viewer-status');
+    const views = [...picker.map(button => button.dataset.pick), ...themes.map(link => link.dataset.view)];
+    const copy = key => i18n[currentLang][key];
+    const imagePath = id => 'screens/' + id + '-' + currentLang + '.webp';
+    let index = 0;
+
+    function display(link, id) {
+        const image = link.querySelector('img');
+        link.dataset.view = id;
+        const url = imagePath(id);
+        if (image.getAttribute('src') !== url) {
+            image.src = url;
+            if (link === screen && !reduceMotion()) {
+                image.animate?.([{ opacity: .5 }, { opacity: 1 }], { duration: 300 });
+            }
+        }
+        link.href = url;
+        image.alt = copy('desc.' + id);
+        link.setAttribute('aria-label', copy('view.' + id) + ' · ' + copy('gallery.expand'));
+    }
+
+    function chooseView(id) {
+        display(screen, id);
+        picker.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.pick === id)));
+        document.getElementById('view-note').textContent = copy('desc.' + id);
+    }
+
+    function chooseStep(position) {
+        steps.forEach((button, n) => button.setAttribute('aria-pressed', String(n === position)));
+        detail.dataset.step = position;
+        display(detail, steps[position].dataset.show);
+        detail.setAttribute('aria-label', copy('step.' + position) + ' · ' + copy('gallery.expand'));
+    }
+
+    function showView(n) {
+        index = (n + views.length) % views.length;
+        const id = views[index];
+        const src = imagePath(id);
+        viewer.querySelector('.view-count').textContent = (index + 1) + ' / ' + views.length;
+        viewer.querySelector('#viewer-title').textContent = copy('view.' + id);
+        viewer.querySelector('.viewer-caption').textContent = copy('desc.' + id);
+        viewer.querySelector('.viewer-original').href = src;
+        photo.alt = copy('desc.' + id);
+        status.textContent = copy('gallery.loading');
+        photo.hidden = true;
+        photo.onload = () => { photo.hidden = false; status.textContent = ''; };
+        photo.onerror = () => { status.textContent = copy('gallery.failed'); };
+        photo.src = src;
+    }
+
+    function localizeScreens() {
+        showApps();
+        chooseView(screen.dataset.view);
+        chooseStep(Number(detail.dataset.step));
+        themes.forEach(link => display(link, link.dataset.view));
+        if (viewer.open) showView(index);
+    }
+
+    function bindChoices(buttons, select) {
+        buttons.forEach((button, i) => {
+            button.addEventListener('click', () => select(i));
+            button.addEventListener('keydown', event => {
+                const keys = { ArrowLeft: i - 1, ArrowRight: i + 1, Home: 0, End: buttons.length - 1 };
+                if (!Object.hasOwn(keys, event.key)) return;
+                event.preventDefault();
+                const next = (keys[event.key] + buttons.length) % buttons.length;
+                buttons[next].focus();
+                select(next);
+            });
+        });
+    }
+    bindChoices(picker, i => chooseView(picker[i].dataset.pick));
+    bindChoices(steps, chooseStep);
+
+    document.querySelectorAll('[data-view]').forEach(link => {
+        link.addEventListener('click', event => {
+            if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || !viewer.showModal) return;
+            event.preventDefault();
+            showView(views.indexOf(link.dataset.view));
+            viewer.showModal();
+        });
+    });
+    viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+    viewer.querySelector('.viewer-prev').addEventListener('click', () => showView(index - 1));
+    viewer.querySelector('.viewer-next').addEventListener('click', () => showView(index + 1));
+    viewer.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft') showView(index - 1);
+        if (event.key === 'ArrowRight') showView(index + 1);
+    });
+    viewer.addEventListener('click', event => {
+        if (event.target === viewer) viewer.close();
+    });
+    let touch = null;
+    viewer.addEventListener('touchstart', event => {
+        touch = event.touches.length === 1 ? event.touches[0] : null;
+    }, { passive: true });
+    viewer.addEventListener('touchend', event => {
+        if (!touch || event.touches.length || window.visualViewport?.scale > 1) return;
+        const dx = event.changedTouches[0].clientX - touch.clientX;
+        const dy = event.changedTouches[0].clientY - touch.clientY;
+        if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 2)) showView(index + (dx > 0 ? -1 : 1));
+        touch = null;
+    }, { passive: true });
+
+    // Each entry refers to its original position in the 10-column icon sheet.
+    // The catalog is local and read-only. Typing searches all eight categories.
+    const apps = [
+        ["ai",["Agent-Chat","Agent Chat"],["Den Agenten um Hilfe bitten","Ask your agent for help"]],
+        ["media",["Musikplayer","Music Player"],["Musik mit Spektrumanzeige","Music with a spectrum display"]],
+        ["games",["Aura Drift","Aura Drift"],["Rennen aus der Vogelperspektive","Top-down racing"]],
+        ["games",["AuraSaga","AuraSaga"],["Interaktive Geschichten","Interactive stories"]],
+        ["ai",["Beyond","Beyond"],["KI-Experimente beobachten","Watch AI experiments"]],
+        ["comms",["Bluetooth","Bluetooth"],["Geräte verbinden","Connect devices"]],
+        ["office",["Bücherregal","Bookshelf"],["E-Books lesen","Read e-books"]],
+        ["office",["Rechner","Calculator"],["Im Fenster rechnen","Do quick calculations"]],
+        ["office",["Kalender","Calendar"],["Termine planen","Schedule events"]],
+        ["media",["Kamera","Camera"],["Fotos aufnehmen","Take pictures"]],
+        ["office",["Cheater","Cheater"],["Spickzettel für Missionen","Cheat sheets for missions"]],
+        ["games",["Schach","Chess"],["Gegen den Computer spielen","Play against the computer"]],
+        ["ai",["Chibi Sensei","Chibi Sensei"],["Ein kleines KI-Modell trainieren","Train a small AI model"]],
+        ["dev",["Code Studio","Code Studio"],["Code im Container bearbeiten","Edit code in a container"]],
+        ["dev",["CYD Creator","CYD Creator"],["Touch-Apps für ESP32 bauen","Build touch apps for ESP32"]],
+        ["ai",["Detective","Detective"],["Recherchieren mit Quellen","Research with citations"]],
+        ["dev",["Datenträgerverwaltung","Disk Management"],["Laufwerke und Einhängepunkte","Drives and mount points"]],
+        ["system",["Docker Manager","Docker Manager"],["Container und Stacks verwalten","Manage containers and stacks"]],
+        ["ai",["EasyDrag","EasyDrag"],["Abläufe visuell verbinden","Build visual workflows"]],
+        ["dev",["ECalc","ECalc"],["Schaltungen berechnen","Calculate circuit values"]],
+        ["office",["Editor","Editor"],["Textdateien bearbeiten","Edit text files"]],
+        ["system",["Dateien","Files"],["Dateien und Ordner verwalten","Manage files and folders"]],
+        ["office",["FindIt","FindIt"],["Teile und Lagerorte finden","Find parts and storage locations"]],
+        ["creative",["Forma Studio","Forma Studio"],["Mit KI 3D-Modelle erstellen","Generate 3D models with AI"]],
+        ["games",["Galaxa Deluxe","Galaxa Deluxe"],["Arcade im Weltraum","Space arcade"]],
+        ["media",["Galerie","Gallery"],["Fotos und Videos ansehen","Browse photos and videos"]],
+        ["creative",["Game Maker Studio","Game Maker Studio"],["Eigene Browser-Spiele bauen","Build browser games"]],
+        ["comms",["HA Switchboard","HA Switchboard"],["Home Assistant schalten","Operate Home Assistant switches"]],
+        ["comms",["HomeDash","HomeDash"],["Dein Smart Home im Blick","Monitor your smart home"]],
+        ["creative",["Homepage-Studio","Homepage Studio"],["Websites bauen und testen","Build and test websites"]],
+        ["system",["Infra","Infra"],["Das Homelab kartieren","Map your home lab"]],
+        ["ai",["Kaggle","Kaggle"],["Notebooks bearbeiten","Work with notebooks"]],
+        ["system",["Startfeld","Launchpad"],["Apps im Überblick","Browse apps"]],
+        ["creative",["Layerling","Layerling"],["3D-CAD mit Agentenhilfe","Agent-assisted 3D CAD"]],
+        ["ai",["Live-Sprache","Live Speech"],["Mit dem Agenten sprechen","Talk to your agent"]],
+        ["office",["Wikipedia","Wikipedia"],["Offline nachschlagen","Read articles offline"]],
+        ["dev",["Log-Viewer","Log Viewer"],["Protokolle durchsehen","Review logs"]],
+        ["ai",["Looper","Looper"],["Ziele in Etappen verfolgen","Run goal-driven agent loops"]],
+        ["comms",["Mailer","Mailer"],["E-Mails lesen und schreiben","Read and write email"]],
+        ["comms",["MeshCore","MeshCore"],["Nachrichten über Funk","Send messages over mesh radio"]],
+        ["games",["AuraGolf","AuraGolf"],["Minigolf in 3D","Play 3D minigolf"]],
+        ["ai",["Mission Control","Mission Control"],["Aufträge planen und prüfen","Schedule and review missions"]],
+        ["media",["Winamp","Winamp"],["Musik im Retro-Look","Retro music player"]],
+        ["creative",["NASSCAD","NASSCAD"],["Parametrisches 3D-CAD","Parametric 3D CAD"]],
+        ["comms",["Netzwerkkameras","Network Cameras"],["Kamerabilder ansehen","View camera feeds"]],
+        ["ai",["Newspaper","Newspaper"],["Persönliche Tageszeitung","Your daily paper"]],
+        ["media",["Noisemaker","Noisemaker"],["Musik mit KI erzeugen","Generate music with AI"]],
+        ["office",["Notizen","Notes"],["Ideen festhalten","Jot down ideas"]],
+        ["office",["Kontakte","People"],["Kontakte und Geburtstage","Contacts and birthdays"]],
+        ["media",["Personal Radio","Personal Radio"],["Dein eigenes Radioprogramm","Your personal radio station"]],
+        ["games",["Pet-Auswahl","Pet Picker"],["Desktop-Haustier auswählen","Pick a desktop pet"]],
+        ["games",["AuraPinball","AuraPinball"],["Eine Runde flippern","Play pinball"]],
+        ["creative",["Pixel","Pixel"],["Bilder bearbeiten","Edit images"]],
+        ["dev",["Schnellverbindung","Quick Connect"],["SSH und VNC öffnen","Connect over SSH and VNC"]],
+        ["media",["Radio","Radio"],["Internetradio hören","Listen to internet radio"]],
+        ["games",["Retro Games","Retro Games"],["Spieleklassiker entdecken","Explore retro games"]],
+        ["media",["RTL-SDR","RTL-SDR"],["Funk mit SDR empfangen","Receive radio signals with SDR"]],
+        ["games",["Runenpfad","Runenpfad"],["Rätsel lösen","Solve puzzles"]],
+        ["comms",["RuView","RuView"],["WLAN-Sensoren auswerten","Explore Wi-Fi sensing"]],
+        ["system",["Einstellungen","Settings"],["Den Desktop einrichten","Customize your desktop"]],
+        ["office",["Tabellen","Sheets"],["Tabellen bearbeiten","Edit spreadsheets"]],
+        ["comms",["Telefon","Phone"],["Per SIP telefonieren","Make SIP calls"]],
+        ["system",["Software-Store","Software Store"],["Weitere Apps installieren","Install more apps"]],
+        ["games",["StarTrader","StarTrader"],["Handel zwischen Galaxien","Trade across galaxies"]],
+        ["creative",["Storymaker","Storymaker"],["Mit KI Erklärvideos erstellen","Make explainer videos with AI"]],
+        ["creative",["SVG Magic","SVG Magic"],["Bilder in SVG umwandeln","Convert images to SVG"]],
+        ["creative",["Synth Studio","Synth Studio"],["Tracks und Beats arrangieren","Arrange tracks and beats"]],
+        ["system",["Systemwelt","System World"],["AuraGo als 3D-Welt erkunden","Explore AuraGo in 3D"]],
+        ["dev",["SystemGuard","SystemGuard"],["Guardian-Entscheidungen prüfen","Review Guardian decisions"]],
+        ["media",["TeeVee","TeeVee"],["Fernsehen im Retro-Look","Retro TV"]],
+        ["dev",["Terminal","Terminal"],["Shell-Befehle ausführen","Run shell commands"]],
+        ["office",["Aufgaben","Todo"],["Aufgaben organisieren","Organize tasks"]],
+        ["office",["Tresor","Vault"],["Vertrauliches verwahren","Store private information"]],
+        ["media",["TubeWatch","TubeWatch"],["YouTube-Kanälen folgen","Follow YouTube channels"]],
+        ["dev",["TurboFlash","TurboFlash"],["Firmware übertragen","Flash firmware"]],
+        ["dev",["Linux (unkernel)","Linux (unkernel)"],["Linux im Browser starten","Run Linux in the browser"]],
+        ["creative",["Video Studio","Video Studio"],["Videos schneiden","Edit videos"]],
+        ["dev",["Virtuelle Computer","Virtual Computers"],["Virtuelle Rechner verwalten","Manage virtual computers"]],
+        ["games",["Voxel Territory","Voxel Territory"],["Voxelwelten erkunden","Explore voxel worlds"]],
+        ["dev",["WasBas","WasBas"],["BASIC programmieren","Write BASIC programs"]],
+        ["dev",["WasBas-Handbuch","WasBas Handbook"],["BASIC nachschlagen","BASIC reference"]],
+        ["office",["Autor","Writer"],["DOCX-Dokumente schreiben","Write DOCX documents"]],
+        ["system",["Zipper","Zipper"],["ZIP-Archive öffnen und packen","Open and create ZIP archives"]]
+    ];
+    const catalog = document.getElementById('app-catalog');
+    const search = document.querySelector('.app-search input');
+    const groups = [...document.querySelectorAll('[data-group]')];
+    let group = 'ai';
+
+    function showApps() {
+        const query = search.value.toLowerCase().trim();
+        const language = currentLang === 'de' ? 0 : 1;
+        const matches = [];
+        apps.forEach(([category, labels, descriptions], tile) => {
+            const keywords = [...labels, ...descriptions, copy('apps.' + category)].join(' ').toLowerCase();
+            if (query ? !keywords.includes(query) : category !== group) return;
+            matches.push({ name: labels[language], desc: descriptions[language], tile });
+        });
+        matches.sort((a, b) => a.name.localeCompare(b.name, currentLang));
+        groups.forEach(button => button.setAttribute('aria-pressed', String(!query && button.dataset.group === group)));
+        search.setAttribute('aria-label', copy('apps.find'));
+        document.querySelector('.no-results').hidden = matches.length > 0;
+        document.querySelector('.app-count').textContent = matches.length + ' / ' + apps.length;
+        const list = document.createDocumentFragment();
+        for (const { name, desc, tile } of matches) {
+            const entry = document.createElement('li');
+            entry.className = 'app-entry';
+            const icon = document.createElement('i');
+            icon.setAttribute('aria-hidden', 'true');
+            icon.style.setProperty('--x', (tile % 10) * 100 / 9 + '%');
+            icon.style.setProperty('--y', Math.floor(tile / 10) * 100 / 8 + '%');
+            const title = document.createElement('strong');
+            title.textContent = name;
+            const subtitle = document.createElement('small');
+            subtitle.textContent = desc;
+            const label = document.createElement('span');
+            label.append(title, subtitle);
+            entry.append(icon, label);
+            list.append(entry);
+        }
+        catalog.replaceChildren(list);
+        catalog.scrollTop = 0;
+    }
+    search.addEventListener('input', showApps);
+    bindChoices(groups, i => {
+        group = groups[i].dataset.group;
+        search.value = '';
+        showApps();
     });
 
     // Apply initial language
