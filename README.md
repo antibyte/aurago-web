@@ -1,19 +1,24 @@
 # AuraGo website
 
-[Explore the desktop](https://antibyte.github.io/aurago-web/) · [Browse apps](https://antibyte.github.io/aurago-web/#apps) · [Watch the anthem](https://antibyte.github.io/aurago-web/#anthem)
+[Explore the desktop](https://antibyte.github.io/aurago-web/) · [Browse apps](https://antibyte.github.io/aurago-web/#apps) · [Videos](https://antibyte.github.io/aurago-web/#videos) · [Watch the anthem](https://antibyte.github.io/aurago-web/#anthem)
 
 ## Publishing
 
-GitHub Pages uses GitHub Actions. A push to `main` or a manual run of `.github/workflows/pages.yml` publishes `index.html`, `fonts/`, `screens/` and the verified streaming files. The MP4s, WebVTT tracks, cover and AuraGo README thumbnail live in the [media release](https://github.com/antibyte/aurago-web/releases/tag/media-anthem-v1), outside Git. Only the 720p cut is served by Pages. The Full HD link downloads directly from the release.
+GitHub Pages uses GitHub Actions. A push to `main` or a manual run of `.github/workflows/pages.yml` publishes `index.html`, `fonts/`, `screens/` and verified video assets. Only the 720p streams, WebP posters, preview and WebVTT tracks are served by Pages. Full HD downloads come directly from the [Voxel Territory](https://github.com/antibyte/aurago-web/releases/tag/media-voxel-territory-v1) and [anthem](https://github.com/antibyte/aurago-web/releases/tag/media-anthem-v1) media releases. A failed asset check stops the deployment and keeps the previous site live.
 
-For a new cut, publish a versioned media release, update the download link and the workflow's release URL, filenames and SHA-256 checksums. Preserve the public `#anthem` anchor and `media/anthem-preview.webp` URL used in the AuraGo README. A failed asset check stops the deployment and keeps the previous site live.
+## Adding a video
+
+1. Publish a versioned media release in this repository. Keep the media files outside Git. Include the Full HD download, a web-optimized 720p MP4, a 16:9 WebP poster and the relevant German and English text tracks.
+2. Add a `fetch_media` line per streaming asset in the Pages workflow with the release tag, public filename, SHA-256 and optional original filename. Use unique filenames. Preserve `#anthem` and `media/anthem-preview.webp` for the AuraGo README.
+3. Copy an `article.film` inside `.video-grid` in `index.html`. Set unique IDs, matching accessible labels, media URLs, duration, download link and size. Add both language entries for the category and description. The shared player binds automatically.
+4. Check the direct link, captions, download and keyboard playback on desktop and mobile. Starting another video should pause the first one. Verify the same behavior on the deployed site.
 
 ## Desktop tour
 
 - Keep the German and English copy, screenshot pairs and app names in sync. The static catalog mirrors the eight categories returned by `desktop.BuiltinApps()` with the Start menu visibility filters and localized desktop names. Update the count with each inventory change. Search runs entirely in the browser.
 - Capture the real desktop in both languages with isolated sample data. Keep credentials, private messages, local paths and real infrastructure out of screenshots. The tour uses 8:5 WebP images. Keep the 1600 × 1000 Mission Control and Agent Chat placement aligned with the two detail crops. Check the Docker Manager crop separately.
 - The app icon sheet is a 10-column capture of the desktop icon renderer, sorted by app ID, with 72 × 72 pixel tiles. Match catalog order to the sheet. Adjust the CSS background proportions and position calculation if the row count changes.
-- Before publishing, verify all nine views, keyboard and touch navigation, search and categories, mobile layout, installation tabs and the anthem links. Check playback and captions on the deployed site.
+- Before publishing, verify all nine views, keyboard and touch navigation, search and categories, mobile layout, installation tabs and video links.
 
 ## Credits
 

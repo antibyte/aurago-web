@@ -132,7 +132,7 @@
         .logo { display: flex; gap: .55rem; align-items: center; font-size: 1.48rem; font-weight: 700; letter-spacing: -.05em; }
         .logo img { width: 3rem; height: 3rem; object-fit: contain; }
         .logo span span, .nav-links a:hover, .nav-links a.nav-active { color: var(--accent); }
-        .nav-links { display: flex; margin: 0 auto; align-items: center; gap: clamp(1rem, 2.25vw, 2.6rem); }
+        .nav-links { display: flex; margin: 0 auto; align-items: center; gap: clamp(1rem, 1.8vw, 2.3rem); }
         .nav-links a { display: block; font-size: .94rem; font-weight: 500; color: var(--text-secondary); padding-block: .55rem; }
         .nav-links a, button, .btn { transition: color .2s, background-color .2s, border-color .2s, transform .2s; }
         .lang-switch { display: flex; gap: .2rem; align-items: center; font: 600 .78rem var(--font-mono); }
@@ -176,8 +176,8 @@
         .hero .btn { padding: .93rem 1.25rem; border-radius: .8rem; font-size: .96rem; }
         .hero .btn-ghost { background: #0c202a8a; }
         .hero .btn-ghost:hover { background: #153744; }
-        .hero .anthem-link { margin-top: 1.1rem; font-size: .94rem; }
-        .hero .anthem-link:hover { color: var(--accent); }
+        .hero .videos-link { margin-top: 1.1rem; font-size: .94rem; }
+        .hero .videos-link:hover { color: var(--accent); }
         .showcase { position: relative; min-width: 0; scroll-margin-top: 7rem; }
         .screen {
             position: relative; display: block; border-radius: 1.35rem; padding: 6px;
@@ -646,60 +646,64 @@
             font-size: 0.72rem; color: var(--text-muted);
         }
 
-        /* ===== Brain in the Machine ===== */
-        .anthem-link {
+        /* Videos */
+        .videos-link {
             display: inline-flex; gap: .55rem; align-items: center;
             min-height: 44px; margin-top: .75rem; color: var(--text-secondary);
             font-size: .9rem; font-weight: 500;
         }
-        .anthem-link svg { color: var(--accent); }
-        .anthem-link:hover { color: var(--text); }
-        .anthem { background: var(--bg-elevated); border-block: 1px solid var(--border); padding-block: 4.5rem; }
-        .anthem .container { max-width: 1000px; }
-        .anthem-heading {
-            display: flex; flex-wrap: wrap; align-items: center;
-            justify-content: space-between; gap: .8rem 1.25rem; margin-bottom: 1.4rem;
+        .videos-link svg { color: var(--accent); }
+        .videos { background: var(--bg-elevated); border-block: 1px solid var(--border); padding-block: 4.5rem; }
+        .video-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 3.25rem clamp(1.5rem, 3vw, 2.75rem);
         }
-        .anthem h2 { font-size: clamp(1.7rem, 3.6vw, 2.65rem); letter-spacing: -.035em; line-height: 1.15; }
-        .anthem h2 em { font-style: normal; color: var(--accent); }
-        .anthem-heading p { color: var(--text-secondary); font-size: .95rem; margin-top: .4rem; }
-        .anthem-download { padding: .65rem 1rem; font-size: .82rem; }
-        .anthem-download small { color: var(--text-secondary); font: .73rem var(--font-mono); }
-        .anthem-frame {
-            position: relative; isolation: isolate; overflow: hidden;
+        .film { display: flex; flex-direction: column; align-items: flex-start; scroll-margin-top: 6rem; }
+        .film-meta {
+            display: flex; align-items: baseline; gap: .8rem; margin: 1.35rem 0 .45rem;
+            color: var(--accent); font: 500 .78rem/1.5 var(--font-mono);
+            letter-spacing: .075em; text-transform: uppercase;
+        }
+        .film-meta time { color: var(--text-secondary); letter-spacing: normal; }
+        .film-meta time::before { content: '·'; margin-right: .8rem; }
+        .film h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -.03em; font-weight: 600; line-height: 1.18; }
+        .film-description { color: var(--text-secondary); max-width: 51ch; margin: .55rem 0 1.15rem; }
+        .film-download { margin-top: auto; padding: .65rem 1rem; min-height: 44px; font-size: .86rem; }
+        .film-download svg { color: var(--accent); }
+        .film-download small { color: var(--text-secondary); font: .73rem var(--font-mono); }
+        .video-frame {
+            width: 100%; position: relative; isolation: isolate; overflow: hidden;
             padding: 2px; border-radius: var(--radius-lg);
             background: #193444;
             box-shadow: -10px 0 42px -20px #2ce3cf70, 10px 0 42px -20px #ff8c3475;
         }
-        .anthem-frame::before {
+        .video-frame::before {
             content: ''; position: absolute; z-index: -1; inset: -65% -15%;
             background: conic-gradient(from 25deg, #163448, #ff9146, #ffd8ae, #794039, #123f53, #3de6d7, #163448);
         }
-        .anthem-frame.is-playing::before { animation: vinyl-spin 7s linear infinite; }
+        .video-frame.is-playing::before { animation: vinyl-spin 7s linear infinite; }
         @keyframes vinyl-spin { to { transform: rotate(1turn); } }
-        .anthem-frame video {
+        .video-frame video {
             display: block; width: 100%; aspect-ratio: 16 / 9; height: auto;
-            background: #071119; border-radius: calc(var(--radius-lg) - 2px);
+            background: var(--bg); border-radius: calc(var(--radius-lg) - 2px);
         }
-        .anthem-frame video:focus-visible { outline-offset: -5px; }
-        .anthem-frame video:not([controls]) { cursor: pointer; }
-        .anthem-play {
-            position: absolute; left: 59%; top: 61%; transform: translate(-50%, -50%);
-            width: clamp(46px, 9.5%, 84px); aspect-ratio: 1;
+        .video-frame video:focus-visible { outline-offset: -5px; }
+        .video-frame video:not([controls]) { cursor: pointer; }
+        .video-play {
+            position: absolute; right: 4%; bottom: 7%;
+            width: clamp(46px, 12%, 72px); aspect-ratio: 1;
             background: #060d19eb; color: #fff4d9; border-radius: 50%;
             border: 2px solid currentColor; box-shadow: 0 5px 20px #02061dcc;
-            transition: background var(--transition-fast), color var(--transition-fast);
         }
-        .anthem-play svg { display: block; width: 100%; height: 100%; }
-        .anthem-play:hover { background: #102539; color: #3de6d7; }
-        .anthem-play:focus-visible { outline: 3px solid #3de6d7; outline-offset: 4px; }
-        .anthem-error { color: var(--text); margin-top: 1rem; }
-        @media (max-width: 600px) {
-            .anthem { padding-block: 3rem; }
-            .anthem .container { padding-inline: 1rem; }
-            .anthem-frame { border-radius: var(--radius-md); }
-            .anthem-frame video { border-radius: calc(var(--radius-md) - 2px); }
-            .anthem-play { left: 60%; top: 57%; }
+        .video-play svg { display: block; width: 100%; height: 100%; }
+        .video-frame:hover .video-play, .video-play:focus-visible { background: #102539; color: var(--accent); transform: scale(1.06); }
+        .video-play:focus-visible { outline-offset: 4px; }
+        .video-error { margin-top: 1rem; }
+        @media (max-width: 760px) {
+            .videos { padding-block: 3rem; }
+            .video-grid { grid-template-columns: minmax(0,1fr); gap: 2.75rem; }
+            .video-frame { border-radius: var(--radius-md); }
+            .video-frame video { border-radius: calc(var(--radius-md) - 2px); }
         }
 
         /* ===== Scroll Reveal ===== */
@@ -713,7 +717,7 @@
 
         /* Section rhythm and narrow screens */
         .section-header { max-width: 46rem; margin-bottom: 2.5rem; }
-        .section-header h2, .anthem h2 { font-size: clamp(2.1rem, 3.65vw, 3.6rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; }
+        .section-header h2 { font-size: clamp(2.1rem, 3.65vw, 3.6rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; }
         .section-header p { font-size: 1.09rem; max-width: 61ch; line-height: 1.55; }
         .section-header.center p { margin-inline: auto; }
         .tools-grid { gap: 1rem 2rem; }
@@ -735,7 +739,6 @@
         .btn:focus-visible, .view-picker button:focus-visible { outline-offset: 4px; }
         .req-card.recommended { border-color: #3a776e; }
         .install-note, .req-note { color: var(--text-secondary); }
-        .anthem-download { margin-block: .4rem; }
         .faq-q { font-size: 1.06rem; }
         .faq-a p { font-size: 1rem; }
         .memory-item h4, .tool-category h4 { line-height: 1.3; }
@@ -749,7 +752,7 @@
             .hero .cta-row { gap: .6rem; }
             .view-picker { gap: .1rem; }
             .view-picker button { padding: .5rem .38rem; gap: .32rem; font-size: .84rem; }
-            .nav-links { gap: 1.2rem; }
+            .nav-links { gap: 1rem; }
             .hero-grid { gap: 2rem; }
             .themes-grid { gap: 1.2rem; }
         }
@@ -773,7 +776,7 @@
             .hero h1 { font-size: clamp(3rem,7.8vw,4.35rem); margin-bottom: 1rem; }
             .hero-content p { max-width: 48ch; margin-inline: auto; }
             .hero .cta-row { margin-top: 1.4rem; }
-            .hero .anthem-link { margin: .55rem 0 -.5rem; }
+            .hero .videos-link { margin: .55rem 0 -.5rem; }
             .walkthrough { gap: 1.5rem; }
             .themes-grid, .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .memory-list, .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -858,6 +861,7 @@
             <li><a href="#apps" data-i18n="nav.apps">Apps</a></li>
             <li><a href="#themes" data-i18n="nav.themes">Designs</a></li>
             <li><a href="#tools" data-i18n="nav.tools">Integrationen</a></li>
+            <li><a href="#videos" data-i18n="nav.videos">Videos</a></li>
             <li><a href="#install" data-i18n="nav.install">Installation</a></li>
             <li><a href="#faq" data-i18n="nav.faq"></a></li>
         </ul>
@@ -925,9 +929,9 @@
                         <span data-i18n="hero.cta2">So geht’s</span><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
                     </a>
                 </div>
-                <a class="anthem-link" href="#anthem">
+                <a class="videos-link" href="#videos">
                     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 9v2m4-6v10m4-13v16m4-12v8m4-6v4"/></svg>
-                    <span data-i18n="anthem.link">Musikvideo ansehen</span> · 3:38
+                    <span data-i18n="videos.link">Videos ansehen</span>
                 </a>
             </div>
             <div class="showcase" id="gallery">
@@ -1216,39 +1220,72 @@
         </div>
     </section>
 
-    <!-- ===== Requirements ===== -->
-    <section id="anthem" class="anthem" aria-labelledby="anthem-heading">
+    <!-- ===== Videos ===== -->
+    <section id="videos" class="videos" aria-labelledby="videos-title">
         <div class="container">
-            <div class="anthem-heading">
-                <div>
-                    <h2 id="anthem-heading" data-i18n="anthem.title">Die <em>AuraGo</em>-Hymne</h2>
-                    <p lang="en">Brain in the Machine · DJ Gopher Cut · 3:38</p>
-                </div>
-                <a class="btn btn-ghost anthem-download" href="https://github.com/antibyte/aurago-web/releases/download/media-anthem-v1/AuraGo_Brain_in_the_Machine_DJ_Gopher.mp4">
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>
-                    <span data-i18n="anthem.download">Full HD herunterladen</span> <small>648 MB</small>
-                </a>
+            <div class="section-header">
+                <h2 id="videos-title">Videos<em>.</em></h2>
             </div>
-            <div class="anthem-frame">
-                <video id="anthem-video" aria-label="Brain in the Machine – DJ Gopher Cut" controls playsinline
-                       width="1280" height="720" preload="none" poster="media/anthem.webp" src="media/anthem.mp4">
-                    <track kind="subtitles" srclang="de" label="Deutsch" src="media/anthem.de.vtt">
-                    <track kind="subtitles" srclang="en" label="English" src="media/anthem.en.vtt">
-                    <a href="media/anthem.mp4">Brain in the Machine (MP4)</a>
-                </video>
-                <button class="anthem-play" type="button" aria-controls="anthem-video" hidden
-                        aria-label="Musikvideo abspielen" data-i18n="anthem.play" data-i18n-attr="aria-label">
+            <div class="video-grid">
+                <article class="film" id="voxel-territory" aria-labelledby="voxel-territory-heading">
+                    <div class="video-frame">
+                        <video id="voxel-territory-video" aria-labelledby="voxel-territory-heading" controls playsinline
+                               width="1280" height="720" preload="none" poster="media/voxel-territory.webp" src="media/voxel-territory.mp4">
+                            <track kind="captions" srclang="de" label="Deutsch" src="media/voxel-territory.de.vtt">
+                            <track kind="captions" srclang="en" label="English" src="media/voxel-territory.en.vtt">
+                            <a href="media/voxel-territory.mp4">Voxel Territory (MP4)</a>
+                        </video>
+                    </div>
+                    <p class="video-error" role="status" hidden data-i18n="videos.error">Die Wiedergabe ist fehlgeschlagen. Du kannst das Video in Full HD herunterladen.</p>
+                    <p class="film-meta">
+                        <span data-i18n="videos.voxel.type">Gameplay-Trailer</span>
+                        <time datetime="PT1M">1:00</time>
+                    </p>
+                    <h3 id="voxel-territory-heading" lang="en">Voxel Territory</h3>
+                    <p class="film-description" data-i18n="videos.voxel.description">Im Voxel-Shooter von AuraGo spielt Ihr 8 gegen 8, von den Dächern der Hafenstadt bis tief in die Katakomben.</p>
+                    <a class="btn btn-ghost film-download" aria-describedby="voxel-territory-heading"
+                       href="https://github.com/antibyte/aurago-web/releases/download/media-voxel-territory-v1/Voxel-Territory-Trailer-EN.mp4">
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>
+                        <span data-i18n="videos.download">Full HD herunterladen</span> <small>219 MB</small>
+                    </a>
+                </article>
+
+                <article class="film" id="anthem" aria-labelledby="anthem-heading">
+                    <div class="video-frame">
+                        <video id="anthem-video" aria-labelledby="anthem-heading" controls playsinline
+                               width="1280" height="720" preload="none" poster="media/anthem.webp" src="media/anthem.mp4">
+                            <track kind="subtitles" srclang="de" label="Deutsch" src="media/anthem.de.vtt">
+                            <track kind="subtitles" srclang="en" label="English" src="media/anthem.en.vtt">
+                            <a href="media/anthem.mp4">Brain in the Machine (MP4)</a>
+                        </video>
+                    </div>
+                    <p class="video-error" role="status" hidden data-i18n="videos.error">Die Wiedergabe ist fehlgeschlagen. Du kannst das Video in Full HD herunterladen.</p>
+                    <p class="film-meta">
+                        <span data-i18n="videos.anthem.type">Musikvideo</span>
+                        <time datetime="PT3M38S">3:38</time>
+                    </p>
+                    <h3 id="anthem-heading" lang="en">Brain in the Machine</h3>
+                    <p class="film-description" data-i18n="videos.anthem.description">DJ Gopher legt die AuraGo-Hymne auf. Lies den Songtext auf Deutsch oder Englisch mit.</p>
+                    <a class="btn btn-ghost film-download" aria-describedby="anthem-heading"
+                       href="https://github.com/antibyte/aurago-web/releases/download/media-anthem-v1/AuraGo_Brain_in_the_Machine_DJ_Gopher.mp4">
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>
+                        <span data-i18n="videos.download">Full HD herunterladen</span> <small>648 MB</small>
+                    </a>
+                </article>
+            </div>
+            <template id="video-play">
+                <button class="video-play" type="button" aria-label="Abspielen" data-i18n="videos.play" data-i18n-attr="aria-label">
                     <svg aria-hidden="true" viewBox="0 0 80 80" fill="none" stroke-linecap="round">
                         <path d="M6 40a34 34 0 0 1 48-31" stroke="#36f2e3" stroke-width="3"/>
                         <path d="M74 40a34 34 0 0 1-48 31" stroke="#ff9039" stroke-width="3"/>
                         <path d="M33 25l24 15-24 15z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
                     </svg>
                 </button>
-            </div>
-            <p class="anthem-error" role="status" hidden data-i18n="anthem.error">Die Wiedergabe ist fehlgeschlagen. Du kannst das Video oben in Full HD herunterladen.</p>
+            </template>
         </div>
     </section>
 
+    <!-- ===== Requirements ===== -->
     <section id="requirements" class="req-section">
         <div class="container">
             <div class="section-header center reveal">
@@ -1438,7 +1475,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
                         <li><a href="#gallery" data-i18n="nav.screenshots">Desktop</a></li>
                         <li><a href="#tools" data-i18n="nav.tools">Integrationen</a></li>
                         <li><a href="#themes" data-i18n="nav.themes">Designs</a></li>
-                        <li><a href="#anthem" data-i18n="footer.video">Musikvideo</a></li>
+                        <li><a href="#videos" data-i18n="nav.videos">Videos</a></li>
                         <li><a href="#companion" data-i18n="nav.companion"></a></li>
                         <li><a href="#memory" data-i18n="nav.memory">Gedächtnis</a></li>
                     </ul>
@@ -1491,11 +1528,15 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'hero.cta2': "So geht’s",
             'features.eyebrow': "Der Agent im Alltag",
             'features.title': "Vom Chat zur <em>Mission.</em>",
-            'anthem.link': 'Musikvideo ansehen',
-            'anthem.title': 'Die <em>AuraGo</em>-Hymne',
-            'anthem.download': 'Full HD herunterladen',
-            'anthem.play': 'Musikvideo abspielen',
-            'anthem.error': 'Die Wiedergabe ist fehlgeschlagen. Du kannst das Video oben in Full HD herunterladen.',
+            'nav.videos': "Videos",
+            'videos.link': "Videos ansehen",
+            'videos.play': "Abspielen",
+            'videos.download': "Full HD herunterladen",
+            'videos.error': "Die Wiedergabe ist fehlgeschlagen. Du kannst das Video in Full HD herunterladen.",
+            'videos.voxel.type': "Gameplay-Trailer",
+            'videos.voxel.description': "Im Voxel-Shooter von AuraGo spielt Ihr 8 gegen 8, von den Dächern der Hafenstadt bis tief in die Katakomben.",
+            'videos.anthem.type': "Musikvideo",
+            'videos.anthem.description': "DJ Gopher legt die AuraGo-Hymne auf. Lies den Songtext auf Deutsch oder Englisch mit.",
             'themes.eyebrow': "Desktop-Designs",
             'themes.title': "Welcher Desktop <em>ist Deiner?</em>",
             'themes.subtitle': "Vier von 16 Designs. Öffne eine Ansicht, um die Fenster, Symbole und Menüs aus der Nähe zu sehen.",
@@ -1678,7 +1719,6 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'body.1': "Bitte den Agenten, täglich nachzusehen. In Mission Control kannst Du den Auftrag prüfen, die Uhrzeit ändern oder die Mission pausieren.",
             'step.2': "Selbst nachsehen",
             'body.2': "Öffne den Docker Manager direkt neben dem Chat. Hier siehst Du laufende Dienste, ihre Ports und die verwendeten Images.",
-            'footer.video': "Musikvideo",
             'apps.label': "Im Startmenü",
             'apps.title': "<em>83 Apps.</em> Ein Desktop.",
             'apps.intro': "Plane eine Mission, zeichne ein 3D-Modell oder spiel eine Runde Schach. Such nach einer App oder einer Aufgabe.",
@@ -1720,11 +1760,15 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'hero.cta2': "How it works",
             'features.eyebrow': "The agent at work",
             'features.title': "From chat to <em>mission.</em>",
-            'anthem.link': 'Watch the music video',
-            'anthem.title': 'The <em>AuraGo</em> Anthem',
-            'anthem.download': 'Download Full HD',
-            'anthem.play': 'Play music video',
-            'anthem.error': 'Playback failed. You can download the Full HD video above.',
+            'nav.videos': "Videos",
+            'videos.link': "Watch videos",
+            'videos.play': "Play",
+            'videos.download': "Download Full HD",
+            'videos.error': "Playback failed. Try the Full HD download.",
+            'videos.voxel.type': "Gameplay trailer",
+            'videos.voxel.description': "Go 8v8 in AuraGo’s voxel shooter, from the rooftops of the harbor town to the catacombs below.",
+            'videos.anthem.type': "Music video",
+            'videos.anthem.description': "DJ Gopher takes the decks for the AuraGo anthem. Follow the lyrics in English or German.",
             'themes.eyebrow': "Desktop themes",
             'themes.title': "Which desktop <em>is yours?</em>",
             'themes.subtitle': "Four of the 16 themes. Open a screenshot for a closer look at the icons, menus and window styles.",
@@ -1907,7 +1951,6 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'body.1': "Ask the agent to check daily. In Mission Control you can review the instructions, change the schedule or pause the mission.",
             'step.2': "Take a closer look",
             'body.2': "Open Docker Manager beside the chat. See which services are running, which ports they expose and which images they use.",
-            'footer.video': "Music video",
             'apps.label': "In the Start menu",
             'apps.title': "<em>83 apps.</em> One desktop.",
             'apps.intro': "Schedule a mission, design a 3D model or play a game of chess. Search by app name or task.",
@@ -2098,7 +2141,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
     });
 
     // ===== Scrollspy: active nav link =====
-    const sections = ['home', 'features', 'apps', 'themes', 'tools', 'memory', 'anthem', 'requirements', 'install', 'companion', 'faq'];
+    const sections = ['home', 'features', 'apps', 'themes', 'tools', 'memory', 'videos', 'requirements', 'install', 'companion', 'faq'];
     const navLinksAll = document.querySelectorAll('.nav-links a[href^="#"]');
     const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -2113,37 +2156,44 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
         if (el) sectionObserver.observe(el);
     });
 
-    // Native controls and the download link remain available without this enhancement.
-    const anthem = document.getElementById('anthem-video');
-    const playAnthem = document.querySelector('.anthem-play');
-    const anthemError = document.querySelector('.anthem-error');
-    anthem.controls = Boolean(anthem.error);
-    playAnthem.hidden = Boolean(anthem.error);
-    anthemError.hidden = !anthem.error;
-    function startAnthem() {
-        anthem.controls = true;
-        playAnthem.hidden = true;
-        anthem.focus({ preventScroll: true });
-        anthem.play().catch(err => {
-            if (err.name !== 'AbortError') anthemError.hidden = false;
+    // Each film has native controls and a download even without JavaScript.
+    const films = document.querySelectorAll('.video-grid video');
+    films.forEach(video => {
+        const frame = video.parentElement;
+        const error = video.closest('.film').querySelector('.video-error');
+        const play = document.getElementById('video-play').content.firstElementChild.cloneNode(true);
+        play.id = video.id + '-play';
+        play.setAttribute('aria-controls', video.id);
+        play.setAttribute('aria-labelledby', play.id + ' ' + video.getAttribute('aria-labelledby'));
+        frame.append(play);
+        video.controls = false;
+
+        function showControls(failed) {
+            video.controls = true;
+            play.hidden = true;
+            error.hidden = !failed;
+            if (failed) frame.classList.remove('is-playing');
+        }
+        function start() {
+            showControls(false);
+            video.focus({ preventScroll: true });
+            video.play().catch(err => {
+                if (err.name !== 'AbortError') showControls(true);
+            });
+        }
+        play.addEventListener('click', start);
+        video.addEventListener('click', () => {
+            if (!video.controls) start();
         });
-    }
-    playAnthem.addEventListener('click', startAnthem);
-    anthem.addEventListener('click', () => {
-        if (!anthem.controls) startAnthem();
-    });
-    anthem.addEventListener('play', () => {
-        anthem.controls = true;
-        playAnthem.hidden = true;
-        anthemError.hidden = true;
-    });
-    anthem.addEventListener('playing', () => anthem.parentElement.classList.add('is-playing'));
-    anthem.addEventListener('pause', () => anthem.parentElement.classList.remove('is-playing'));
-    anthem.addEventListener('error', () => {
-        anthem.parentElement.classList.remove('is-playing');
-        anthem.controls = true;
-        playAnthem.hidden = true;
-        anthemError.hidden = false;
+        video.addEventListener('play', () => {
+            if (video.paused) return;
+            films.forEach(other => { if (other !== video) other.pause(); });
+            showControls(false);
+        });
+        video.addEventListener('playing', () => frame.classList.add('is-playing'));
+        video.addEventListener('pause', () => frame.classList.remove('is-playing'));
+        video.addEventListener('error', () => showControls(true));
+        if (video.error) showControls(true);
     });
 
     // The full-size link remains usable when JavaScript or the dialog API is unavailable.
