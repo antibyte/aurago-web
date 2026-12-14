@@ -4,7 +4,7 @@
 
 ## Publishing
 
-GitHub Pages uses GitHub Actions. A push to `main` or a manual run of `.github/workflows/pages.yml` publishes `index.html`, `fonts/`, `screens/` and verified video assets. Only the 720p streams, WebP posters, preview and WebVTT tracks are served by Pages. Full HD downloads come directly from the [Voxel Territory](https://github.com/antibyte/aurago-web/releases/tag/media-voxel-territory-v1) and [anthem](https://github.com/antibyte/aurago-web/releases/tag/media-anthem-v1) media releases. A failed asset check stops the deployment and keeps the previous site live.
+GitHub Pages uses GitHub Actions. A push to `main` or a manual run of `.github/workflows/pages.yml` publishes `index.html`, `fonts/`, `screens/` and verified video assets. Only the 720p streams, WebP posters, preview and WebVTT tracks are served by Pages. Full HD downloads come directly from the [Voxel Territory](https://github.com/antibyte/aurago-web/releases/tag/media-voxel-territory-v1) and [anthem](https://github.com/antibyte/aurago-web/releases/tag/media-anthem-v2) media releases. A failed asset check stops the deployment and keeps the previous site live.
 
 ## Adding a video
 

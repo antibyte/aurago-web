@@ -40,11 +40,11 @@ jobs:
           fetch_media media-voxel-territory-v1 voxel-territory.en.vtt 66ec1b650389186622a18073eb7202177b5d2a022b82758cd21a8874672f38a3
           fetch_media media-voxel-territory-v1 voxel-territory.mp4    fdedd09258069ac7a15860255b1cbd8c0a1e3d94127c14aa7762b9d370be592e
 
-          fetch_media media-anthem-v1 anthem.webp         4e8cf618482dc0303baf1a00ea7f70d709cd9d074bee79a8cd07cd4c88496213
-          fetch_media media-anthem-v1 anthem-preview.webp bfe5393396b099c43cafe261316e9d0b8112b9d4554967616fb3de54b7ebabc9
-          fetch_media media-anthem-v1 anthem.de.vtt       b15ce3f148f34fcd5bcd9a7f9b5715b269c362cca0d06722af7eb1752f80e325
-          fetch_media media-anthem-v1 anthem.en.vtt       b038fc137ca8f67290e49fdd213c251a559a3c8dc5fa27c9e6006ff72009de05
-          fetch_media media-anthem-v1 anthem.mp4          673a733de9e5723606e644110a485af9f4e27bbe704c8337b4718fd06f4a27a7 AuraGo_Brain_in_the_Machine_DJ_Gopher_720p.mp4
+          fetch_media media-anthem-v2 anthem.webp         4e8cf618482dc0303baf1a00ea7f70d709cd9d074bee79a8cd07cd4c88496213
+          fetch_media media-anthem-v2 anthem-preview.webp bfe5393396b099c43cafe261316e9d0b8112b9d4554967616fb3de54b7ebabc9
+          fetch_media media-anthem-v2 anthem.de.vtt       b15ce3f148f34fcd5bcd9a7f9b5715b269c362cca0d06722af7eb1752f80e325
+          fetch_media media-anthem-v2 anthem.en.vtt       b038fc137ca8f67290e49fdd213c251a559a3c8dc5fa27c9e6006ff72009de05
+          fetch_media media-anthem-v2 anthem.mp4          6be5498a36697345e1e7ae7f2b8740d2c70ef3f668c0d4258284da798aeeba7c AuraGo_Brain_in_the_Machine_DJ_Gopher_720p.mp4
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
