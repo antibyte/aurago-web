@@ -668,7 +668,9 @@
         .film-meta time::before { content: '·'; margin-right: .8rem; }
         .film h3 { font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -.03em; font-weight: 600; line-height: 1.18; }
         .film-description { color: var(--text-secondary); max-width: 51ch; margin: .55rem 0 1.15rem; }
-        .film-download { margin-top: auto; padding: .65rem 1rem; min-height: 44px; font-size: .86rem; }
+        .film > .cta-row, .film > .film-download { margin-top: auto; }
+        .film .cta-row { justify-content: flex-start; }
+        .film .btn { padding: .65rem 1rem; min-height: 44px; font-size: .86rem; }
         .film-download svg { color: var(--accent); }
         .film-download small { color: var(--text-secondary); font: .73rem var(--font-mono); }
         .video-frame {
@@ -1243,11 +1245,21 @@
                     </p>
                     <h3 id="voxel-territory-heading" lang="en">Voxel Territory</h3>
                     <p class="film-description" data-i18n="videos.voxel.description">Im Voxel-Shooter von AuraGo spielt Ihr 8 gegen 8, von den Dächern der Hafenstadt bis tief in die Katakomben.</p>
-                    <a class="btn btn-ghost film-download" aria-describedby="voxel-territory-heading"
-                       href="https://github.com/antibyte/aurago-web/releases/download/media-voxel-territory-v1/Voxel-Territory-Trailer-EN.mp4">
-                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>
-                        <span data-i18n="videos.download">Full HD herunterladen</span> <small>219 MB</small>
-                    </a>
+                    <div class="cta-row">
+                        <a class="btn btn-primary" aria-describedby="voxel-territory-heading"
+                           href="https://voxel-territory.adept-apple-6213.chatgpt.site/" target="_blank" rel="noopener noreferrer">
+                            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M7 5h10c2 0 3 2 3.5 4l1.4 7a2.8 2.8 0 0 1-4.8 2.5L14.6 16H9.4l-2.5 2.5A2.8 2.8 0 0 1 2.1 16l1.4-7C4 7 5 5 7 5Z"/>
+                                <path d="M6 10.5h4M8 8.5v4M15 12h.01M18 9h.01"/>
+                            </svg>
+                            <span data-i18n="videos.voxel.demo">Demo spielen</span>
+                        </a>
+                        <a class="btn btn-ghost film-download" aria-describedby="voxel-territory-heading"
+                           href="https://github.com/antibyte/aurago-web/releases/download/media-voxel-territory-v1/Voxel-Territory-Trailer-EN.mp4">
+                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v11m-4-4 4 4 4-4M3 14v3h14v-3"/></svg>
+                            <span data-i18n="videos.download">Full HD herunterladen</span> <small>219 MB</small>
+                        </a>
+                    </div>
                 </article>
 
                 <article class="film" id="anthem" aria-labelledby="anthem-heading">
@@ -1534,6 +1546,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'videos.download': "Full HD herunterladen",
             'videos.error': "Die Wiedergabe ist fehlgeschlagen. Du kannst das Video in Full HD herunterladen.",
             'videos.voxel.type': "Gameplay-Trailer",
+            'videos.voxel.demo': "Demo spielen",
             'videos.voxel.description': "Im Voxel-Shooter von AuraGo spielt Ihr 8 gegen 8, von den Dächern der Hafenstadt bis tief in die Katakomben.",
             'videos.anthem.type': "Musikvideo",
             'videos.anthem.description': "Im Agent Cut fliegt DJ Gopher durch den AuraGo-Desktop. Vorbei an 14 Bildschirmen, direkt zu Agent Chat und Mission Control.",
@@ -1766,6 +1779,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'videos.download': "Download Full HD",
             'videos.error': "Playback failed. Try the Full HD download.",
             'videos.voxel.type': "Gameplay trailer",
+            'videos.voxel.demo': "Play demo",
             'videos.voxel.description': "Go 8v8 in AuraGo’s voxel shooter, from the rooftops of the harbor town to the catacombs below.",
             'videos.anthem.type': "Music video",
             'videos.anthem.description': "In the Agent Cut, DJ Gopher flies past 14 screens on the AuraGo desktop and lands in Agent Chat and Mission Control.",
