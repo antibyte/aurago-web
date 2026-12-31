@@ -15,3 +15,17 @@ test('each app has one icon position, a category and both previews', () => {
     const previews = ids.flatMap(id => [id + '-de.webp', id + '-en.webp']);
     assert.deepEqual(fs.readdirSync('screens/apps').sort(), previews.sort());
 });
+
+test('the dock links real apps to a bilingual desktop tour', () => {
+    const html = fs.readFileSync('index.html', 'utf8');
+    const apps = JSON.parse(html.match(/const apps = (\[[\s\S]*?\n    \]);/)[1]);
+    const picks = [...html.matchAll(/data-pick="([\w-]+)"[^>]*><i [^>]*data-app="([\w-]+)"/g)];
+    assert.equal(picks.length, 5);
+    for (const [, , id] of picks) assert.ok(apps.some(([app]) => app === id), id);
+    const themes = [...html.matchAll(/class="theme-shot"[^>]*data-view="([\w-]+)"/g)];
+    const views = [...picks, ...themes].map(([, view]) => view);
+    assert.equal(new Set(views).size, 11);
+    for (const view of views) {
+        for (const lang of ['de', 'en']) assert.ok(fs.existsSync(`screens/${view}-${lang}.webp`), view);
+    }
+});
