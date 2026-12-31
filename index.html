@@ -226,7 +226,7 @@
         .detail-target img { max-width: none; position: absolute; width: 272%; height:auto; left: -169.6%; top: -37.5%; }
         .detail-target[data-step="1"] img { width: 168%; left: -9.5%; top: -8.5%; }
         .detail-target[data-step="2"] img { width: 152%; left: -10%; top: -6%; }
-        .themes-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.3rem; }
+        .themes-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.3rem; }
         .theme-shot { display: block; }
         .theme-shot img { box-shadow: 0 0 0 1px var(--border-hover); transition: transform var(--transition), box-shadow var(--transition); }
         .theme-shot:hover img { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--accent); }
@@ -282,7 +282,19 @@
             border-top: 1px solid var(--border-hover); padding-top: 1rem;
             max-height: 31rem; overflow: auto; scrollbar-color: #467083 transparent;
         }
-        .app-entry { gap: .84rem; padding: .85rem 0; }
+        .app-entry {
+            height: 100%; gap: .8rem; padding: .8rem .7rem; border-radius: .8rem; cursor: zoom-in;
+            transition: background .2s, color .2s;
+        }
+        .app-entry::after {
+            content: ''; width: 18px; height: 18px; margin-left: auto; flex: none;
+            background: currentColor; color: var(--text-muted);
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5'/%3E%3C/svg%3E") center/contain no-repeat;
+        }
+        .app-entry:is(:hover,:focus-visible) { background: #153139; color: var(--accent); outline-offset: -2px; }
+        .app-entry:is(:hover,:focus-visible)::after { color: inherit; }
+        .app-entry:active { background: #1d4248; }
+        #viewer :is(button,a)[hidden] { display: none; }
         .app-entry strong, .app-entry small { display: block; line-height: 1.35; overflow-wrap: anywhere; }
         .app-entry strong { font-weight: 500; }
         .app-entry small { color: var(--text-secondary); font-size: .865rem; }
@@ -299,7 +311,7 @@
             #app-catalog { max-height: none; grid-template-columns: 1fr; gap: 0; }
             .categories { margin-block: 1rem; }
             .categories button { padding: .55rem; }
-            .app-entry { padding-block: .6rem; }
+            .app-entry { padding: .65rem .25rem; }
             .app-entry i { width: 39px; height: 39px; }
             .app-count { font-size: .7rem; }
             .app-search { gap: .4rem; padding: .6rem; }
@@ -989,8 +1001,8 @@
         <div class="container">
             <div class="section-header">
                 <div class="eyebrow" data-i18n="apps.label">Im Startmenü</div>
-                <h2 id="apps-title" data-i18n="apps.title"><em>83 Apps.</em> Ein Desktop.</h2>
-                <p data-i18n="apps.intro">Plane eine Mission, zeichne ein 3D-Modell oder spiel eine Runde Schach. Such nach einer App oder einer Aufgabe.</p>
+                <h2 id="apps-title" data-i18n="apps.title"><em>89 Apps.</em> Ein Desktop.</h2>
+                <p data-i18n="apps.intro">Such nach einer App oder Aufgabe. Wähle einen Eintrag, um den Screenshot zu öffnen und durch die Treffer zu blättern.</p>
             </div>
             <div class="launchpad">
                 <div class="app-toolbar">
@@ -1001,6 +1013,7 @@
                     <span class="app-count" aria-live="polite"></span>
                 </div>
                 <div class="categories" role="group" aria-label="App-Kategorien" data-i18n="apps.groups" data-i18n-attr="aria-label">
+                    <button type="button" data-group="new" aria-controls="app-catalog" data-i18n="apps.new">Neu</button>
                     <button type="button" data-group="ai" aria-controls="app-catalog" data-i18n="apps.ai">KI & Agenten</button>
                     <button type="button" data-group="office" aria-controls="app-catalog" data-i18n="apps.office">Büro</button>
                     <button type="button" data-group="creative" aria-controls="app-catalog" data-i18n="apps.creative">Kreativ</button>
@@ -1013,7 +1026,7 @@
                 <ul id="app-catalog"></ul>
                 <p class="no-results" data-i18n="apps.empty" hidden></p>
             </div>
-            <p class="app-note" data-i18n="apps.note">Die Vorschau zeigt die Einträge des Startmenüs. Manche Apps benötigen eine aktivierte Integration, zusätzliche Dienste oder passende Hardware.</p>
+            <p class="app-note" data-i18n="apps.note">Die Aufnahmen zeigen AuraGo mit Beispieldaten. Manche Apps benötigen eine aktivierte Integration, zusätzliche Dienste oder passende Hardware.</p>
         </div>
         <noscript><p class="container"><a href="https://github.com/antibyte/AuraGo#yes-there-is-an-actual-desktop">Apps auf GitHub ansehen →</a></p></noscript>
     </section>
@@ -1023,7 +1036,7 @@
             <div class="section-header">
                 <div class="eyebrow" data-i18n="themes.eyebrow">Desktop-Designs</div>
                 <h2 data-i18n="themes.title">Welcher Desktop <em>ist Deiner?</em></h2>
-                <p data-i18n="themes.subtitle">Vier von 16 Designs. Öffne eine Ansicht, um die Fenster, Symbole und Menüs aus der Nähe zu sehen.</p>
+                <p data-i18n="themes.subtitle">Sechs von 16 Designs. Öffne eine Ansicht, um die Fenster, Symbole und Menüs aus der Nähe zu sehen.</p>
             </div>
             <div class="themes-grid">
                 <a class="theme-shot" href="screens/launcher-de.webp" data-view="launcher" aria-haspopup="dialog">
@@ -1035,12 +1048,20 @@
                     <span>Cyberpunk<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
                 </a>
                 <a class="theme-shot" href="screens/voxel-de.webp" data-view="voxel" aria-haspopup="dialog">
-                    <img width="1440" height="900" src="screens/voxel-de.webp" alt="Voxel World mit schwebender Insel und offenem Startmenü" loading="lazy" decoding="async">
+                    <img width="1440" height="900" src="screens/voxel-de.webp" alt="Voxel World mit Hafenstadt und geöffnetem Startmenü" loading="lazy" decoding="async">
                     <span>Voxel World<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
                 </a>
                 <a class="theme-shot" href="screens/retro-de.webp" data-view="retro" aria-haspopup="dialog">
                     <img width="1440" height="900" src="screens/retro-de.webp" alt="Das Amiga-Design mit Retro-Fenstern und Mondlandschaft in Pixelgrafik" loading="lazy" decoding="async">
                     <span>Amiga<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+                </a>
+                <a class="theme-shot" href="screens/orbit-de.webp" data-view="orbit" aria-haspopup="dialog">
+                    <img width="1440" height="900" src="screens/orbit-de.webp" alt="Orbit mit Raumsonde vor dem Jupiter und geöffnetem Startmenü" loading="lazy" decoding="async">
+                    <span>Orbit<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+                </a>
+                <a class="theme-shot" href="screens/dreams-de.webp" data-view="dreams" aria-haspopup="dialog">
+                    <img width="1440" height="900" src="screens/dreams-de.webp" alt="Electronic Dreams mit gezeichneten Schaltungen und Startmenü auf Notizpapier" loading="lazy" decoding="async">
+                    <span>Electronic Dreams<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
                 </a>
             </div>
         </div>
@@ -1312,7 +1333,7 @@
                     <div class="req-specs">
                         <div class="req-spec"><span class="req-spec-icon">CPU</span><span data-i18n="req.min.cpu">Dual-Core CPU</span></div>
                         <div class="req-spec"><span class="req-spec-icon">RAM</span><span data-i18n="req.min.ram"><strong>2 GB</strong> RAM</span></div>
-                        <div class="req-spec"><span class="req-spec-icon">DISK</span><span data-i18n="req.min.storage"><strong>2 GB</strong> freier Speicher</span></div>
+                        <div class="req-spec"><span class="req-spec-icon">DISK</span><span data-i18n="req.min.storage"><strong>4 GB</strong> freier Speicher</span></div>
                     </div>
                 </div>
                 <div class="req-card recommended reveal">
@@ -1552,7 +1573,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'videos.anthem.description': "Im Agent Cut fliegt DJ Gopher durch den AuraGo-Desktop. Vorbei an 14 Bildschirmen, direkt zu Agent Chat und Mission Control.",
             'themes.eyebrow': "Desktop-Designs",
             'themes.title': "Welcher Desktop <em>ist Deiner?</em>",
-            'themes.subtitle': "Vier von 16 Designs. Öffne eine Ansicht, um die Fenster, Symbole und Menüs aus der Nähe zu sehen.",
+            'themes.subtitle': "Sechs von 16 Designs. Öffne eine Ansicht, um die Fenster, Symbole und Menüs aus der Nähe zu sehen.",
             'tools.eyebrow': "Integrationen",
             'tools.title': "Was darf Dein Agent <em>steuern?</em>",
             'tools.subtitle': "Du entscheidest, welche Dienste Du verbindest und welche Werkzeuge der Agent nutzen darf. Einige brauchen eigene Konten, Hardware oder Docker.",
@@ -1656,7 +1677,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'req.min.title': 'Raspberry Pi / kleine VM',
             'req.min.cpu': 'Dual-Core CPU',
             'req.min.ram': '<strong>2 GB</strong> RAM',
-            'req.min.storage': "<strong>2 GB</strong> freier Speicher",
+            'req.min.storage': "<strong>4 GB</strong> freier Speicher",
             'req.rec.badge': 'Empfohlen',
             'req.rec.title': 'Mini-PC / Proxmox LXC',
             'req.rec.cpu': 'Quad-Core CPU',
@@ -1715,6 +1736,8 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'view.launcher': "Fruity",
             'view.neon': "Cyberpunk",
             'view.voxel': "Voxel World",
+            'view.orbit': "Orbit",
+            'view.dreams': "Electronic Dreams",
             'view.retro': "Amiga",
             'desc.control': "Agentenchat und Mission Control auf dem virtuellen Desktop",
             'desc.automation': "EasyDrag macht aus einer Websuche einen PDF-Bericht für Telegram.",
@@ -1723,7 +1746,9 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'desc.drift': "Nach Feierabend geht’s mit Aura Drift auf die Rennstrecke.",
             'desc.launcher': "Das helle Fruity-Design mit schwebendem Dock und App-Auswahl",
             'desc.neon': "Das Startmenü im Neonlicht einer verregneten Stadt",
-            'desc.voxel': "Voxel World mit schwebender Insel und offenem Startmenü",
+            'desc.voxel': "Voxel World mit Hafenstadt und geöffnetem Startmenü",
+            'desc.orbit': "Orbit mit Raumsonde vor dem Jupiter und geöffnetem Startmenü",
+            'desc.dreams': "Electronic Dreams mit gezeichneten Schaltungen und Startmenü auf Notizpapier",
             'desc.retro': "Das Amiga-Design mit Retro-Fenstern und Mondlandschaft in Pixelgrafik",
             'features.fixture': "Aufnahmen aus AuraGo mit Beispieldaten",
             'step.0': "„Wie sieht’s im Homelab aus?“",
@@ -1733,12 +1758,14 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'step.2': "Selbst nachsehen",
             'body.2': "Öffne den Docker Manager direkt neben dem Chat. Hier siehst Du laufende Dienste, ihre Ports und die verwendeten Images.",
             'apps.label': "Im Startmenü",
-            'apps.title': "<em>83 Apps.</em> Ein Desktop.",
-            'apps.intro': "Plane eine Mission, zeichne ein 3D-Modell oder spiel eine Runde Schach. Such nach einer App oder einer Aufgabe.",
+            'apps.title': "<em>89 Apps.</em> Ein Desktop.",
+            'apps.intro': "Such nach einer App oder Aufgabe. Wähle einen Eintrag, um den Screenshot zu öffnen und durch die Treffer zu blättern.",
             'apps.find': "Apps durchsuchen",
             'apps.empty': "Keine passende App. Versuch es mit „Musik“ oder „Docker“.",
-            'apps.note': "Die Vorschau zeigt die Einträge des Startmenüs. Manche Apps benötigen eine aktivierte Integration, zusätzliche Dienste oder passende Hardware.",
+            'apps.note': "Die Aufnahmen zeigen AuraGo mit Beispieldaten. Manche Apps benötigen eine aktivierte Integration, zusätzliche Dienste oder passende Hardware.",
             'apps.groups': "App-Kategorien",
+            'apps.new': "Neu",
+            'apps.preview': "Screenshot öffnen",
             'apps.ai': "KI & Agenten",
             'apps.office': "Büro",
             'apps.creative': "Kreativ",
@@ -1785,7 +1812,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'videos.anthem.description': "In the Agent Cut, DJ Gopher flies past 14 screens on the AuraGo desktop and lands in Agent Chat and Mission Control.",
             'themes.eyebrow': "Desktop themes",
             'themes.title': "Which desktop <em>is yours?</em>",
-            'themes.subtitle': "Four of the 16 themes. Open a screenshot for a closer look at the icons, menus and window styles.",
+            'themes.subtitle': "Six of the 16 themes. Open a screenshot for a closer look at the icons, menus and window styles.",
             'tools.eyebrow': "Integrations",
             'tools.title': "What can your agent <em>control?</em>",
             'tools.subtitle': "You choose which services to connect and which tools the agent can use. Some require accounts, hardware or Docker.",
@@ -1889,7 +1916,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'req.min.title': 'Raspberry Pi / small VM',
             'req.min.cpu': 'Dual-core CPU',
             'req.min.ram': '<strong>2 GB</strong> RAM',
-            'req.min.storage': "<strong>2 GB</strong> free storage",
+            'req.min.storage': "<strong>4 GB</strong> free storage",
             'req.rec.badge': 'Recommended',
             'req.rec.title': 'Mini PC / Proxmox LXC',
             'req.rec.cpu': 'Quad-core CPU',
@@ -1948,6 +1975,8 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'view.launcher': "Fruity",
             'view.neon': "Cyberpunk",
             'view.voxel': "Voxel World",
+            'view.orbit': "Orbit",
+            'view.dreams': "Electronic Dreams",
             'view.retro': "Amiga",
             'desc.control': "Agent Chat and Mission Control on the virtual desktop",
             'desc.automation': "EasyDrag turns a web search into a PDF report for Telegram.",
@@ -1956,7 +1985,9 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'desc.drift': "Take Aura Drift for a spin after work.",
             'desc.launcher': "The light Fruity theme with a floating dock and app launcher",
             'desc.neon': "The Start menu against a rainy city lit by neon",
-            'desc.voxel': "Voxel World with a floating island and the Start menu open",
+            'desc.voxel': "Voxel World with a harbour town and the Start menu open",
+            'desc.orbit': "Orbit with a space probe near Jupiter and the Start menu open",
+            'desc.dreams': "Electronic Dreams with hand-drawn circuits and a paper Start menu",
             'desc.retro': "Amiga with retro windows and a pixel-art moonlit landscape",
             'features.fixture': "Captured in AuraGo with sample data",
             'step.0': "“How’s the home lab doing?”",
@@ -1966,12 +1997,14 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             'step.2': "Take a closer look",
             'body.2': "Open Docker Manager beside the chat. See which services are running, which ports they expose and which images they use.",
             'apps.label': "In the Start menu",
-            'apps.title': "<em>83 apps.</em> One desktop.",
-            'apps.intro': "Schedule a mission, design a 3D model or play a game of chess. Search by app name or task.",
+            'apps.title': "<em>89 apps.</em> One desktop.",
+            'apps.intro': "Search by app or task. Select an app to open its screenshot and browse the results.",
             'apps.find': "Search apps",
             'apps.empty': "No matches. Try “music” or “Docker”.",
-            'apps.note': "This preview lists Start menu entries. Some apps need an enabled integration, additional services or compatible hardware.",
+            'apps.note': "Screenshots show AuraGo with sample data. Some apps need an enabled integration, additional services or compatible hardware.",
             'apps.groups': "App categories",
+            'apps.new': "New",
+            'apps.preview': "Open screenshot",
             'apps.ai': "AI & agents",
             'apps.office': "Office",
             'apps.creative': "Creative",
@@ -2223,6 +2256,7 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
     const copy = key => i18n[currentLang][key];
     const imagePath = id => 'screens/' + id + '-' + currentLang + '.webp';
     let index = 0;
+    let gallery = [];
 
     function display(link, id) {
         const image = link.querySelector('img');
@@ -2253,14 +2287,15 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
     }
 
     function showView(n) {
-        index = (n + views.length) % views.length;
-        const id = views[index];
-        const src = imagePath(id);
-        viewer.querySelector('.view-count').textContent = (index + 1) + ' / ' + views.length;
-        viewer.querySelector('#viewer-title').textContent = copy('view.' + id);
-        viewer.querySelector('.viewer-caption').textContent = copy('desc.' + id);
+        index = (n + gallery.length) % gallery.length;
+        const { path, name, desc } = gallery[index];
+        const src = imagePath(path);
+        viewer.querySelectorAll('.viewer-prev, .viewer-next').forEach(button => button.hidden = gallery.length === 1);
+        viewer.querySelector('.view-count').textContent = (index + 1) + ' / ' + gallery.length;
+        viewer.querySelector('#viewer-title').textContent = name;
+        viewer.querySelector('.viewer-caption').textContent = desc;
         viewer.querySelector('.viewer-original').href = src;
-        photo.alt = copy('desc.' + id);
+        photo.alt = name + ' · ' + desc;
         status.textContent = copy('gallery.loading');
         photo.hidden = true;
         photo.onload = () => { photo.hidden = false; status.textContent = ''; };
@@ -2292,14 +2327,16 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
     bindChoices(picker, i => chooseView(picker[i].dataset.pick));
     bindChoices(steps, chooseStep);
 
-    document.querySelectorAll('[data-view]').forEach(link => {
+    function bindViewer(link, matches, position) {
         link.addEventListener('click', event => {
             if (event.ctrlKey || event.shiftKey || event.metaKey || event.altKey || !viewer.showModal) return;
             event.preventDefault();
-            showView(views.indexOf(link.dataset.view));
+            gallery = matches || views.map(path => ({ path, name: copy('view.' + path), desc: copy('desc.' + path) }));
+            showView(position ?? views.indexOf(link.dataset.view));
             viewer.showModal();
         });
-    });
+    }
+    document.querySelectorAll('[data-view]').forEach(link => bindViewer(link));
     viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
     viewer.querySelector('.viewer-prev').addEventListener('click', () => showView(index - 1));
     viewer.querySelector('.viewer-next').addEventListener('click', () => showView(index + 1));
@@ -2325,103 +2362,111 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
     // Each entry refers to its original position in the 10-column icon sheet.
     // The catalog is local and read-only. Typing searches all eight categories.
     const apps = [
-        ["ai",["Agent-Chat","Agent Chat"],["Den Agenten um Hilfe bitten","Ask your agent for help"]],
-        ["media",["Musikplayer","Music Player"],["Musik mit Spektrumanzeige","Music with a spectrum display"]],
-        ["games",["Aura Drift","Aura Drift"],["Rennen aus der Vogelperspektive","Top-down racing"]],
-        ["games",["AuraSaga","AuraSaga"],["Interaktive Geschichten","Interactive stories"]],
-        ["ai",["Beyond","Beyond"],["KI-Experimente beobachten","Watch AI experiments"]],
-        ["comms",["Bluetooth","Bluetooth"],["Geräte verbinden","Connect devices"]],
-        ["office",["Bücherregal","Bookshelf"],["E-Books lesen","Read e-books"]],
-        ["office",["Rechner","Calculator"],["Im Fenster rechnen","Do quick calculations"]],
-        ["office",["Kalender","Calendar"],["Termine planen","Schedule events"]],
-        ["media",["Kamera","Camera"],["Fotos aufnehmen","Take pictures"]],
-        ["office",["Cheater","Cheater"],["Spickzettel für Missionen","Cheat sheets for missions"]],
-        ["games",["Schach","Chess"],["Gegen den Computer spielen","Play against the computer"]],
-        ["ai",["Chibi Sensei","Chibi Sensei"],["Ein kleines KI-Modell trainieren","Train a small AI model"]],
-        ["dev",["Code Studio","Code Studio"],["Code im Container bearbeiten","Edit code in a container"]],
-        ["dev",["CYD Creator","CYD Creator"],["Touch-Apps für ESP32 bauen","Build touch apps for ESP32"]],
-        ["ai",["Detective","Detective"],["Recherchieren mit Quellen","Research with citations"]],
-        ["dev",["Datenträgerverwaltung","Disk Management"],["Laufwerke und Einhängepunkte","Drives and mount points"]],
-        ["system",["Docker Manager","Docker Manager"],["Container und Stacks verwalten","Manage containers and stacks"]],
-        ["ai",["EasyDrag","EasyDrag"],["Abläufe visuell verbinden","Build visual workflows"]],
-        ["dev",["ECalc","ECalc"],["Schaltungen berechnen","Calculate circuit values"]],
-        ["office",["Editor","Editor"],["Textdateien bearbeiten","Edit text files"]],
-        ["system",["Dateien","Files"],["Dateien und Ordner verwalten","Manage files and folders"]],
-        ["office",["FindIt","FindIt"],["Teile und Lagerorte finden","Find parts and storage locations"]],
-        ["creative",["Forma Studio","Forma Studio"],["Mit KI 3D-Modelle erstellen","Generate 3D models with AI"]],
-        ["games",["Galaxa Deluxe","Galaxa Deluxe"],["Arcade im Weltraum","Space arcade"]],
-        ["media",["Galerie","Gallery"],["Fotos und Videos ansehen","Browse photos and videos"]],
-        ["creative",["Game Maker Studio","Game Maker Studio"],["Eigene Browser-Spiele bauen","Build browser games"]],
-        ["comms",["HA Switchboard","HA Switchboard"],["Home Assistant schalten","Operate Home Assistant switches"]],
-        ["comms",["HomeDash","HomeDash"],["Dein Smart Home im Blick","Monitor your smart home"]],
-        ["creative",["Homepage-Studio","Homepage Studio"],["Websites bauen und testen","Build and test websites"]],
-        ["system",["Infra","Infra"],["Das Homelab kartieren","Map your home lab"]],
-        ["ai",["Kaggle","Kaggle"],["Notebooks bearbeiten","Work with notebooks"]],
-        ["system",["Startfeld","Launchpad"],["Apps im Überblick","Browse apps"]],
-        ["creative",["Layerling","Layerling"],["3D-CAD mit Agentenhilfe","Agent-assisted 3D CAD"]],
-        ["ai",["Live-Sprache","Live Speech"],["Mit dem Agenten sprechen","Talk to your agent"]],
-        ["office",["Wikipedia","Wikipedia"],["Offline nachschlagen","Read articles offline"]],
-        ["dev",["Log-Viewer","Log Viewer"],["Protokolle durchsehen","Review logs"]],
-        ["ai",["Looper","Looper"],["Ziele in Etappen verfolgen","Run goal-driven agent loops"]],
-        ["comms",["Mailer","Mailer"],["E-Mails lesen und schreiben","Read and write email"]],
-        ["comms",["MeshCore","MeshCore"],["Nachrichten über Funk","Send messages over mesh radio"]],
-        ["games",["AuraGolf","AuraGolf"],["Minigolf in 3D","Play 3D minigolf"]],
-        ["ai",["Mission Control","Mission Control"],["Aufträge planen und prüfen","Schedule and review missions"]],
-        ["media",["Winamp","Winamp"],["Musik im Retro-Look","Retro music player"]],
-        ["creative",["NASSCAD","NASSCAD"],["Parametrisches 3D-CAD","Parametric 3D CAD"]],
-        ["comms",["Netzwerkkameras","Network Cameras"],["Kamerabilder ansehen","View camera feeds"]],
-        ["ai",["Newspaper","Newspaper"],["Persönliche Tageszeitung","Your daily paper"]],
-        ["media",["Noisemaker","Noisemaker"],["Musik mit KI erzeugen","Generate music with AI"]],
-        ["office",["Notizen","Notes"],["Ideen festhalten","Jot down ideas"]],
-        ["office",["Kontakte","People"],["Kontakte und Geburtstage","Contacts and birthdays"]],
-        ["media",["Personal Radio","Personal Radio"],["Dein eigenes Radioprogramm","Your personal radio station"]],
-        ["games",["Pet-Auswahl","Pet Picker"],["Desktop-Haustier auswählen","Pick a desktop pet"]],
-        ["games",["AuraPinball","AuraPinball"],["Eine Runde flippern","Play pinball"]],
-        ["creative",["Pixel","Pixel"],["Bilder bearbeiten","Edit images"]],
-        ["dev",["Schnellverbindung","Quick Connect"],["SSH und VNC öffnen","Connect over SSH and VNC"]],
-        ["media",["Radio","Radio"],["Internetradio hören","Listen to internet radio"]],
-        ["games",["Retro Games","Retro Games"],["Spieleklassiker entdecken","Explore retro games"]],
-        ["media",["RTL-SDR","RTL-SDR"],["Funk mit SDR empfangen","Receive radio signals with SDR"]],
-        ["games",["Runenpfad","Runenpfad"],["Rätsel lösen","Solve puzzles"]],
-        ["comms",["RuView","RuView"],["WLAN-Sensoren auswerten","Explore Wi-Fi sensing"]],
-        ["system",["Einstellungen","Settings"],["Den Desktop einrichten","Customize your desktop"]],
-        ["office",["Tabellen","Sheets"],["Tabellen bearbeiten","Edit spreadsheets"]],
-        ["comms",["Telefon","Phone"],["Per SIP telefonieren","Make SIP calls"]],
-        ["system",["Software-Store","Software Store"],["Weitere Apps installieren","Install more apps"]],
-        ["games",["StarTrader","StarTrader"],["Handel zwischen Galaxien","Trade across galaxies"]],
-        ["creative",["Storymaker","Storymaker"],["Mit KI Erklärvideos erstellen","Make explainer videos with AI"]],
-        ["creative",["SVG Magic","SVG Magic"],["Bilder in SVG umwandeln","Convert images to SVG"]],
-        ["creative",["Synth Studio","Synth Studio"],["Tracks und Beats arrangieren","Arrange tracks and beats"]],
-        ["system",["Systemwelt","System World"],["AuraGo als 3D-Welt erkunden","Explore AuraGo in 3D"]],
-        ["dev",["SystemGuard","SystemGuard"],["Guardian-Entscheidungen prüfen","Review Guardian decisions"]],
-        ["media",["TeeVee","TeeVee"],["Fernsehen im Retro-Look","Retro TV"]],
-        ["dev",["Terminal","Terminal"],["Shell-Befehle ausführen","Run shell commands"]],
-        ["office",["Aufgaben","Todo"],["Aufgaben organisieren","Organize tasks"]],
-        ["office",["Tresor","Vault"],["Vertrauliches verwahren","Store private information"]],
-        ["media",["TubeWatch","TubeWatch"],["YouTube-Kanälen folgen","Follow YouTube channels"]],
-        ["dev",["TurboFlash","TurboFlash"],["Firmware übertragen","Flash firmware"]],
-        ["dev",["Linux (unkernel)","Linux (unkernel)"],["Linux im Browser starten","Run Linux in the browser"]],
-        ["creative",["Video Studio","Video Studio"],["Videos schneiden","Edit videos"]],
-        ["dev",["Virtuelle Computer","Virtual Computers"],["Virtuelle Rechner verwalten","Manage virtual computers"]],
-        ["games",["Voxel Territory","Voxel Territory"],["Voxelwelten erkunden","Explore voxel worlds"]],
-        ["dev",["WasBas","WasBas"],["BASIC programmieren","Write BASIC programs"]],
-        ["dev",["WasBas-Handbuch","WasBas Handbook"],["BASIC nachschlagen","BASIC reference"]],
-        ["office",["Autor","Writer"],["DOCX-Dokumente schreiben","Write DOCX documents"]],
-        ["system",["Zipper","Zipper"],["ZIP-Archive öffnen und packen","Open and create ZIP archives"]]
+        ["agent-chat","ai",["Agent-Chat","Agent Chat"],["Den Agenten um Hilfe bitten","Ask your agent for help"]],
+        ["audio-player","media",["Musikplayer","Music Player"],["Musik mit Spektrumanzeige","Music with a spectrum display"]],
+        ["aura-drift","games",["Aura Drift","Aura Drift"],["In 3D über acht Strecken driften","Drift around eight 3D tracks"]],
+        ["aura-saga","games",["AuraSaga","AuraSaga"],["Interaktive Geschichten","Interactive stories"]],
+        ["beyond","ai",["Beyond","Beyond"],["KI-Experimente beobachten","Watch AI experiments"]],
+        ["bluetooth","comms",["Bluetooth","Bluetooth"],["Geräte verbinden","Connect devices"]],
+        ["bookshelf","office",["Bücherregal","Bookshelf"],["E-Books lesen","Read e-books"]],
+        ["calculator","office",["Rechner","Calculator"],["Im Fenster rechnen","Do quick calculations"]],
+        ["calendar","office",["Kalender","Calendar"],["Termine planen","Schedule events"]],
+        ["camera","media",["Kamera","Camera"],["Fotos aufnehmen","Take pictures"]],
+        ["cheater","office",["Cheater","Cheater"],["Spickzettel für Missionen","Cheat sheets for missions"]],
+        ["chess","games",["Schach","Chess"],["Gegen den Computer spielen","Play against the computer"]],
+        ["chibi-sensei","ai",["Chibi Sensei","Chibi Sensei"],["Ein kleines KI-Modell trainieren","Train a small AI model"]],
+        ["code-studio","dev",["Code Studio","Code Studio"],["Code im Container bearbeiten","Edit code in a container"]],
+        ["cyd-creator","dev",["CYD Creator","CYD Creator"],["Touch-Apps für ESP32 bauen","Build touch apps for ESP32"]],
+        ["detective","ai",["Detective","Detective"],["Recherchieren mit Quellen","Research with citations"]],
+        ["disk-management","dev",["Datenträgerverwaltung","Disk Management"],["Laufwerke und Einhängepunkte","Drives and mount points"]],
+        ["docker-manager","system",["Docker Manager","Docker Manager"],["Container und Stacks verwalten","Manage containers and stacks"]],
+        ["dyndns","comms",["AuraGo DynDNS","AuraGo DynDNS"],["Einen festen Namen fürs Heimnetz einrichten","Give your home network a DNS name"]],
+        ["easydrag","ai",["EasyDrag","EasyDrag"],["Abläufe visuell verbinden","Build visual workflows"]],
+        ["ecalc","dev",["ECalc","ECalc"],["Schaltungen berechnen","Calculate circuit values"]],
+        ["editor","office",["Editor","Editor"],["Textdateien bearbeiten","Edit text files"]],
+        ["espsdr","dev",["ESPSDR","ESPSDR"],["Funkspektren mit dem ESP32 anzeigen","View radio spectra with an ESP32"]],
+        ["files","system",["Dateien","Files"],["Dateien und Ordner verwalten","Manage files and folders"]],
+        ["findit","office",["FindIt","FindIt"],["Teile und Lagerorte finden","Find parts and storage locations"]],
+        ["fonts","system",["Schriften","Fonts"],["Schriften testen und installieren","Preview and install fonts"]],
+        ["forma-studio","creative",["Forma Studio","Forma Studio"],["Mit KI 3D-Modelle erstellen","Generate 3D models with AI"]],
+        ["fritz-deluxe","comms",["Fritz Deluxe","Fritz Deluxe"],["FRITZ!Box verwalten und Anrufe prüfen","Manage your FRITZ!Box and review calls"]],
+        ["galaxa-deluxe","games",["Galaxa Deluxe","Galaxa Deluxe"],["Arcade im Weltraum","Space arcade"]],
+        ["gallery","media",["Galerie","Gallery"],["Fotos und Videos ansehen","Browse photos and videos"]],
+        ["game-maker-studio","creative",["Game Maker Studio","Game Maker Studio"],["Eigene Browser-Spiele bauen","Build browser games"]],
+        ["ha-switchboard","comms",["HA Switchboard","HA Switchboard"],["Home Assistant schalten","Operate Home Assistant switches"]],
+        ["homedash","comms",["HomeDash","HomeDash"],["Dein Smart Home im Blick","Monitor your smart home"]],
+        ["homepage-studio","creative",["Homepage-Studio","Homepage Studio"],["Websites bauen und testen","Build and test websites"]],
+        ["icons","system",["Icons","Icons"],["Symbolpakete und App-Icons auswählen","Choose icon packs and app icons"]],
+        ["infra","system",["Infra","Infra"],["Das Homelab kartieren","Map your home lab"]],
+        ["kaggle","ai",["Kaggle","Kaggle"],["Notebooks bearbeiten","Work with notebooks"]],
+        ["launchpad","system",["Startfeld","Launchpad"],["Apps im Überblick","Browse apps"]],
+        ["layerling","creative",["Layerling","Layerling"],["3D-CAD mit Agentenhilfe","Agent-assisted 3D CAD"]],
+        ["live-speech","ai",["Live-Sprache","Live Speech"],["Mit dem Agenten sprechen","Talk to your agent"]],
+        ["local-wikipedia","office",["Wikipedia","Wikipedia"],["Offline nachschlagen","Read articles offline"]],
+        ["log-viewer","dev",["Log-Viewer","Log Viewer"],["Protokolle durchsehen","Review logs"]],
+        ["looper","ai",["Looper","Looper"],["Ziele in Etappen verfolgen","Run goal-driven agent loops"]],
+        ["mailer","comms",["Mailer","Mailer"],["E-Mails lesen und schreiben","Read and write email"]],
+        ["meshcore","comms",["MeshCore","MeshCore"],["Nachrichten über Funk","Send messages over mesh radio"]],
+        ["minigolf","games",["AuraGolf","AuraGolf"],["Minigolf in 3D","Play 3D minigolf"]],
+        ["mission-control","ai",["Mission Control","Mission Control"],["Aufträge planen und prüfen","Schedule and review missions"]],
+        ["music-player","media",["Winamp","Winamp"],["Musik im Retro-Look","Retro music player"]],
+        ["nasscad","creative",["NASSCAD","NASSCAD"],["Parametrisches 3D-CAD","Parametric 3D CAD"]],
+        ["network-cameras","comms",["Netzwerkkameras","Network Cameras"],["Kamerabilder ansehen","View camera feeds"]],
+        ["newspaper","ai",["Newspaper","Newspaper"],["Persönliche Tageszeitung","Your daily paper"]],
+        ["noisemaker","media",["Noisemaker","Noisemaker"],["Musik mit KI erzeugen","Generate music with AI"]],
+        ["notes","office",["Notizen","Notes"],["Ideen festhalten","Jot down ideas"]],
+        ["people","office",["Kontakte","People"],["Kontakte und Geburtstage","Contacts and birthdays"]],
+        ["personal-radio","media",["Personal Radio","Personal Radio"],["Dein eigenes Radioprogramm","Your personal radio station"]],
+        ["pet-picker","games",["Pet-Auswahl","Pet Picker"],["Desktop-Haustier auswählen","Pick a desktop pet"]],
+        ["pinball","games",["AuraPinball","AuraPinball"],["Eine Runde flippern","Play pinball"]],
+        ["pixel","creative",["Pixel","Pixel"],["Bilder bearbeiten","Edit images"]],
+        ["quick-connect","dev",["Schnellverbindung","Quick Connect"],["SSH und VNC öffnen","Connect over SSH and VNC"]],
+        ["radar","system",["Radar","Radar"],["Geräte im Heimnetz entdecken","Discover devices on your LAN"]],
+        ["radio","media",["Radio","Radio"],["Internetradio hören","Listen to internet radio"]],
+        ["retro-games","games",["Retro Games","Retro Games"],["Spieleklassiker entdecken","Explore retro games"]],
+        ["rtl-sdr","media",["RTL-SDR","RTL-SDR"],["Funk mit SDR empfangen","Receive radio signals with SDR"]],
+        ["runenpfad","games",["Runenpfad","Runenpfad"],["Über Plattformen springen und kämpfen","Jump and fight through platform levels"]],
+        ["ruview","comms",["RuView","RuView"],["WLAN-Sensoren auswerten","Explore Wi-Fi sensing"]],
+        ["settings","system",["Einstellungen","Settings"],["Den Desktop einrichten","Customize your desktop"]],
+        ["sheets","office",["Tabellen","Sheets"],["Tabellen bearbeiten","Edit spreadsheets"]],
+        ["sip-phone","comms",["Telefon","Phone"],["Per SIP telefonieren","Make SIP calls"]],
+        ["software-store","system",["Software-Store","Software Store"],["Weitere Apps installieren","Install more apps"]],
+        ["startrader","games",["StarTrader","StarTrader"],["Handel zwischen Galaxien","Trade across galaxies"]],
+        ["storymaker","creative",["Storymaker","Storymaker"],["Mit KI Erklärvideos erstellen","Make explainer videos with AI"]],
+        ["svg-magic","creative",["SVG Magic","SVG Magic"],["Bilder in SVG umwandeln","Convert images to SVG"]],
+        ["synth-studio","creative",["Synth Studio","Synth Studio"],["Tracks und Beats arrangieren","Arrange tracks and beats"]],
+        ["system-world","system",["Systemwelt","System World"],["AuraGo als 3D-Welt erkunden","Explore AuraGo in 3D"]],
+        ["systemguard","dev",["SystemGuard","SystemGuard"],["Guardian-Entscheidungen prüfen","Review Guardian decisions"]],
+        ["teevee","media",["TeeVee","TeeVee"],["Fernsehen im Retro-Look","Retro TV"]],
+        ["terminal","dev",["Terminal","Terminal"],["Shell-Befehle ausführen","Run shell commands"]],
+        ["todo","office",["Aufgaben","Todo"],["Aufgaben organisieren","Organize tasks"]],
+        ["tresor","office",["Tresor","Vault"],["Vertrauliches verwahren","Store private information"]],
+        ["tubewatch","media",["TubeWatch","TubeWatch"],["YouTube-Kanälen folgen","Follow YouTube channels"]],
+        ["turboflash","dev",["TurboFlash","TurboFlash"],["Firmware übertragen","Flash firmware"]],
+        ["unkernel","dev",["Linux (unkernel)","Linux (unkernel)"],["Linux im Browser starten","Run Linux in the browser"]],
+        ["video-studio","creative",["Video Studio","Video Studio"],["Videos schneiden","Edit videos"]],
+        ["virtual-computers","dev",["Virtuelle Computer","Virtual Computers"],["Virtuelle Rechner verwalten","Manage virtual computers"]],
+        ["voxel-territory","games",["Voxel Territory","Voxel Territory"],["Im Team um Gebiete kämpfen","Battle for territory in teams"]],
+        ["wasbas","dev",["WasBas","WasBas"],["BASIC programmieren","Write BASIC programs"]],
+        ["wasbas-manual","dev",["WasBas-Handbuch","WasBas Handbook"],["BASIC nachschlagen","BASIC reference"]],
+        ["writer","office",["Autor","Writer"],["DOCX-Dokumente schreiben","Write DOCX documents"]],
+        ["zipper","system",["Zipper","Zipper"],["ZIP-Archive öffnen und packen","Open and create ZIP archives"]]
     ];
     const catalog = document.getElementById('app-catalog');
     const search = document.querySelector('.app-search input');
     const groups = [...document.querySelectorAll('[data-group]')];
-    let group = 'ai';
+    const newest = new Set(['dyndns', 'espsdr', 'fonts', 'fritz-deluxe', 'icons', 'radar']);
+    let group = 'new';
 
     function showApps() {
         const query = search.value.toLowerCase().trim();
         const language = currentLang === 'de' ? 0 : 1;
         const matches = [];
-        apps.forEach(([category, labels, descriptions], tile) => {
+        apps.forEach(([id, category, labels, descriptions], tile) => {
             const keywords = [...labels, ...descriptions, copy('apps.' + category)].join(' ').toLowerCase();
-            if (query ? !keywords.includes(query) : category !== group) return;
-            matches.push({ name: labels[language], desc: descriptions[language], tile });
+            const inGroup = group === 'new' ? newest.has(id) : category === group;
+            if (query ? !keywords.includes(query) : !inGroup) return;
+            matches.push({ path: 'apps/' + id, name: labels[language], desc: descriptions[language], tile });
         });
         matches.sort((a, b) => a.name.localeCompare(b.name, currentLang));
         groups.forEach(button => button.setAttribute('aria-pressed', String(!query && button.dataset.group === group)));
@@ -2429,9 +2474,14 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
         document.querySelector('.no-results').hidden = matches.length > 0;
         document.querySelector('.app-count').textContent = matches.length + ' / ' + apps.length;
         const list = document.createDocumentFragment();
-        for (const { name, desc, tile } of matches) {
-            const entry = document.createElement('li');
+        for (const [position, { path, name, desc, tile }] of matches.entries()) {
+            const row = document.createElement('li');
+            const entry = document.createElement('a');
             entry.className = 'app-entry';
+            entry.href = imagePath(path);
+            entry.setAttribute('aria-haspopup', 'dialog');
+            entry.setAttribute('aria-label', name + ' · ' + desc + ' · ' + copy('apps.preview'));
+            bindViewer(entry, matches, position);
             const icon = document.createElement('i');
             icon.setAttribute('aria-hidden', 'true');
             icon.style.setProperty('--x', (tile % 10) * 100 / 9 + '%');
@@ -2443,7 +2493,8 @@ go build -trimpath -ldflags="-s -w $(cat deploy/web-assets.ldflags)" -o aurago .
             const label = document.createElement('span');
             label.append(title, subtitle);
             entry.append(icon, label);
-            list.append(entry);
+            row.append(entry);
+            list.append(row);
         }
         catalog.replaceChildren(list);
         catalog.scrollTop = 0;
